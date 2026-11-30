@@ -20,8 +20,8 @@
 
   /* The nav follows the track: the same group order as the home page,
      Contact last, in the bar and in the phone sheet. Keep this map in
-     sync with ORDER in the group-order script and the hero wall script,
-     both in index.html. */
+     sync with ORDER in the group-order script in index.html and
+     assets/hero-drift.js. */
   var ORDER = {
     ops: ['g1', 'g2', 'g5', 'g3'],
     ai: ['g3', 'g2', 'g5', 'g1'],

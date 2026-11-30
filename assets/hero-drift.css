@@ -1,0 +1,43 @@
+/* Home hero: work frames of different sizes drift right to left, in depth.
+   Built by assets/hero-drift.js. Sizing and speeds live in options.css:
+   --hd-hero-h, --hd-speed-0, --hd-speed-1, --hd-speed-2 (px per second).
+   Looks per depth are the --hd-* values below, also tunable on :root. */
+:root {
+  --hd-op-1: 0.5; --hd-sat-1: 0.7;
+  --hd-op-2: 0.85; --hd-blur-2: 2.4px; --hd-sat-2: 0.9;
+}
+.o-hero { position: relative; overflow: hidden; }
+.hd-field { position: absolute; z-index: 0; top: 56px; bottom: 0; right: 0;
+  left: max(560px, calc((100vw - var(--o-max)) / 2 + 560px));
+  overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.25) 8%, #000 26%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.25) 8%, #000 26%, #000 95%, transparent 100%); }
+.o-hero__in { position: relative; z-index: 1; }
+
+/* Per frame, the script sets: width, top, left (px), --dist (the path length
+   as a plain number), --off (how far along the path the frame starts, same
+   unit) and a depth class. Duration and delay come from the speed here, so
+   changing a --hd-speed-N value retimes every frame of that depth live. */
+.hd-f { position: absolute; display: block; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md);
+  background: var(--surface-1); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  opacity: 0; transition: opacity 400ms ease;
+  will-change: transform; animation-name: hdDrift; animation-timing-function: linear; animation-iteration-count: infinite;
+  animation-duration: calc(var(--dist) / var(--spd) * 1s); animation-delay: calc(var(--off) / var(--spd) * -1s); }
+.hd-f.is-in { opacity: var(--op, 1); }
+.hd-f.d0 { --spd: var(--hd-speed-0); --op: 1;
+  box-shadow: 0 14px 30px -18px rgba(12,19,48,.45), 0 0 0 1px color-mix(in srgb, var(--text-primary) 6%, transparent); }
+.hd-f.d1 { --spd: var(--hd-speed-1); --op: var(--hd-op-1); filter: saturate(var(--hd-sat-1)); }
+.hd-f.d2 { --spd: var(--hd-speed-2); --op: var(--hd-op-2); filter: blur(var(--hd-blur-2)) saturate(var(--hd-sat-2)); }
+@keyframes hdDrift { from { transform: translateX(0); } to { transform: translateX(calc(var(--dist) * -1px)); } }
+.hd-paused .hd-f { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hd-f { animation-play-state: paused; transition: none; } }
+@media print { .hd-field { display: none; } }
+
+/* Phone and tablet: a strip under the lede, full bleed, two depths */
+@media (max-width: 1080px) {
+  .hd-field { position: relative; top: auto; left: auto; right: auto; bottom: auto; height: 132px;
+    margin: 22px calc(var(--gut) * -1) 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 94%, transparent 100%); }
+  .hd-f { border-radius: 7px; }
+}
