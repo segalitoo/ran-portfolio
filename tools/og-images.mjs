@@ -18,8 +18,16 @@
    so this tool adds no copy of them. The share titles and descriptions below
    are their own texts (they differ from the page titles and ledes).
 
-   Fonts are self-hosted (tools/fonts), and the frames are the real hero wall
-   frames (images/hero). Fails if a headline runs to three lines.
+   Fonts are local: the headline in Recia 600, the site's headline face, the
+   name in Inter (tools/fonts). Recia is read from outside the repo,
+   ~/Claude/ran-portfolio-sources/fonts/Recia-Semibold.woff2 (the official
+   Fontshare file, unmodified; set RECIA_WOFF2 to use another path). The
+   licence forbids redistributing it through a public repository, so it
+   never goes in this one. The site itself loads it from the Fontshare CDN. The frames are the real hero wall frames (images/hero).
+
+   Fails if a headline runs to three lines, or if any headline line comes
+   closer than 50px to the edge of the centred 630px square (WhatsApp's
+   crop): every line must fit inside x 335 to 865.
 
    Playwright: set PLAYWRIGHT_CORE to a playwright-core folder, or it uses the
    copy in ~/Claude/KDP book /node_modules/playwright-core. */
@@ -33,6 +41,8 @@ import { fileURLToPath, pathToFileURL } from 'url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://segalitoo.github.io/ran-portfolio';
 const require = createRequire(import.meta.url);
+const RECIA = process.env.RECIA_WOFF2 || path.join(os.homedir(), 'Claude', 'ran-portfolio-sources', 'fonts', 'Recia-Semibold.woff2');
+if (!fs.existsSync(RECIA)) { console.error(`og-images: Recia not found at ${RECIA}. It is kept outside the repo: download it from fontshare.com and put Recia-Semibold.woff2 there, or set RECIA_WOFF2.`); process.exit(1); }
 const PW = process.env.PLAYWRIGHT_CORE || path.join(os.homedir(), 'Claude', 'KDP book ', 'node_modules', 'playwright-core');
 let chromium;
 try { ({ chromium } = require(PW)); } catch (e) { console.error(`og-images: playwright-core not found at ${PW}; set PLAYWRIGHT_CORE`); process.exit(1); }
@@ -50,6 +60,10 @@ const SHARE = {
 };
 // The strip: one frame per group (images/hero), in the view's group order.
 const FRAME = { g1: 'brand-portal', g2: 'mint', g3: 'bingo-bay-keyart', g5: 'zoom-for-kids' };
+// The square crop and the headline's margin inside it. 62px is the largest
+// Recia size that keeps all four headlines on two lines inside that margin.
+const SQUARE = 630, MARGIN = 50;
+const HEAD_PX = Number(process.env.OG_HEAD_PX || 62);
 
 // ── Read headlines and order from index.html ──────────────────────────
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -72,13 +86,17 @@ function template(view) {
   const frames = ORDER[view].map((g) => `<img src="${url(`images/hero/${FRAME[g]}-400.webp`)}" alt="">`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   @font-face { font-family: InterOG; font-weight: 600; src: url("${url('tools/fonts/Inter-SemiBold.woff')}") format("woff"); }
+  @font-face { font-family: ReciaOG; font-weight: 600; src: url("${pathToFileURL(RECIA).href}") format("woff2"); }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0C1330;
     font-family: InterOG, sans-serif; -webkit-font-smoothing: antialiased; }
   .t { position: absolute; left: 0; right: 0; top: 54px; text-align: center; }
   /* 34px, up from the mock's 30, so the name reads at 400px wide. */
   .n { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, .72); }
-  .h { margin: 20px auto 0; max-width: 640px; font-size: 72px; line-height: 1.04; font-weight: 600;
-    letter-spacing: -0.04em; color: #FFFFFF; text-wrap: balance; }
+  /* Recia, as on the site. ${HEAD_PX}px, not the spec's 74: at 74 the lines
+     run wider than the 530px the square crop leaves inside its 50px margins. */
+  .h { margin: 20px auto 0; max-width: ${SQUARE - 2 * MARGIN}px; font-family: ReciaOG, serif;
+    font-size: ${HEAD_PX}px; line-height: 1.04; font-weight: 600;
+    letter-spacing: -0.02em; color: #FFFFFF; text-wrap: balance; }
   .s { position: absolute; left: 48px; right: 48px; bottom: 48px; display: grid;
     grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .s img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
@@ -136,14 +154,21 @@ for (const view of ['default', 'ops', 'ai', 'design']) {
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
   const m = await page.evaluate(() => {
     const h = document.querySelector('.h'); const lh = parseFloat(getComputedStyle(h).lineHeight);
-    return { lines: Math.round(h.getBoundingClientRect().height / lh), font: document.fonts.check('600 72px InterOG') };
+    // The real ink extent of each line, not the box.
+    const r = document.createRange(); r.selectNodeContents(h);
+    const rects = [...r.getClientRects()];
+    return { lines: Math.round(h.getBoundingClientRect().height / lh),
+      left: Math.min(...rects.map((x) => x.left)), right: Math.max(...rects.map((x) => x.right)),
+      font: document.fonts.check('600 34px InterOG') && document.fonts.check('600 64px ReciaOG') };
   });
+  const lo = (1200 - SQUARE) / 2 + MARGIN, hi = (1200 + SQUARE) / 2 - MARGIN;
   if (m.lines > 2) { console.error(`og-images: the ${view} headline runs to ${m.lines} lines`); failed = true; }
-  if (!m.font) { console.error('og-images: the self-hosted font did not load'); failed = true; }
+  if (m.left < lo || m.right > hi) { console.error(`og-images: the ${view} headline spans x ${m.left.toFixed(0)} to ${m.right.toFixed(0)}, outside ${lo} to ${hi}`); failed = true; }
+  if (!m.font) { console.error('og-images: a self-hosted font did not load'); failed = true; }
   const out = path.join(ROOT, 'images', 'og', `${SHARE[view].file}.jpg`);
   await page.screenshot({ path: out, type: 'jpeg', quality: 86 });
   const hash = crypto.createHash('sha1').update(fs.readFileSync(out)).digest('hex').slice(0, 8);
-  console.log(`  images/og/${SHARE[view].file}.jpg  ${Math.round(fs.statSync(out).size / 1024)} KB  "${H1[view]}" (${m.lines} lines)  v=${hash}`);
+  console.log(`  images/og/${SHARE[view].file}.jpg  ${Math.round(fs.statSync(out).size / 1024)} KB  "${H1[view]}" (${m.lines} lines, x ${m.left.toFixed(0)} to ${m.right.toFixed(0)})  v=${hash}`);
   if (view !== 'default') {
     fs.mkdirSync(path.join(ROOT, view), { recursive: true });
     fs.writeFileSync(path.join(ROOT, view, 'index.html'), stub(view, hash));

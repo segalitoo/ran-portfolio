@@ -53,6 +53,10 @@
 
   /* Typography — families */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Headlines: Recia 600, loaded from the Fontshare CDN by a link in each
+     page head (see brand-system/fonts.css). Inter stays for body, nav,
+     card titles and buttons. */
+  --font-head: 'Recia', Georgia, serif;
   /* --font-display is gone. DM Serif Display was declared here and
      rendered zero glyphs sitewide; the hero direction chosen is the
      quiet one, so nothing will use it. Re-add it with a real use, not

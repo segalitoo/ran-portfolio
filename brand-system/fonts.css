@@ -1,12 +1,17 @@
 /* Studio Design System — fonts
 
-   The families are requested by a direct <link> in each page head, not by
-   an @import here. An @import inside a linked stylesheet serialises the
-   chain (HTML -> fonts.css -> Google CSS -> font files), so every page
-   paid a round trip it did not need.
+   Inter and JetBrains Mono are requested by a direct <link> in each page
+   head, not by an @import here. An @import inside a linked stylesheet
+   serialises the chain (HTML -> fonts.css -> Google CSS -> font files), so
+   every page paid a round trip it did not need.
 
    Heebo and Frank Ruhl Libre were dropped: --font-hebrew and --font-serif
    are referenced nowhere in the site. Inter and JetBrains Mono are both
    genuinely rendered (--font-mono is used by six shipped stylesheets).
-   DM Serif Display is still requested while the display-type direction is
-   being decided; if the quiet direction wins it comes out too. */
+   DM Serif Display is no longer requested anywhere.
+
+   Recia (headlines, --font-head, weight 600 only) is served by Fontshare's
+   own CDN, by a direct <link> to its css API in each page head, with
+   preconnects to api.fontshare.com and cdn.fontshare.com. The font file
+   is not in this repo: the ITF Free Font License forbids redistributing
+   it through a public repository, so the site never hosts a copy. */

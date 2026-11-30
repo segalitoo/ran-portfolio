@@ -52,13 +52,13 @@
      With that gone the back link sits directly above, and a nav link
      needs more air than a kicker did.
 
-     Sans at 600 and -0.045em is .o-hero__title exactly, only smaller:
+     Recia at 600 and -0.02em is .o-hero__title exactly, at its own size:
      a project page opened from the landing page should not announce
      itself in a different typeface than the page that linked to it. */
   margin-top: 28px; max-width: 20ch;
-  font-weight: 600;
+  font-family: var(--font-head); font-weight: 600;
   font-size: clamp(2.5rem, 5.4vw, 4.2rem);
-  letter-spacing: -0.045em; line-height: 1.02;
+  letter-spacing: -0.02em; line-height: 1.02;
 }
 
 .pg-alias {
@@ -254,6 +254,9 @@
 
 @media (max-width: 560px) {
   .pg-hero { --hero-pb: 48px; padding-block: 190px var(--hero-pb); }
+  /* 38px, not the clamp's 40: Recia sets a little wider than Inter, and
+     at 40 "Brief generator" split and three titles took a third line. */
+  .pg-h1 { font-size: 2.375rem; }
   .pg-scope__g { grid-template-columns: 1fr; }
   .pg-next a { flex-direction: column; align-items: flex-start; gap: 6px; }
 }

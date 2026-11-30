@@ -79,8 +79,10 @@ them can.
 ## Brand Commitments
 
 - The **Crafel design system** is authoritative and binding. Cobalt `#2563EB`
-  primary, coral `#FF5D52` accent, near-navy `#0C1330` ink, Inter for text and
-  DM Serif Display for display type. Tokens live in `brand-system/tokens.css`
+  primary, coral `#FF5D52` accent, near-navy `#0C1330` ink. Headlines use
+  Recia 600 (Fontshare, ITF Free Font License, loaded from the Fontshare CDN,
+  never hosted in this repo); body, nav, card titles and buttons use Inter.
+  Tokens live in `brand-system/tokens.css`
   and are the source of truth; colours are not to be hardcoded.
 - Name: Ran Segal. No fixed title in the nav or footer: the nav reads
   "Ran Segal" only, and the hero headline frames each `?focus=` track.
