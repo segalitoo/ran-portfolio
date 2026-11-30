@@ -74,6 +74,8 @@
       var ss = slotsAll.filter(function (s) { return s[3] === d; })
         .map(function (s) { return [s[0] * SX, s[1], s[2]]; })
         .sort(function (a, b) { return a[0] - b[0]; });
+      /* Fewer frames than slots: drop the extra slots, leftmost first, so no frame repeats. */
+      while (ss.length > list.length) ss.shift();
       var maxW = Math.max.apply(null, ss.map(function (s) { return s[2]; }));
       var dx = maxW + (phone ? 30 : 60);
       /* More frames than slots: the rest wait off the right edge, one dx

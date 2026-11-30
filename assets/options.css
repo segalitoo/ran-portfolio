@@ -72,6 +72,10 @@
    sits closer to it, so its first row of cards starts above the fold. */
 .o-hero + .o-head,
 .o-hero + .o-band .o-head { padding-top: 48px; }
+@media (min-width: 641px) and (max-width: 1080px) {
+  .o-hero__in { padding-block: 104px 0; }
+  .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 40px; }
+}
 
 /* Set by the head script while a ?focus= track is pending, cleared by the
    script after the last group once the groups are in order. */
@@ -435,7 +439,7 @@
   .o-hero__in { padding-block: 84px 0; }
   .o-hero__title { font-size: 2.15rem; line-height: 1.08; }
   .o-hero__lede { font-size: 1rem; line-height: 1.5; margin-top: 20px; }
-  .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 36px; }
+  .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 32px; }
 }
 /* Recia sets a little wider than Inter: below 340px the default and ai
    headlines took a third line at 2.15rem. 33px keeps them at two. */

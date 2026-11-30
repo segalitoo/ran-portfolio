@@ -41,3 +41,4 @@
             mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 94%, transparent 100%); }
   .hd-f { border-radius: 7px; }
 }
+@media (max-width: 640px) { .hd-field { margin-top: 16px; } }
