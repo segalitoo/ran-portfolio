@@ -27,29 +27,58 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="../brand-system/fonts.css?v=130e404c">
   <link rel="stylesheet" href="../brand-system/tokens.css?v=872b09fe">
-  <link rel="stylesheet" href="../assets/site.css?v=c5156de4">
-  <link rel="stylesheet" href="../assets/inner-g.css?v=35db77cb">
+  <link rel="stylesheet" href="../assets/site.css?v=c7a2b076">
+  <link rel="stylesheet" href="../assets/inner-g.css?v=05c54ab0">
   <link rel="stylesheet" href="../assets/bingo-bay.css?v=dbe6f915">
   <script src="../assets/analytics.js?v=46ce6aca" defer></script>
-  <script src="../assets/site.js?v=0f7e54d3" defer></script>
+  <script src="../assets/site.js?v=597cd68a" defer></script>
   <script src="../assets/bingo-bay.js?v=82fccbc8" defer></script>
+  <script src="../assets/focus-carry.js?v=ec66d624" defer></script>
+  <script>
+    /* ?focus= on a project page: the nav links wait, hidden, until
+       focus-carry.js has put them in the track's order, so the default
+       order never paints (site.css, .is-navsort). DOMContentLoaded comes
+       after every deferred script has run or failed, and the timer is a
+       last resort, so the nav cannot stay hidden. */
+    (function () {
+      try {
+        var f = (new URLSearchParams(location.search).get('focus') || '').trim().toLowerCase();
+        if (f !== 'ops' && f !== 'ai' && f !== 'design') return;
+        var r = document.documentElement;
+        var show = function () { r.classList.remove('is-navsort'); };
+        r.classList.add('is-navsort');
+        document.addEventListener('DOMContentLoaded', show);
+        setTimeout(show, 3000);
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body class="pg bb-scope">
   <nav class="nav" id="nav">
     <div class="nav__in">
-      <a class="nav__me" href="../">Ran Segal <span>&middot; Creative Lead</span></a>
-      <div class="nav__links">
-        <a class="nav__a" href="../#ai">AI tools</a>
-        <a class="nav__a" href="../#bay">Creative</a>
-        <a class="nav__a" href="../#work">Work</a>
+      <a class="nav__me" href="../">Ran Segal</a>
+      <div class="nav__links" id="navLinks">
+        <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+        <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+        <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+        <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+        <a class="nav__a" href="../#contact">Contact</a>
       </div>
+      <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navSheet">Menu <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="nav__theme" id="themeBtn" aria-label="Toggle light and dark theme">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
     </div>
   </nav>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+    <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+    <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+    <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+    <a class="nav__a" href="../#contact">Contact</a>
+  </div>
 
   <main>
     <header class="pg-hero">
@@ -58,7 +87,7 @@
           <a class="pg-back" href="../#bay"><i>&larr;</i> All work</a>
           <h1 class="pg-h1">Bingo Bay, art&#8209;directed with&nbsp;AI</h1>
           <p class="pg-alias">AI creative direction &middot; Casual games &middot; 2026</p>
-          <p class="pg-lede">A large casual games studio asked me to produce a whole Summer Festival event for a new 3D bingo game with AI, and to show the workflow behind it. I locked one art direction before the first render, then made 55 generations answer to it.</p>
+          <p class="pg-lede">A large casual games studio asked me for a whole Summer Festival event for a new 3D bingo game, made with AI. I locked the look first, then judged 55 generations against it.</p>
           <div class="acts"><a class="btn btn--fill" href="#record">See all 55 frames <i>&darr;</i></a></div>
         </div>
         <div class="pg-hero__art bb-hero">
@@ -75,25 +104,25 @@
       <section class="pg-notes">
         <div>
           <h2 class="pg-note__k">What I was asked</h2>
-          <p class="pg-note__d">An AI production workflow, a finished creative package for a limited-time event, and one step of that workflow automated. The event and its world were mine to invent.</p>
+          <p class="pg-note__d">An AI production workflow, a creative package for a limited-time event, and one step of it automated. I invented the event.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I decided</h2>
-          <p class="pg-note__d"><b>Lock the look before generating anything.</b> One render style, one light, eight colours, written down as tokens. Every output was then judged against the lock, not against how I felt about it that day.</p>
+          <p class="pg-note__d"><b>Lock the look before generating anything.</b> One style, one light and 8 colours, written as tokens. Every output was judged against them.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I made</h2>
-          <p class="pg-note__d">Key art, two event screens, a background plate, a five-character cast, a music loop and store copy. Nano Banana Pro on Google Flow for images, Bria for cutouts, Suno for music, and my own hands for everything after.</p>
+          <p class="pg-note__d">Key art, 2 event screens, a background plate, 5 characters and a music loop, with Nano Banana Pro for images and Suno for music.</p>
         </div>
       </section>
 
       <section class="pg-scope">
         <h2 class="pg-scope__k">Scope</h2>
         <div class="pg-scope__g">
-          <p class="pg-scope__i">55 generations, all logged<span>Every reject kept, with the reason it lost</span></p>
-          <p class="pg-scope__i">6 of 55 kept<span>An 11% keep rate: the lock did the filtering, not cautious prompting</span></p>
-          <p class="pg-scope__i">5 characters, 1 prompt<span>One bracketed slot is the only thing that changes</span></p>
-          <p class="pg-scope__i">An 81-second seamless loop<span>Five Suno candidates, finished by hand</span></p>
+          <p class="pg-scope__i">55 generations, all logged<span>Each reject kept with its reason</span></p>
+          <p class="pg-scope__i">6 of 55 kept<span>11%: the lock did the filtering</span></p>
+          <p class="pg-scope__i">5 characters, 1 prompt<span>Only one bracketed slot changes</span></p>
+          <p class="pg-scope__i">An 81-second seamless loop<span>5 Suno candidates, finished by hand</span></p>
         </div>
       </section>
 
@@ -105,9 +134,8 @@
             <li><a href="#cast"><span>02</span>The cast</a></li>
             <li><a href="#pieces"><span>03</span>The pieces</a></li>
             <li><a href="#sound"><span>04</span>The soundtrack</a></li>
-            <li><a href="#copy"><span>05</span>The copy</a></li>
-            <li><a href="#record"><span>06</span>The record</a></li>
-            <li><a href="#process"><span>07</span>The process</a></li>
+            <li><a href="#record"><span>05</span>The record</a></li>
+            <li><a href="#process"><span>06</span>The process</a></li>
           </ol>
         </nav>
 
@@ -116,7 +144,7 @@
           <section class="bb-ch" id="lock">
             <p class="bb-ch__n">01 &middot; The lock</p>
             <h2 class="bb-ch__t">Golden Hour Bay, frozen before the first render.</h2>
-            <p class="bb-ch__d">Glossy, Pixar-like 3D, a low sunset with warm rim light, and eight colours. I wrote it down as tokens and assembled every prompt from them. <b>Nothing was written freehand</b>, so nothing could drift quietly.</p>
+            <p class="bb-ch__d">Glossy, Pixar-like 3D, a low sunset and 8 colours, written as tokens that every prompt was built from.</p>
             <div class="bb-body">
               <div class="bb-two">
                 <div>
@@ -136,8 +164,7 @@
                 </div>
                 <div>
                   <p class="bb-k">Why a file, not a moodboard</p>
-                  <p class="bb-p">A moodboard gets interpreted. A token gets pasted. When the art director changes one, the version goes up and every prompt built from it inherits the change.</p>
-                  <p class="bb-p">Each asset records the version it was made with, so any image in the pack can be traced back to the exact style that produced it. <b>The next event starts from this file, not from a blank prompt.</b></p>
+                  <p class="bb-p">A moodboard gets interpreted. A token gets pasted. The next event starts from this file.</p>
                 </div>
               </div>
 
@@ -152,7 +179,7 @@
           <section class="bb-ch" id="cast">
             <p class="bb-ch__n">02 &middot; The cast</p>
             <h2 class="bb-ch__t">Five characters, one sentence&nbsp;apart.</h2>
-            <p class="bb-ch__d">Four collectible beach pets with silhouettes you can tell apart at icon size, and a host who fronts the event without being a prize. Every character prompt is identical except for <b>one bracketed slot</b>. That is why 45 generations across five animals still read as a single collection.</p>
+            <p class="bb-ch__d">4 collectible pets you can tell apart at icon size, and a host. <b>Every prompt differs by one bracketed slot</b>, so all 5 read as one collection.</p>
             <div class="bb-body">
               <div class="bb-cast">
                 <figure><img src="../images/bingo-bay/cast/coral-360.webp?v=dd909752" srcset="../images/bingo-bay/cast/coral-360.webp?v=dd909752 1x, ../images/bingo-bay/cast/coral-720.webp?v=42500e22 2x" alt="Coral, an orange crab with a hibiscus flower, claws raised" loading="lazy" decoding="async"><figcaption>Coral<span>The cheerful crab</span></figcaption></figure>
@@ -162,15 +189,13 @@
                 <figure><img src="../images/bingo-bay/cast/mango-360.webp?v=a2400080" srcset="../images/bingo-bay/cast/mango-360.webp?v=a2400080 1x, ../images/bingo-bay/cast/mango-720.webp?v=76266662 2x" alt="Mango, a toucan in a flower lei with one wing raised in welcome" loading="lazy" decoding="async"><figcaption>Mango<span>The host, not collectible</span></figcaption></figure>
               </div>
 
-              <div class="bb-two" style="margin-top:40px">
-                <div>
-                  <p class="bb-k">The template</p>
-                  <p class="bb-prompt bb-prompt--copy"><button class="bb-copy" type="button" data-copy="petPrompt">Copy</button><span id="petPrompt">Cute collectible sea-creature character, glossy stylized 3D render, Pixar-like casual mobile game asset. <mark>[CHARACTER: a cheerful orange crab with raised claws and a tiny flower lei]</mark>. Big expressive friendly eyes, soft rounded shapes, glossy highlights, subsurface scattering, warm golden-hour lighting, subtle rim light. Centered, full body, clean neutral soft-gradient background for easy cutout, consistent character style, premium mobile game quality, high detail.</span></p>
-                </div>
+              <!-- The prompt template that sat beside this is gone: chapter 05
+                   shows it under "Show the full prompt". One column is left,
+                   so the row is one column wide; bb-two stays for its label rule. -->
+              <div class="bb-two" style="margin-top:40px;grid-template-columns:minmax(0,1fr)">
                 <div>
                   <p class="bb-k">Judged as a set</p>
-                  <p class="bb-p">Once the five keepers were picked, I put them side by side against the lock instead of approving them one at a time. Splash, Twinkle and Mango came back for a retouch to bring the light, the eye highlights and the cutout edges into line.</p>
-                  <p class="bb-p">Twinkle took 12 rounds, the most of any character. Early versions were either a flat starfish with a face drawn on, or so detailed they broke the collection&rsquo;s soft look.</p>
+                  <p class="bb-p">I judged the 5 keepers side by side against the lock and sent 3 back for a retouch. Twinkle took 12 generations, the most of any.</p>
                 </div>
               </div>
             </div>
@@ -180,7 +205,7 @@
           <section class="bb-ch" id="pieces">
             <p class="bb-ch__n">03 &middot; The pieces</p>
             <h2 class="bb-ch__t">Many candidates, one keeper, finished by hand.</h2>
-            <p class="bb-ch__d">Four visual pieces made from the approved keepers. The art is generated. <b>The interface on top of it is design work</b>, and that part is not done by prompting.</p>
+            <p class="bb-ch__d">The art is generated. <b>The interface on top is design work</b>, and no prompt does that.</p>
             <div class="bb-body bb-stack">
               <figure class="bb-fig">
                 <div class="bb-fig__f">
@@ -189,7 +214,7 @@
                 </div>
                 <figcaption>
                   <span class="bb-fig__t">Event key art <small>10 scene explorations</small></span>
-                  <span class="bb-fig__d">Store art is judged at 160 pixels, not at 2K, so thumbnail readability was the test that decided it. All five faces read small, a clean band holds the event title, and the frame sells the world rather than the bingo card. A critique round moved the four pets to the front and sent the host to a corner: the pets are what the player chases, so they get the frame.</span>
+                  <span class="bb-fig__d">Store art is judged at 160 pixels, so I tested it small. A critique round put the pets in front, since players chase them.</span>
                 </figcaption>
               </figure>
 
@@ -200,7 +225,7 @@
                   </div>
                   <figcaption>
                     <span class="bb-fig__t">Event lobby</span>
-                    <span class="bb-fig__d">One unlocked pet and three locked silhouettes do the selling. The green Play is the only cool, saturated colour on screen, so the eye has one place to land.</span>
+                    <span class="bb-fig__d">One unlocked pet and 3 locked silhouettes do the selling. The green Play is the only cool colour on screen.</span>
                   </figcaption>
                 </figure>
                 <figure class="bb-fig">
@@ -209,7 +234,7 @@
                   </div>
                   <figcaption>
                     <span class="bb-fig__t">Progression</span>
-                    <span class="bb-fig__d">Four tide pools along the shore, three filled and the fourth padlocked. The progress bar reads 3 of 4, and the same green button comes back as Keep Playing.</span>
+                    <span class="bb-fig__d">3 tide pools filled, the fourth padlocked, and the same green button returns as Keep Playing.</span>
                   </figcaption>
                 </figure>
               </div>
@@ -223,7 +248,7 @@
                 </figure>
                 <div>
                   <p class="bb-fig__t">Background plate <small>Base asset</small></p>
-                  <p class="bb-p" style="margin-top:8px">Generated with no characters and no text, on purpose. It sits under the progression screen and under every popup after it, so it had to leave the middle calm enough for panels to land on. It was also the only background of ten rendered in the same 3D style as the cast.</p>
+                  <p class="bb-p" style="margin-top:8px">No characters or text, so popups can land on it. It was the only one of 10 backgrounds in the cast&rsquo;s 3D style.</p>
                 </div>
               </div>
             </div>
@@ -233,7 +258,7 @@
           <section class="bb-ch" id="sound">
             <p class="bb-ch__n">04 &middot; The soundtrack</p>
             <h2 class="bb-ch__t">Picked for the player who hears it forty times.</h2>
-            <p class="bb-ch__d">Five candidates from Suno on one brief: tropical pop, 70 BPM, ukulele, marimba, steel drum. The model gives you raw material. <b>A loop a game can ship is a separate craft step.</b></p>
+            <p class="bb-ch__d">5 Suno candidates on one brief. <b>A loop a game can ship is a separate craft step.</b></p>
             <div class="bb-body">
               <div class="bb-player">
                 <button class="bb-play" id="bbPlay" type="button" aria-label="Play the loop">
@@ -242,7 +267,7 @@
                 </button>
                 <div>
                   <p class="bb-player__t">Bingo at the Beach</p>
-                  <p class="bb-player__s">The game-ready master, looped and limited by hand</p>
+                  <p class="bb-player__s">Looped and limited by hand.</p>
                 </div>
                 <div class="bb-player__bar">
                   <span class="bb-player__time" id="bbCur">0:00</span>
@@ -258,56 +283,21 @@
               <div class="bb-two" style="margin-top:44px">
                 <div>
                   <p class="bb-k">The close call</p>
-                  <p class="bb-p">My ear preferred Sunny Reception. The ukulele felt warmer, and I nearly led with it. So I listened again against the real brief: a loop that has to survive thirty repetitions on a phone speaker without stepping on the win fanfares.</p>
-                  <p class="bb-p">On that test Bingo at the Beach stayed pleasant and Sunny Reception started to grate. <b>I would happily hear the runner-up once. I picked for the player who hears it forty times a session.</b></p>
+                  <p class="bb-p">My ear preferred Sunny Reception. On the real test, 30 repeats on a phone speaker, it grated and Bingo at the Beach held up.</p>
                 </div>
                 <div>
                   <p class="bb-k">Finished by hand</p>
-                  <p class="bb-p">The raw render was not loop-ready. I cut the soft intro that dipped on every repeat, built the loop from the 35 to 117 second section with a two-second equal-power crossfade back into the head, and pulled the true peak from a clipping 0.0 down to &minus;1 dBTP.</p>
-                  <p class="bb-p">The crossfade hides a slightly imperfect beat alignment at the seam. With more time I would re-prompt for a shorter stem with a set bar count rather than keep patching a 2.6-minute render.</p>
+                  <p class="bb-p">I cut the intro and looped the 35 to 117 second section with a 2-second crossfade. The seam is slightly off the beat, so next time I would prompt for a shorter stem.</p>
                 </div>
               </div>
             </div>
           </section>
 
           <!-- 05 ──────────────────────────────────── -->
-          <section class="bb-ch" id="copy">
-            <p class="bb-ch__n">05 &middot; The copy</p>
-            <h2 class="bb-ch__t">Three lines per placement. <span class="bb-nb">One ships.</span></h2>
-            <p class="bb-ch__d">Warm summer energy, collection first, a little gentle urgency. The lines that lost stay on the page with their reason, <b>the same discipline as the contact sheet</b>.</p>
-            <div class="bb-body bb-two bb-copyg">
-              <div>
-                <p class="bb-k">Store feature banner &middot; 5 to 8 words</p>
-                <div class="bb-mock bb-mock--banner">
-                  <span class="bb-mock__tag">Featured event</span>
-                  <p class="bb-mock__line">Summer Festival is here.<br><span class="bb-nb">Collect them all!</span></p>
-                </div>
-                <p class="bb-why"><span class="bb-k">Why it ships</span>The event name and the whole game loop in one line.</p>
-                <ul class="bb-passed">
-                  <li><q>New beach pets. Limited time. Dive in!</q>Punchier, but it drops the festival name.</li>
-                  <li><q>Meet Coral, Shelly, Twinkle and Splash!</q>Names build attachment, but mean nothing before install.</li>
-                </ul>
-              </div>
-              <div>
-                <p class="bb-k">In-game popup &middot; one line and a button</p>
-                <div class="bb-mock bb-mock--popup">
-                  <p class="bb-mock__line">The bay is glowing! Four beach pets are waiting, but only until summer ends.</p>
-                  <span class="bb-mock__btn">Join the festival</span>
-                </div>
-                <p class="bb-why"><span class="bb-k">Why it ships</span>The world first, the deadline second, and the button does the asking.</p>
-                <ul class="bb-passed">
-                  <li><q>Mango&rsquo;s throwing a party at Bingo Bay. Your first pet is already waiting!</q>Personal and host-led. Held back for day-one re-engagement.</li>
-                  <li><q>Twinkle is the rarest catch of the season. Start collecting today!</q>Rarity-led. Better as a mid-event nudge than a launch.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- 06 ──────────────────────────────────── -->
           <section class="bb-ch" id="record">
-            <p class="bb-ch__n">06 &middot; The record</p>
+            <p class="bb-ch__n">05 &middot; The record</p>
             <h2 class="bb-ch__t">All 55 frames, nothing hidden.</h2>
-            <p class="bb-ch__d">Exported from the Google Flow gallery I worked in, four prompts per batch. <b>The rejects are where the decisions show.</b> The keepers are only the result. Hover a frame for why it lost, or open it.</p>
+            <p class="bb-ch__d">Exported from the Google Flow gallery I worked in. <b>The rejects show the decisions.</b> Hover a frame for why it lost.</p>
             <div class="bb-body">
               <div class="bb-stats">
                 <p class="bb-stat"><b>55</b><span>generations</span></p>
@@ -325,29 +315,29 @@
               <div class="bb-sheet" id="bbSheet"></div>
 
               <ol class="bb-rules">
-                <li><b>Brown eyes</b>Warm brown with big catchlights. Blue, green or winking was out.</li>
-                <li><b>No outside props</b>Nothing one character holds that the others do not: no pedestals, branches or medals.</li>
-                <li><b>One warm ground</b>A peach-to-cream studio gradient. Real skies, bokeh and cool greys were out.</li>
-                <li><b>One material</b>Glossy vinyl toy. Ceramic, painterly or flat renders were out.</li>
+                <li><b>Brown eyes</b>Blue, green or winking was out.</li>
+                <li><b>No outside props</b>Nothing one pet holds that the others don&rsquo;t.</li>
+                <li><b>One warm ground</b>Peach to cream. No skies, bokeh or cool greys.</li>
+                <li><b>One material</b>Glossy vinyl toy. Ceramic, painterly or flat was out.</li>
               </ol>
 
-              <a class="bb-link" href="brief-generator/iteration-log.html">Open the iteration log, where every frame has its verdict <i>&rarr;</i></a>
+              <a class="bb-link" href="brief-generator/iteration-log.html">Every frame&rsquo;s verdict, in the iteration log <i>&rarr;</i></a>
             </div>
           </section>
 
-          <!-- 07 ──────────────────────────────────── -->
+          <!-- 06 ──────────────────────────────────── -->
           <section class="bb-ch" id="process">
-            <p class="bb-ch__n">07 &middot; The process</p>
+            <p class="bb-ch__n">06 &middot; The process</p>
             <h2 class="bb-ch__t">Nine stages, and a person at every&nbsp;gate.</h2>
-            <p class="bb-ch__d">Everything above came out of one workflow, written so it can run again: AI doing the volume at each stage, and one named person signing each one off. <b>It has its own page</b>, where every stage links back to the chapter here where it ran.</p>
+            <p class="bb-ch__d">Everything above came out of one workflow: AI does the volume, and a named person signs off each stage.</p>
             <a class="bb-link" href="ai-workflow.html">The AI production workflow <i>&rarr;</i></a>
           </section>
         </div>
       </div>
 
       <nav class="pg-next">
-        <a href="brief-generator.html">
-          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">Brief generator</span></span>
+        <a href="tradersmood.html">
+          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">What the chart doesn&rsquo;t&nbsp;show.</span></span>
           <i>&rarr;</i>
         </a>
       </nav>

@@ -3,7 +3,9 @@
 
 Copies what the page shows, at the sizes the page uses, and nothing else.
 
-    python3 tools/tradersmood-assets.py --src ~/The5ers
+    python3 tools/tradersmood-assets.py --src ~/Claude/The5ers
+    python3 tools/tradersmood-assets.py --guests-only   # just the home card
+    python3 tools/tradersmood-assets.py --guest-videos-only   # just the three guest clips
 """
 import argparse, json, os, shutil, subprocess
 from PIL import Image
@@ -32,10 +34,74 @@ def pair(src, rel, w):
     save(im, f"{rel}-{w * 2}.webp", w * 2)
 
 
+def guests(src):
+    """The home card: three guests from the Short, each on the set under the
+    neon brackets in their mood colour (Maya calm blue, Priya tense orange,
+    Marcus heavy purple). 16:9, 1600x900 and 800x450.
+
+    Each 768x1376 start frame is scaled to a 533px column and cropped to
+    900px tall from 30 per cent of the overflow, which keeps the bracket
+    tops and the faces in. A 4px seam the colour of the set sits between
+    the columns, so the three read as three takes of one set."""
+    W, H = 1600, 900
+    ground = (14, 14, 16)  # #0E0E10
+    col = W // 3
+    canvas = Image.new("RGB", (W, H), ground)
+    for i, n in enumerate(["maya", "priya", "marcus"]):
+        f = Image.open(os.path.join(src, f"assets/tradersmood/short/{n}-start-frame.png")).convert("RGB")
+        f = f.resize((col, round(f.height * col / f.width)), Image.LANCZOS)
+        top = round((f.height - H) * 0.30)
+        canvas.paste(f.crop((0, top, col, top + H)), (i * col, 0))
+    for i in (1, 2):
+        canvas.paste(Image.new("RGB", (4, H), ground), (i * col - 2, 0))
+    os.makedirs(os.path.join(ROOT, "images", "card"), exist_ok=True)
+    canvas.save(os.path.join(ROOT, "images/card/tradersmood-guests-1600.webp"), "WEBP", quality=84, method=6)
+    canvas.resize((800, 450), Image.LANCZOS).save(os.path.join(ROOT, "images/card/tradersmood-guests-800.webp"), "WEBP", quality=84, method=6)
+    print("home card written to images/card/tradersmood-guests-{1600,800}.webp")
+
+
+# The three guest clips at the end of "Every format": one per mood, the
+# guest speaking on the set. Priya is take 2: take 1 holds a hard scowl and
+# its audio clips at 0 dBFS; take 2 moves from worried to a small smile.
+GUEST_CLIPS = [("maya", "maya-flow-set-take1"), ("priya", "priya-flow-set-take2"),
+               ("marcus", "marcus-flow-set-take1")]
+
+
+def guest_videos(src):
+    """4:5 crops from y=110 (brackets and face stay in), 640x800, H.264 CRF 27
+    with faststart, loudness -20 LUFS, AAC 96k. The poster is frame 0, the
+    clip's own start still, as a WEBP."""
+    short = os.path.join(src, "assets/tradersmood/short")
+    os.makedirs(MEDIA, exist_ok=True)
+    for key, name in GUEST_CLIPS:
+        out = os.path.join(MEDIA, f"guest-{key}.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(short, name + ".mp4"),
+                        "-vf", "crop=720:900:0:110,scale=640:800:flags=lanczos,format=yuv420p",
+                        "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-profile:v", "high",
+                        "-movflags", "+faststart",
+                        "-af", "loudnorm=I=-20:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "96k", "-ac", "2",
+                        out], check=True)
+        png = f"/tmp/guest-{key}-poster.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", out, "-frames:v", "1", png], check=True)
+        Image.open(png).save(os.path.join(MEDIA, f"guest-{key}-poster.webp"), "WEBP", quality=80, method=6)
+        os.remove(png)
+        print(f"  guest-{key}.mp4 {os.path.getsize(out) // 1024} KB, poster "
+              f"{os.path.getsize(os.path.join(MEDIA, f'guest-{key}-poster.webp')) // 1024} KB")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=os.path.expanduser("~/The5ers"))
+    # The take-home repo lives at ~/Claude/The5ers, not ~/The5ers.
+    ap.add_argument("--src", default=os.path.expanduser("~/Claude/The5ers"))
+    ap.add_argument("--guests-only", action="store_true", help="only rebuild the home card")
+    ap.add_argument("--guest-videos-only", action="store_true", help="only rebuild the three guest clips")
     a = ap.parse_args()
+    if a.guests_only:
+        guests(a.src)
+        return
+    if a.guest_videos_only:
+        guest_videos(a.src)
+        return
     fig = os.path.join(a.src, "assets/covers/figma-v3")
     v3 = os.path.join(a.src, "site-v3/public")
 
@@ -80,6 +146,8 @@ def main():
     og = og.crop((0, (og.height - 630) // 2, 1200, (og.height - 630) // 2 + 630))
     os.makedirs(os.path.join(ROOT, "images", "og"), exist_ok=True)
     og.save(os.path.join(ROOT, "images/og/tradersmood.jpg"), "JPEG", quality=86)
+    guests(a.src)
+    guest_videos(a.src)
     print("tradersmood assets written to", os.path.relpath(OUT, ROOT), "and", os.path.relpath(MEDIA, ROOT))
 
 

@@ -6,16 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C1020" media="(prefers-color-scheme: dark)">
-  <title>Ran Segal · Creative Lead | AI production tools</title>
-  <meta name="description" content="I lead creative teams and build the tools that make them faster. 14 years managing design at Payoneer and Taptica, and AI production tools I design, code and ship on my own.">
+  <title>Ran Segal | Brand Systems, DesignOps &amp; AI Workflows</title>
+  <meta name="description" content="15+ years leading international design teams and enterprise brand systems. Now I build AI production pipelines and custom tools that keep quality high at speed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://segalitoo.github.io/ran-portfolio/">
-  <meta property="og:title" content="Ran Segal · Creative Lead | AI production tools">
-  <meta property="og:description" content="I lead creative teams and build the tools that make them faster. 14 years managing design at Payoneer and Taptica, and AI production tools I design, code and ship on my own.">
+  <meta property="og:title" content="Ran Segal | Brand Systems, DesignOps &amp; AI Workflows">
+  <meta property="og:description" content="15+ years leading international design teams and enterprise brand systems. Now I build AI production pipelines and custom tools that keep quality high at speed.">
   <meta property="og:image" content="https://segalitoo.github.io/ran-portfolio/images/og/home.jpg?v=4cd3306d">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ran Segal · Creative Lead | AI production tools">
-  <meta name="twitter:description" content="I lead creative teams and build the tools that make them faster. 14 years managing design at Payoneer and Taptica, and AI production tools I design, code and ship on my own.">
+  <meta name="twitter:title" content="Ran Segal | Brand Systems, DesignOps &amp; AI Workflows">
+  <meta name="twitter:description" content="15+ years leading international design teams and enterprise brand systems. Now I build AI production pipelines and custom tools that keep quality high at speed.">
   <meta name="twitter:image" content="https://segalitoo.github.io/ran-portfolio/images/og/home.jpg?v=4cd3306d">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,51 +23,160 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="brand-system/fonts.css?v=130e404c">
   <link rel="stylesheet" href="brand-system/tokens.css?v=872b09fe">
-  <link rel="stylesheet" href="assets/site.css?v=c5156de4">
+  <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-field.css?v=cc79871f">
-  <link rel="stylesheet" href="assets/options.css?v=fd3243f3">
+  <link rel="stylesheet" href="assets/options.css?v=e277da82">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
-  <script src="assets/site.js?v=0f7e54d3" defer></script>
+  <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-field.js?v=9bd44810" defer></script>
   <script src="assets/options.js?v=2116905c" defer></script>
+  <script src="assets/focus-carry.js?v=ec66d624" defer></script>
+  <script>
+    /* ?focus= tracks: ops, ai, design. Anything else, or nothing, is the
+       default view, which is the markup as written. Nothing is stored:
+       strip the parameter and the default view is back. This only marks
+       the track; the hero script and the script after the last group do
+       the work, and the groups stay hidden (options.css) until the second
+       one has put them in order, so the default order never flashes. */
+    (function () {
+      try {
+        var f = (new URLSearchParams(location.search).get('focus') || '').trim().toLowerCase();
+        if (f === 'ops' || f === 'ai' || f === 'design') {
+          document.documentElement.setAttribute('data-focus', f);
+          document.documentElement.classList.add('is-routing');
+        }
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body>
   <nav class="nav" id="nav">
     <div class="nav__in">
-      <a class="nav__me" href="#top">Ran Segal <span>&middot; Creative Lead</span></a>
-      <div class="nav__links">
-        <a class="nav__a" href="#work">Work</a>
-        <a class="nav__a" href="#bay">Creative</a>
-        <a class="nav__a" href="#ai">AI tools</a>
+      <a class="nav__me" href="#top">Ran Segal</a>
+      <div class="nav__links" id="navLinks">
+        <a class="nav__a" href="#work" data-group="g1">Brand systems</a>
+        <a class="nav__a" href="#tools" data-group="g2">AI systems</a>
+        <a class="nav__a" href="#bay" data-group="g3">AI creative</a>
+        <a class="nav__a" href="#ai" data-group="g5">Side projects</a>
         <a class="nav__a" href="#contact">Contact</a>
       </div>
+      <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navSheet">Menu <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="nav__theme" id="themeBtn" aria-label="Toggle light and dark theme">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
     </div>
   </nav>
+  <!-- The phone and tablet menu (860px and below): the same six links, in
+       the same order. A sibling of the nav, not a child, so it is not
+       caught in the nav's backdrop-filter. site.js opens and closes it. -->
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a class="nav__a" href="#work" data-group="g1">Brand systems</a>
+    <a class="nav__a" href="#tools" data-group="g2">AI systems</a>
+    <a class="nav__a" href="#bay" data-group="g3">AI creative</a>
+    <a class="nav__a" href="#ai" data-group="g5">Side projects</a>
+    <a class="nav__a" href="#contact">Contact</a>
+  </div>
 
 
   <main id="top">
     <section class="o-hero" data-hero-field>
       <div class="o-wrap o-hero__in">
-        <h1 class="o-hero__title">I lead creative teams and build the <em>tools</em> that make them faster.</h1>
-        <p class="o-hero__lede">14&nbsp;years managing design at Payoneer and Taptica, across brand
-          systems, global websites and design operations. I&nbsp;build my own products too, taking
-          each one from the first sketch through the code to something people use.</p>
+        <h1 class="o-hero__title" id="heroTitle">Brand systems at scale,<br class="o-br"> backed by working AI workflows.</h1>
+        <p class="o-hero__lede" id="heroLede">15+ years leading international design teams, enterprise brand infrastructure, and performance studios. Today I build repeatable AI production pipelines and custom tools that keep quality high at speed.</p>
+        <!-- The wall: two slow columns of the work beside the headline, two
+             frames per group, in the view's order (the script below). Desktop
+             only, decoration for screen readers: the same work is listed in
+             full below, so no links and empty alts. -->
+        <div class="o-wall" aria-hidden="true">
+          <div class="o-wall__col">
+            <img data-group="g1" src="images/hero/customer-image-library-400.webp?v=2c421b4b" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g2" src="images/hero/mint-400.webp?v=2771fb66" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g3" src="images/hero/bingo-bay-keyart-400.webp?v=9e313497" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g5" src="images/hero/zoom-for-kids-400.webp?v=76a76eaa" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+          </div>
+          <div class="o-wall__col">
+            <img data-group="g1" src="images/hero/brand-portal-400.webp?v=edb8f9c9" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g2" src="images/hero/ai-workflow-400.webp?v=f5b2cfcf" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g3" src="images/hero/tradersmood-guests-400.webp?v=ad29d72e" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+            <img data-group="g5" src="images/hero/naymo-400.webp?v=97786ca8" alt="" width="400" height="300" decoding="async" fetchpriority="low">
+          </div>
+        </div>
+        <script>
+          /* Hero copy and title for ?focus= tracks. Inline and right after
+             the lede, so the swap lands before the hero is first painted.
+             The markup above is the default view. */
+          /* The wall: each column takes the view's group order, then holds
+             its list twice, so translateY(-50%) loops without a seam. The
+             default view keeps the markup order. Keep ORDER in sync with the
+             group-order script after G5 and with focus-carry.js. */
+          (function () {
+            var ORDER = {
+              ops: ['g1', 'g2', 'g5', 'g3'],
+              ai: ['g3', 'g2', 'g5', 'g1'],
+              design: ['g1', 'g3', 'g2', 'g5']
+            };
+            var order = ORDER[document.documentElement.getAttribute('data-focus')];
+            Array.prototype.forEach.call(document.querySelectorAll('.o-wall__col'), function (col) {
+              var imgs = Array.prototype.slice.call(col.children);
+              if (order) order.forEach(function (g) {
+                imgs.forEach(function (im) { if (im.getAttribute('data-group') === g) col.appendChild(im); });
+              });
+              Array.prototype.slice.call(col.children).forEach(function (im) { col.appendChild(im.cloneNode(true)); });
+            });
+          })();
+          (function () {
+            var T = {
+              ops: {
+                title: 'Ran Segal | Design Operations & AI Enablement',
+                h1: ['Design operations, brand systems,', 'and working AI tools.'],
+                lede: '15+ years scaling multi-site creative teams, enterprise DAM platforms, and vendor operations. Now building practical AI workflows, internal tools, and agent architectures that remove production bottlenecks.'
+              },
+              ai: {
+                title: 'Ran Segal | AI Creative Systems & Brand Design',
+                h1: ['AI creative pipelines, visual systems,', 'and live prototypes.'],
+                lede: '15+ years of brand direction and high-volume performance creative, now focused on Figma Weave workflows, programmatic video and ad pipelines, 3D craft, and custom tools built with code.'
+              },
+              design: {
+                title: 'Ran Segal | Brand & Marketing Design Lead',
+                h1: ['Brand identity, art direction,', 'and marketing systems built for scale.'],
+                lede: '15+ years designing visual languages, website redesigns, global campaigns, and commercial productions, backed by modern AI workflows built for craft and speed.'
+              }
+            };
+            var t = T[document.documentElement.getAttribute('data-focus')];
+            if (!t) return;
+            document.title = t.title;
+            /* Two strings, joined by the same .o-br break the markup has:
+               after the comma on desktop, hidden on a phone. DOM calls, not
+               innerHTML. */
+            var h = document.getElementById('heroTitle');
+            h.textContent = t.h1[0];
+            var br = document.createElement('br');
+            br.className = 'o-br';
+            h.append(br, ' ' + t.h1[1]);
+            document.getElementById('heroLede').textContent = t.lede;
+          })();
+        </script>
       </div>
     </section>
 
-    <!-- ── Payoneer: four across, the fifth behind the disclosure ── -->
-    <section class="o-wrap o-head" id="work">
-      <span class="o-eyebrow">Selected work</span>
+    <!-- ══ Groups ═════════════════════════════════════════════
+         Four fixed groups. A ?focus= track only changes the order the
+         groups come in; cards never move between groups, and the order
+         inside a group never changes. Every node of a group carries
+         data-group, and the script after G5 moves them in DOM order, so
+         reading order, tab order and visual order stay the same thing.
+         The order written here is the default view. -->
+
+    <!-- ── G1 · Payoneer systems: four across, the fifth behind the disclosure ── -->
+    <section class="o-wrap o-head" id="work" data-group="g1">
+      <span class="o-eyebrow">Brand systems</span>
       <h2 class="o-h2">Design leadership at Payoneer.</h2>
-      <p class="o-lede">5&nbsp;systems built between 2022 and 2025, each solving the same underlying problem: how a global brand stays consistent while hundreds of people ship in parallel.</p>
+      <p class="o-lede">5&nbsp;systems built between 2022 and 2025. Each one answers the same question: how a global brand stays consistent while hundreds of people ship in parallel.</p>
     </section>
-    <div class="o-wrap">
+    <div class="o-wrap" data-group="g1">
       <div class="f-grid">
 
         <article class="f-card rv">
@@ -201,21 +310,20 @@
       </div>
     </div>
 
-    <!-- ── Creative direction: one wide card, one normal ─────── -->
-    <div class="o-band">
-    <section class="o-wrap o-head" id="bay">
-      <span class="o-eyebrow">Creative direction with AI</span>
-      <h2 class="o-h2">A workflow, an event run through&nbsp;it,<br class="o-br"> and the tool that automates&nbsp;it.</h2>
-      <p class="o-lede">A brief from a large casual games studio: how I would run AI production, a whole summer event for a new 3D bingo game made that way, and one of its steps automated.</p>
+    <!-- ── G2 · AI team tooling: four across ── -->
+    <section class="o-wrap o-head" id="tools" data-group="g2">
+      <span class="o-eyebrow">AI production systems</span>
+      <h2 class="o-h2">I build the rules AI work runs on.</h2>
+      <p class="o-lede">Two came from a games-studio brief, two I built on my own. Each one settles who signs off, what the brand allows or how an agent behaves, before the AI runs.</p>
     </section>
-    <div class="o-wrap">
-      <div class="f-grid f-grid--bay">
+    <div class="o-wrap" data-group="g2">
+      <div class="f-grid">
 
         <article class="f-card rv">
           <div class="f-frame">
             <img src="images/card/ai-workflow-640.webp?v=f2063084"
                  srcset="images/card/ai-workflow-640.webp?v=f2063084 640w, images/card/ai-workflow-320.webp?v=e82f3f0e 320w"
-                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
+                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
                  alt="The workflow map: nine stages in three phases, define, produce and ship, each with the person who signs it off" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/ai-workflow.html">AI production workflow</a></h3>
@@ -236,10 +344,93 @@
 
         <article class="f-card rv">
           <div class="f-frame">
-            <img src="images/card/bingo-bay-sq-640.webp?v=1c06c2ab"
-                 srcset="images/card/bingo-bay-sq-640.webp?v=1c06c2ab 640w, images/card/bingo-bay-sq-320.webp?v=85aeccce 320w"
-                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
-                 alt="The Bingo Bay Summer Festival logo, Mango the toucan waving above the game name" width="640" height="600" loading="lazy" decoding="async">
+            <img src="images/card/brief-generator-640.webp?v=b6852408"
+                 srcset="images/card/brief-generator-640.webp?v=b6852408 640w, images/card/brief-generator-320.webp?v=3edd81dd 320w"
+                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
+                 alt="The brief generator: a short request form above the creative brief it writes, art direction locks included" width="640" height="600" loading="lazy" decoding="async">
+          </div>
+          <h3 class="f-card__t"><a href="work/brief-generator.html">Brief generator</a></h3>
+          <p class="f-card__d">Leads write every asset brief from scratch. This one builds it from a two-minute request and the locked art direction, so the lead only has to approve it.</p>
+          <div class="f-card__acts">
+            <!-- Decoration, not a second link: the card title already stretches
+                 over the whole card, so an anchor here made every card
+                 announce twice. -->
+            <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
+          </div>
+          <!-- The real click target for the whole card. A pseudo-element
+               overlay looked right to elementFromPoint but the browser
+               attributes a hit on it to the parent, so every part of the
+               card except the title text was dead. aria-hidden and
+               tabindex="-1" keep the title the one announced, focusable link. -->
+          <a class="f-card__hit" href="work/brief-generator.html" aria-hidden="true" tabindex="-1"></a>
+        </article>
+
+        <article class="f-card rv">
+          <div class="f-frame">
+            <img src="images/card/mint-640.webp?v=0b13c435"
+                 srcset="images/card/mint-640.webp?v=0b13c435 640w, images/card/mint-320.webp?v=44153b56 320w"
+                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
+                 alt="The ad generator canvas: one prompt panel feeding Ship4WD ads across Facebook, story and Instagram formats" width="640" height="600" loading="lazy" decoding="async">
+          </div>
+          <h3 class="f-card__t"><a href="work/mint-g.html">On-brand ad generator</a></h3>
+          <p class="f-card__d">Mint takes a brand kit and a prompt and returns every size. I built it on my own, after watching Payoneer designers redraw the same ad a fourth time.</p>
+          <div class="f-card__acts">
+            <!-- Decoration, not a second link: the card title already stretches
+                 over the whole card, so an anchor here made every card
+                 announce twice. -->
+            <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
+          </div>
+          <!-- The real click target for the whole card. A pseudo-element
+               overlay looked right to elementFromPoint but the browser
+               attributes a hit on it to the parent, so every part of the
+               card except the title text was dead. aria-hidden and
+               tabindex="-1" keep the title the one announced, focusable link. -->
+          <a class="f-card__hit" href="work/mint-g.html" aria-hidden="true" tabindex="-1"></a>
+        </article>
+
+        <!-- The one card that leaves the site. Same card, two differences:
+             the links open the live app in a new tab, and the action row
+             says so with a north-east arrow and hidden text for screen
+             readers. -->
+        <article class="f-card f-card--ext rv">
+          <div class="f-frame">
+            <img src="images/card/agent-blueprint-640.webp?v=45bf2607"
+                 srcset="images/card/agent-blueprint-640.webp?v=45bf2607 640w, images/card/agent-blueprint-320.webp?v=8c720e04 320w"
+                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
+                 alt="The Agent Blueprint file tree: CLAUDE.md as the entry point, then six numbered layers, Soul, Identity, Security, Memory, Agents and Handoff, each with its own markdown file" width="640" height="600" loading="lazy" decoding="async">
+          </div>
+          <h3 class="f-card__t"><a href="https://agent-blueprint-sandy.vercel.app/" target="_blank" rel="noopener">Agent Blueprint<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="f-card__d">An autonomous agent needs a persona, guardrails and a memory that persists. I built a web app that lays all three out as six layers.</p>
+          <div class="f-card__acts">
+            <span class="f-btn" aria-hidden="true">View live app <i>&nearr;</i></span>
+          </div>
+          <a class="f-card__hit" href="https://agent-blueprint-sandy.vercel.app/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"></a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── G3 · AI creative craft: two equal cards, Bingo Bay then
+         TradersMood (moved here from its own group). The wrapper is only
+         there so the ?focus= script moves the group as one node. ── -->
+    <div class="o-band" data-group="g3">
+    <section class="o-wrap o-head" id="bay">
+      <!-- TradersMood had its own group, #brand. Old links to #brand land
+           here now, the group it moved into. -->
+      <span id="brand"></span>
+      <span class="o-eyebrow">Creative direction with AI</span>
+      <h2 class="o-h2">Work I art-directed with AI.</h2>
+      <p class="o-lede">A summer event for a new 3D bingo game, and a brand for a trading podcast. Each page shows what I kept, what I dropped and why.</p>
+    </section>
+    <div class="o-wrap">
+      <div class="f-grid f-grid--two">
+
+        <article class="f-card rv">
+          <div class="f-frame">
+            <img src="images/bingo-bay/keyart-720.webp?v=0afd9c1b"
+                 srcset="images/bingo-bay/keyart-720.webp?v=0afd9c1b 720w, images/bingo-bay/keyart-1440.webp?v=35ad073f 1440w"
+                 sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
+                 alt="Bingo Bay Summer Festival key art: Mango the toucan above the event banner, with the crab, turtle, starfish and dolphin on the beach" width="720" height="402" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/bingo-bay.html">Art-directing an event with AI</a></h3>
           <p class="f-card__d">A studio asked for a whole event made with AI. I locked the look before the first render, then kept all 55 generations and the reason each one lost.</p>
@@ -259,52 +450,13 @@
 
         <article class="f-card rv">
           <div class="f-frame">
-            <img src="images/card/brief-generator-640.webp?v=b6852408"
-                 srcset="images/card/brief-generator-640.webp?v=b6852408 640w, images/card/brief-generator-320.webp?v=3edd81dd 320w"
-                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
-                 alt="The brief generator: a short request form above the creative brief it writes, art direction locks included" width="640" height="600" loading="lazy" decoding="async">
-          </div>
-          <h3 class="f-card__t"><a href="work/brief-generator.html">Brief generator</a></h3>
-          <p class="f-card__d">Leads write every asset brief from scratch. This one builds it from a two-minute request and the locked art direction, so the lead only has to approve it.</p>
-          <div class="f-card__acts">
-            <!-- Decoration, not a second link: the card title already stretches
-                 over the whole card, so an anchor here made every card
-                 announce twice. -->
-            <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
-          </div>
-          <!-- The real click target for the whole card. A pseudo-element
-               overlay looked right to elementFromPoint but the browser
-               attributes a hit on it to the parent, so every part of the
-               card except the title text was dead. aria-hidden and
-               tabindex="-1" keep the title the one announced, focusable link. -->
-          <a class="f-card__hit" href="work/brief-generator.html" aria-hidden="true" tabindex="-1"></a>
-        </article>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- ── Brand direction: one brief, one wide card ── -->
-    <section class="o-wrap o-head" id="brand">
-      <span class="o-eyebrow">Brand direction</span>
-      <h2 class="o-h2">A podcast brand, built on one&nbsp;question.</h2>
-      <p class="o-lede">A brief from a trading firm: the idea, the look and the episode covers for a new video podcast about people who trade.</p>
-    </section>
-    <div class="o-wrap">
-      <div class="f-grid f-grid--bay">
-        <article class="f-card f-card--wide rv">
-          <div class="f-frame">
-            <picture>
-              <source media="(min-width: 861px)" sizes="46vw"
-                      srcset="images/card/tradersmood-wide-800.webp?v=2c704f5e 800w, images/card/tradersmood-wide-1600.webp?v=9eb985e3 1600w">
-              <img src="images/card/tradersmood-640.webp?v=00b96252"
-                   srcset="images/card/tradersmood-640.webp?v=00b96252 640w, images/card/tradersmood-320.webp?v=1a9916cb 320w"
-                   sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
-                   alt="A TradersMood episode cover: the guest in black and white against a dark wall of ticker numbers, EP. 9 CLEAR top right and a hand-drawn yellow line crossing behind him" width="640" height="600" loading="lazy" decoding="async">
-            </picture>
+            <img src="images/card/tradersmood-guests-800.webp?v=a0266cc6"
+                 srcset="images/card/tradersmood-guests-800.webp?v=a0266cc6 800w, images/card/tradersmood-guests-1600.webp?v=859ce420 1600w"
+                 sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
+                 alt="3 AI-made TradersMood guests on the dark studio set, each under neon brackets in their mood colour: blue for calm, orange for tense, purple for heavy." width="800" height="450" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/tradersmood.html">What the chart doesn&rsquo;t show</a></h3>
-          <p class="f-card__d">Trading shows talk about profits. I built this one around how the week felt: one guest, one sentence they said, and a hand-drawn line that shows their week.</p>
+          <p class="f-card__d">A trading firm asked for a podcast brand. I built it on how the week felt: one guest, one of 4 moods, one colour. I made the guests and the set with AI.</p>
           <div class="f-card__acts">
             <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
           </div>
@@ -315,24 +467,26 @@
                tabindex="-1" keep the title the one announced, focusable link. -->
           <a class="f-card__hit" href="work/tradersmood.html" aria-hidden="true" tabindex="-1"></a>
         </article>
+
       </div>
     </div>
+    </div>
 
-    <!-- ── AI side projects: four across ────────────────────────── -->
-    <section class="o-wrap o-head" id="ai">
-      <span class="o-eyebrow">AI side projects</span>
+    <!-- ── G5 · Shipped code: three across ── -->
+    <section class="o-wrap o-head" id="ai" data-group="g5">
+      <span class="o-eyebrow">Side projects</span>
       <h2 class="o-h2">Tools I built for myself, then shipped.</h2>
-      <p class="o-lede">4&nbsp;products I built on my own. Each started as a daily annoyance and ended as something other people use.</p>
+      <p class="o-lede">3&nbsp;products I built on my own. Each started as a daily annoyance and ended as something other people use.</p>
     </section>
-    <div class="o-wrap">
-      <div class="f-grid">
+    <div class="o-wrap" data-group="g5">
+      <div class="f-grid f-grid--bay">
 
         <article class="f-card rv">
           <div class="f-frame">
             <img src="images/card/naymo-640.webp?v=98835f50"
                  srcset="images/card/naymo-640.webp?v=98835f50 640w, images/card/naymo-320.webp?v=4ab46b3a 320w"
-                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
-                 alt="The Naymo launcher over a dark browser, Figma matched and highlighted above the other open tabs" width="640" height="598" decoding="async" fetchpriority="high">
+                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
+                 alt="The Naymo launcher over a dark browser, Figma matched and highlighted above the other open tabs" width="640" height="598" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/naymo-g.html">Voice tab switching</a></h3>
           <p class="f-card__d">I keep 40&nbsp;tabs open and never click the right one first time. Now I hit a&nbsp;hotkey, say any part of its name, and Chrome is already there.</p>
@@ -354,7 +508,7 @@
           <div class="f-frame">
             <img src="images/card/zoom-for-kids-640.webp?v=4a19cfa2"
                  srcset="images/card/zoom-for-kids-640.webp?v=4a19cfa2 640w, images/card/zoom-for-kids-320.webp?v=dce63e79 320w"
-                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
+                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
                  alt="The Zoom for Kids panel in Hebrew, with reaction buttons, raise hand and a large mute toggle" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/zoom-for-kids-g.html">Kid-friendly Zoom</a></h3>
@@ -375,32 +529,9 @@
 
         <article class="f-card rv">
           <div class="f-frame">
-            <img src="images/card/mint-640.webp?v=0b13c435"
-                 srcset="images/card/mint-640.webp?v=0b13c435 640w, images/card/mint-320.webp?v=44153b56 320w"
-                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
-                 alt="The ad generator canvas: one prompt panel feeding Ship4WD ads across Facebook, story and Instagram formats" width="640" height="600" loading="lazy" decoding="async">
-          </div>
-          <h3 class="f-card__t"><a href="work/mint-g.html">On-brand ad generator</a></h3>
-          <p class="f-card__d">Mint takes a brand kit and a prompt and returns every size. I built it after watching Payoneer designers redraw the same ad a fourth time.</p>
-          <div class="f-card__acts">
-            <!-- Decoration, not a second link: the card title already stretches
-                 over the whole card, so an anchor here made every card
-                 announce twice. -->
-            <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
-          </div>
-          <!-- The real click target for the whole card. A pseudo-element
-               overlay looked right to elementFromPoint but the browser
-               attributes a hit on it to the parent, so every part of the
-               card except the title text was dead. aria-hidden and
-               tabindex="-1" keep the title the one announced, focusable link. -->
-          <a class="f-card__hit" href="work/mint-g.html" aria-hidden="true" tabindex="-1"></a>
-        </article>
-
-        <article class="f-card rv">
-          <div class="f-frame">
             <img src="images/card/shhh-640.webp?v=fc6060d9"
                  srcset="images/card/shhh-640.webp?v=fc6060d9 640w, images/card/shhh-320.webp?v=76ca7968 320w"
-                 sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
+                 sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
                  alt="Shhh dictating into Notes.app, the recording pill showing the phrase as it lands in the document" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/shhh-g.html">Voice typing for Mac</a></h3>
@@ -422,6 +553,50 @@
       </div>
     </div>
 
+    <script>
+      /* Group order for ?focus= tracks. Runs here, after the last group
+         and before the contact section, so the groups are parsed and
+         nothing below them is. Each group's nodes are moved in front of
+         this script in the track's order. The head script hid the groups
+         while a track was pending; that class comes off in finally, so a
+         failure here still shows the page in its default order. */
+      (function () {
+        var root = document.documentElement;
+        try {
+          /* Keep in sync with the ORDER map in focus-carry.js (same folder as site.js)
+             and with the hero wall's copy in the hero script. */
+          var ORDER = {
+            ops: ['g1', 'g2', 'g5', 'g3'],
+            ai: ['g3', 'g2', 'g5', 'g1'],
+            design: ['g1', 'g3', 'g2', 'g5']
+          };
+          var order = ORDER[root.getAttribute('data-focus')];
+          var me = document.currentScript;
+          if (!order || !me) return;
+          var main = me.parentNode;
+          order.forEach(function (g) {
+            var nodes = main.querySelectorAll(':scope > [data-group="' + g + '"]');
+            for (var i = 0; i < nodes.length; i++) main.insertBefore(nodes[i], me);
+          });
+          /* The nav follows the page: the same groups in the same order,
+             Contact last. In the bar and in the phone sheet. Both are
+             parsed already, since they sit above main. */
+          ['navLinks', 'navSheet'].forEach(function (id) {
+            var box = document.getElementById(id);
+            if (!box) return;
+            order.forEach(function (g) {
+              var a = box.querySelector('a[data-group="' + g + '"]');
+              if (a) box.appendChild(a);
+            });
+            var c = box.querySelector('a[href="#contact"]');
+            if (c) box.appendChild(c);
+          });
+        } finally {
+          root.classList.remove('is-routing');
+        }
+      })();
+    </script>
+
     <!-- The close is the last thing read and the only success this page
          has, so it is the one deliberately loud moment: coral, and a
          real statement of what is wanted. -->
@@ -429,9 +604,7 @@
       <div class="o-close">
         <div class="o-close__say">
           <h2 class="o-foot__t">Let's talk</h2>
-          <p class="o-close__d">I am looking for a Creative Lead or Head of Design role, in Tel&nbsp;Aviv,
-            hybrid or remote, full-time or consulting. If you have a team that needs running, or
-            something you want built, write to me and I will reply.</p>
+          <p class="o-close__d">Available for Brand &amp; Marketing Design, DesignOps, AI Creative Systems, and Creative Leadership roles in the Tel&nbsp;Aviv area, full-time or consulting. If you have a team that needs running, or something you want built, write to me and I will reply.</p>
           <a class="o-close__cta" href="mailto:segalitoo@gmail.com">Email me <i>&rarr;</i></a>
           <dl class="o-contact">
             <div class="o-contact__row">
@@ -454,7 +627,7 @@
 
     <!-- ── End of page ──────────────────────────────────────────── -->
     <footer class="o-wrap o-end">
-      <span>Ran Segal, Creative Lead, Tel Aviv</span>
+      <span>Ran Segal, Tel Aviv</span>
       <span class="o-end__r">
         <a href="https://www.linkedin.com/in/ran-segal-d/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#top">Back to top</a>

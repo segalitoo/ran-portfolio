@@ -117,8 +117,11 @@
         if (!pending.size || raf) return;
         raf = requestAnimationFrame(function () {
           raf = null;
+          /* Array.from, not Array.prototype.slice.call: a Set has no
+             length, so slice returned an empty array and this sweep never
+             revealed anything. Only the observer ever did. */
           var fold = window.innerHeight * 0.94;
-          Array.prototype.slice.call(pending).forEach(function (n) {
+          Array.from(pending).forEach(function (n) {
             /* Staggered here too. The sweep exists to catch what the
                observer missed, but on load it fires first and claims
                everything above the fold, so passing false meant the
@@ -129,14 +132,35 @@
       };
 
       window.addEventListener('resize', sweep);
+
+      /* The first screen. A card that only peeks over the bottom edge on
+         load can sit under both lines above: the observer's -8% margin and
+         the sweep's 94%. With nothing else to catch it, the one card meant
+         to show above the fold stayed at opacity 0 until the reader
+         scrolled. Here anything on screen at all counts, checked now, on
+         load and once the fonts are in (they move the layout). Cards
+         further down still wait for the observer and the sweep. */
+      var firstScreen = function () {
+        requestAnimationFrame(function () {
+          var fold = window.innerHeight;
+          Array.from(pending).forEach(function (n) {
+            var r = n.getBoundingClientRect();
+            if (r.top < fold && r.bottom > 0) show(n, true);
+          });
+        });
+      };
+      firstScreen();
+      window.addEventListener('load', firstScreen, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(firstScreen);
     }
 
-    /* ══ NAV ══ */
+    /* ══ NAV ══
+       Only the bar's own links take part. The phone sheet holds copies of
+       them, and those must not join the list. */
     var nav = document.getElementById('nav');
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__a[href^="#"]'));
-    var sections = navLinks
-      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-      .filter(Boolean);
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__links .nav__a[href^="#"]'));
+    var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var contactLink = document.querySelector('.nav__links .nav__a[href="#contact"]');
     var navRaf = null;
 
     function onScroll() {
@@ -146,18 +170,75 @@
         if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 8);
         sweep();
 
-        if (sections.length) {
-          var current = -1;
-          sections.forEach(function (s, i) {
-            if (s.getBoundingClientRect().top <= 140) current = i;
+        if (navLinks.length) {
+          /* The nearest section above the line, not the last one in nav
+             order: a ?focus= track reorders the sections on the home
+             page. At the very bottom the contact section can never reach
+             the line, so the bottom of the page counts as Contact. */
+          var current = null, best = -Infinity;
+          var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          if (atEnd && contactLink) {
+            current = contactLink;
+          } else {
+            sections.forEach(function (s, i) {
+              if (!s) return;
+              var top = s.getBoundingClientRect().top;
+              if (top <= 140 && top > best) { best = top; current = navLinks[i]; }
+            });
+          }
+          navLinks.forEach(function (a) {
+            var on = a === current;
+            a.classList.toggle('is-current', on);
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
           });
-          navLinks.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
         }
       });
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll();
+
+    /* ══ MENU ══
+       860px and below the bar shows a Menu button instead of the links.
+       It opens a sheet with the same links: opening moves focus to the
+       first one; a link, Escape (focus back to the button) or a click
+       outside closes it. */
+    (function () {
+      var btn = document.getElementById('menuBtn');
+      var sheet = document.getElementById('navSheet');
+      if (!btn || !sheet) return;
+
+      function isOpen() { return !sheet.hidden; }
+      function setOpen(open, refocus) {
+        sheet.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          var first = sheet.querySelector('a');
+          if (first) first.focus();
+        } else if (refocus) {
+          btn.focus();
+        }
+      }
+
+      btn.addEventListener('click', function () { setOpen(!isOpen(), false); });
+      sheet.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setOpen(false, false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (sheet.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false, false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) setOpen(false, true);
+      });
+      /* Wider than 860px the sheet is never shown, so it is closed too. */
+      var wide = window.matchMedia('(min-width: 861px)');
+      var onWide = function () { if (wide.matches && isOpen()) setOpen(false, false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide);
+    })();
 
     /* ══ SWAP STAGE ══
        The one authored moment on a project page: the frame beside the notes

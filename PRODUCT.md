@@ -42,12 +42,16 @@ them can.
   link-preview cards and per-project deep links are functional requirements, not
   polish. A single project is often the thing worth sending, not the whole site.
 - Read on desktop first, phone second.
-- Content is split in four: four tools Ran built solo; a creative-direction
-  trio from a hiring take-home (the AI production workflow, Bingo Bay run
-  through it, and the brief generator that automates one step); the spec ads
-  run through his own ad pipeline, as one wide card under the trio; and the
-  brand systems he led at Payoneer as Design Manager. The trio's order is the
-  argument (system, proof, tool), so keep it.
+- The home page has four fixed groups: Payoneer systems (`#work`), AI team
+  tooling (`#tools`: AI production workflow, brief generator, Mint, Agent
+  Blueprint), AI creative craft (`#bay`, nav label "AI creative": Bingo Bay
+  and TradersMood, two equal cards) and shipped code (`#ai`: Naymo, Zoom
+  for Kids, Shhh). The old `#brand` group is gone; an empty `#brand` anchor
+  in the `#bay` head catches old links. Cards never move between groups.
+  `?focus=ops`, `?focus=ai` and `?focus=design` only reorder whole groups,
+  and change the hero and the document title; anything else is the default
+  view. Nothing is stored, and the track is carried on links only
+  (`assets/focus-carry.js`).
 
 ## Capabilities and Constraints
 
@@ -76,18 +80,24 @@ them can.
   primary, coral `#FF5D52` accent, near-navy `#0C1330` ink, Inter for text and
   DM Serif Display for display type. Tokens live in `brand-system/tokens.css`
   and are the source of truth; colours are not to be hardcoded.
-- Name: Ran Segal. Title in use: Creative Lead, previously Design Manager at
-  Payoneer. Tenure: Taptica 2011 to March 2020, Payoneer March 2020 to
-  December 2025, which is the 14 years the home page claims. The Taptica
-  entry in `history` is a past job title and stays Creative Manager.
+- Name: Ran Segal. No fixed title in the nav or footer: the nav reads
+  "Ran Segal" only, and the hero headline frames each `?focus=` track.
+  "Creative Lead" is no longer used as his title. Career, as on his CVs:
+  Graphic Designer, Marimedia, November 2011 to October 2012; Head of
+  Studio, Taptica, October 2012 to March 2020; Brand & Marketing Design
+  Manager, Payoneer, March 2020 to December 2025; independent AI workflows
+  and design systems builder since January 2026. Experience is written
+  as 15+ years everywhere.
 - **No em dashes** in any generated copy. Standing instruction.
-- The "Ad production with AI" section is parked, not deleted. It lives on
-  the `parked/ads-section` branch at `_parked/ads-section.html`, which
-  carries a note on where it came from and how to put it back. It is kept
-  off `main` because everything on `main` is published: an underscore
-  directory is NOT skipped here, so a copy left in the deployed tree was
-  fetchable at its own URL. To get it back:
-  `git show parked/ads-section:_parked/ads-section.html`
+- The "Ad production with AI" section, parked on the `parked/ads-section`
+  branch in October 2026, is back on `main`: its two cards (spec ads and
+  motion from a static) opened the AI creative craft group (`#bay`),
+  with their 640 and 320 card images restored from that branch. Since
+  2026-11-30 the two cards are off the home page again (see the spec-ad
+  pages note below). The
+  branch and its `_parked/ads-section.html` stay as the record. Keep
+  parked material off `main`: everything on `main` is published, and an
+  underscore directory is NOT skipped here.
 - 16 unreferenced stylesheets and scripts (128.5 KB: the inner-v3..v7 and
   opt-g/h/i iterations, cards-opt, dbar, inner-demo, projects.js, review.*,
   components.css) were removed from `main`. Nothing linked them and every
@@ -128,9 +138,9 @@ Real and verifiable:
   pulled in by `tools/bingo-bay-assets.py`.
 - AI production workflow (`work/ai-workflow.html`): part 1 of the same
   take-home. It is a design, not a system anyone adopted; what keeps it honest
-  is that eight of the nine stages link to where Bingo Bay actually ran them,
-  and the one that did not (delivery) says so. Keep that rule for any stage
-  added later.
+  is that seven of the nine stages link to where Bingo Bay actually ran them,
+  and the two that do not (copy, whose chapter was cut from the Bingo Bay
+  page, and delivery) say so. Keep that rule for any stage added later.
 - Brief generator (`work/brief-generator.html`): the automation part of the same
   take-home. The assembly step runs live in the page; the n8n, Slack and Jira
   flow around it is a design, not a deployed system. The "7 to 9 hours a week"
@@ -138,6 +148,10 @@ Real and verifiable:
   that way. The Iteration Log (`work/brief-generator/iteration-log.html`) is a
   working in-browser tool with the 55 entries seeded.
 
+- The spec-ad pages (`work/ad-studio.html`, `work/ad-motion.html`) are hidden:
+  their cards are off the home page and they are out of the Next loop. The
+  pages stay in the repo, unchanged and unlinked (they still link to each
+  other). The notes below describe them as they are.
 - Spec ads (`work/ad-studio.html`): unsolicited spec work for two real brands,
   Byoma and Lucy & Yak, named on the page and marked as spec, not affiliated and
   never run. Real: 12 ads (34 static files), motion loops for both, 13 signed gate
@@ -151,12 +165,16 @@ Real and verifiable:
   the page says that too.
 
 - TradersMood (`work/tradersmood.html`): a take-home for an Art Director role at
-  a trading firm: a brand for a new video podcast. Its own "Brand direction"
-  section on the home page, one wide card after the creative-direction trio.
+  a trading firm: a brand for a new video podcast. On the home page it sits in
+  the AI creative craft group (`#bay`, nav label "AI creative"), the second of
+  two equal cards after Bingo Bay.
   Real: the logo, four moods, 17 cover templates in Figma, a 12-second vertical
-  video, and the 19-screen presentation live at tradersmood.vercel.app. The
-  guests are AI placeholders, and the feed test (6th of 6, then 1st) was a check
-  with AI models, not viewers; the page says both. Images come from
+  video, and the 19-screen presentation live at tradersmood.vercel.app. All
+  TradersMood imagery (guests, studio set, video) was made with AI, and the
+  page says so. The feed test (6th of 6, then 1st, a check with AI models, not
+  viewers) is no longer on the page. The home card shows three guests on the set
+  (`images/card/tradersmood-guests-*`, built by `tools/tradersmood-assets.py
+  --guests-only`). Images come from
   `tools/tradersmood-assets.py`. Copy is plain language for readers who never saw
   the process: no internal terms (ink, ground, swipe, renderer) on the page.
 - Link-preview images live in `images/og/` and are referenced only from `<meta>`
@@ -165,7 +183,10 @@ Real and verifiable:
 
 Absent, and not to be fabricated by future work:
 
-- **No performance, conversion, adoption or revenue metrics of any kind.** The
+- **No performance, conversion, adoption or revenue metrics of any kind,**
+  with one sourced exception: the brand portal's 90-day Frontify analytics
+  snapshot (November 4, 2024 to February 2, 2025), which Ran supplied and
+  which is quoted on `work/brand-portal-g.html` exactly as given. The
   "Results" copy was deliberately rewritten from outcome claims to verifiable
   scope facts because no measurable outcomes were available. Do not reintroduce
   numbers that cannot be sourced.

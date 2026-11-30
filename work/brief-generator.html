@@ -28,38 +28,67 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="../brand-system/fonts.css?v=130e404c">
   <link rel="stylesheet" href="../brand-system/tokens.css?v=872b09fe">
-  <link rel="stylesheet" href="../assets/site.css?v=c5156de4">
-  <link rel="stylesheet" href="../assets/inner-g.css?v=35db77cb">
+  <link rel="stylesheet" href="../assets/site.css?v=c7a2b076">
+  <link rel="stylesheet" href="../assets/inner-g.css?v=05c54ab0">
   <link rel="stylesheet" href="../assets/brief-generator.css?v=7af930f7">
   <script src="../assets/analytics.js?v=46ce6aca" defer></script>
-  <script src="../assets/site.js?v=0f7e54d3" defer></script>
+  <script src="../assets/site.js?v=597cd68a" defer></script>
   <script src="../assets/brief-generator.js?v=4065cce0" defer></script>
+  <script src="../assets/focus-carry.js?v=ec66d624" defer></script>
+  <script>
+    /* ?focus= on a project page: the nav links wait, hidden, until
+       focus-carry.js has put them in the track's order, so the default
+       order never paints (site.css, .is-navsort). DOMContentLoaded comes
+       after every deferred script has run or failed, and the timer is a
+       last resort, so the nav cannot stay hidden. */
+    (function () {
+      try {
+        var f = (new URLSearchParams(location.search).get('focus') || '').trim().toLowerCase();
+        if (f !== 'ops' && f !== 'ai' && f !== 'design') return;
+        var r = document.documentElement;
+        var show = function () { r.classList.remove('is-navsort'); };
+        r.classList.add('is-navsort');
+        document.addEventListener('DOMContentLoaded', show);
+        setTimeout(show, 3000);
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body class="pg">
   <nav class="nav" id="nav">
     <div class="nav__in">
-      <a class="nav__me" href="../">Ran Segal <span>&middot; Creative Lead</span></a>
-      <div class="nav__links">
-        <a class="nav__a" href="../#ai">AI tools</a>
-        <a class="nav__a" href="../#bay">Creative</a>
-        <a class="nav__a" href="../#work">Work</a>
+      <a class="nav__me" href="../">Ran Segal</a>
+      <div class="nav__links" id="navLinks">
+        <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+        <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+        <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+        <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+        <a class="nav__a" href="../#contact">Contact</a>
       </div>
+      <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navSheet">Menu <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="nav__theme" id="themeBtn" aria-label="Toggle light and dark theme">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
     </div>
   </nav>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+    <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+    <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+    <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+    <a class="nav__a" href="../#contact">Contact</a>
+  </div>
 
   <main>
     <header class="pg-hero">
       <div class="pg-wrap pg-hero__in">
         <div>
-          <a class="pg-back" href="../#bay"><i>&larr;</i> All work</a>
+          <a class="pg-back" href="../#tools"><i>&larr;</i> All work</a>
           <h1 class="pg-h1">Brief generator</h1>
           <p class="pg-alias">Part of the Bingo Bay project &middot; 2026</p>
-          <p class="pg-lede">Every asset request turns into a brief, and a creative lead writes each one from scratch. This turns a two-minute intake into a finished brief that already carries the locked art direction, the prompt, the QA list and the file naming. The lead approves it instead of writing it.</p>
+          <p class="pg-lede">A creative lead writes every asset brief from scratch. This turns a 2-minute intake into a finished brief, so the lead only approves it.</p>
           <div class="acts"><a class="btn btn--fill" href="#flow">How it runs <i>&darr;</i></a></div>
         </div>
         <div class="pg-hero__art">
@@ -111,24 +140,23 @@
       <section class="pg-notes">
         <div>
           <h2 class="pg-note__k">What annoyed me</h2>
-          <p class="pg-note__d">A brief eats 45 to 60 minutes of a lead&rsquo;s day and still arrives half complete. The art direction gets retyped from memory, and the prompt drifts a little every time it does.</p>
+          <p class="pg-note__d">A lead spends 45 to 60 minutes per brief, retyping the art direction from memory, so the prompt drifts.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I decided</h2>
-          <p class="pg-note__d"><b>A brief is a function of the request and the locked art direction.</b> If it can be computed, no lead should be writing one. They should be approving one.</p>
+          <p class="pg-note__d"><b>A brief is a function of the request and the locked art direction</b>, so it can be computed.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I built</h2>
-          <p class="pg-note__d">The assembly step as a working prototype in the page, and the production flow around it: Slack intake, context pulled from the brief library, Claude assembling, the lead approving, Jira and Drive delivering.</p>
+          <p class="pg-note__d">The assembly step, live on this page. The flow around it is a design.</p>
         </div>
       </section>
 
       <section class="pg-scope">
         <h2 class="pg-scope__k">Scope</h2>
         <div class="pg-scope__g">
-          <p class="pg-scope__i">5 asset types<span>Key art, characters, UI plates, music and copy</span></p>
-          <p class="pg-scope__i">The locks are read-only<span>Only the art director can change a token the brief cites</span></p>
-          <p class="pg-scope__i">Two human gates<span>The lead approves the brief, the art director owns the locks</span></p>
+          <p class="pg-scope__i">5 asset types<span>Key art, characters, UI, music, copy</span></p>
+          <p class="pg-scope__i">The locks are read-only<span>Only the art director edits them</span></p>
           <p class="pg-scope__i">Around 7 to 9 hours a week<span>An estimate: 10 briefs at 45 to 60 minutes, against 5 minutes of intake and review</span></p>
         </div>
       </section>
@@ -136,39 +164,23 @@
       <section class="bg-sec" id="flow">
         <h2 class="bg-sec__k">How it runs</h2>
         <p class="bg-sec__t">Nothing runs on a schedule. A request starts it.</p>
-        <p class="bg-sec__d">A new intake, or a Jira ticket labelled needs-brief, sets it off. n8n is the spine. The prototype above is the middle of it: the same template, the same locks, with Slack in front and the approval gate behind.</p>
+        <p class="bg-sec__d">n8n is the spine. The prototype above is its middle step.</p>
         <ol class="bg-flow">
-          <li class="bg-node"><span class="bg-node__k">Trigger</span><span class="bg-node__t">Intake</span><span class="bg-node__d">A Slack form or a Jira ticket: asset type, event, deadline, notes. Two minutes.</span></li>
-          <li class="bg-node bg-node--ai"><span class="bg-node__k">AI step</span><span class="bg-node__t">Context pull</span><span class="bg-node__d">Fetches the event&rsquo;s art direction, palette tokens and voice guide from the brief library.</span></li>
-          <li class="bg-node bg-node--ai"><span class="bg-node__k">AI step</span><span class="bg-node__t">Assembly</span><span class="bg-node__d">Claude writes the objective, spec, prompt, QA list and naming.</span></li>
-          <li class="bg-node bg-node--gate"><span class="bg-node__k">Human gate</span><span class="bg-node__t">Lead approval</span><span class="bg-node__d">Approve, edit, or reject with a reason that gets logged.</span></li>
-          <li class="bg-node"><span class="bg-node__k">Output</span><span class="bg-node__t">Delivered</span><span class="bg-node__d">The brief lands in Jira and Drive, the assignee is told, and a log row is waiting.</span></li>
+          <li class="bg-node"><span class="bg-node__k">Trigger</span><span class="bg-node__t">Intake</span><span class="bg-node__d">Slack form or Jira ticket. 2 minutes.</span></li>
+          <li class="bg-node bg-node--ai"><span class="bg-node__k">AI step</span><span class="bg-node__t">Context pull</span><span class="bg-node__d">Locks and voice guide from the brief library.</span></li>
+          <li class="bg-node bg-node--ai"><span class="bg-node__k">AI step</span><span class="bg-node__t">Assembly</span><span class="bg-node__d">Claude writes objective, spec, prompt, QA list and naming.</span></li>
+          <li class="bg-node bg-node--gate"><span class="bg-node__k">Human gate</span><span class="bg-node__t">Lead approval</span><span class="bg-node__d">Approve, edit, or reject with a logged reason.</span></li>
+          <li class="bg-node"><span class="bg-node__k">Output</span><span class="bg-node__t">Delivered</span><span class="bg-node__d">To Jira and Drive, with a log row waiting.</span></li>
         </ol>
-
-        <div class="bg-cols">
-          <div>
-            <h3>In</h3>
-            <ul><li>Asset type and event</li><li>Deadline and requester</li><li>A free-text line of intent</li><li>The brief library: locks, voice guide, past briefs</li></ul>
-          </div>
-          <div>
-            <h3>Out</h3>
-            <ul><li>A structured brief: objective, spec, references</li><li>Prompts ready to paste</li><li>A QA checklist and file naming</li><li>An iteration log entry, already created</li></ul>
-          </div>
-          <div>
-            <h3>On</h3>
-            <ul><li>n8n, self-hosted, as the spine</li><li>The Claude API for assembly</li><li>Slack for intake and approval buttons</li><li>Jira and Google Drive for delivery</li></ul>
-          </div>
-        </div>
       </section>
 
       <section class="bg-sec" id="log">
         <h2 class="bg-sec__k">The other half</h2>
         <div class="bg-log">
           <div>
-            <p class="bg-sec__t" style="margin-top:0">The brief says what to make. The log says what happened.</p>
-            <p class="bg-sec__d">Every generation gets a verdict (kept, rejected, needs a fix), its prompt and its reason. Most creatives lose exactly that history, and it is the part that sharpens the next prompt and onboards the next hire. The differences between the two feed the next version of the locks.</p>
+            <p class="bg-sec__t" style="margin-top:0">The brief says what to make. The log says what&nbsp;happened.</p>
             <div class="acts" style="margin-top:26px"><a class="btn btn--line" href="brief-generator/iteration-log.html">Open the iteration log <i>&rarr;</i></a></div>
-            <p class="bg-app__note">55 entries from the Bingo Bay build. Filter, reorder, edit, export. It runs in the browser and saves nothing to a server.</p>
+            <p class="bg-app__note">55 entries from the Bingo Bay build.</p>
           </div>
           <figure class="pg-gal__i">
             <img src="../images/bingo-bay/iteration-log-1440.webp?v=471b83cc"
@@ -181,8 +193,8 @@
       </section>
 
       <nav class="pg-next">
-        <a href="payoneer-website-g.html">
-          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">Payoneer website redesign</span></span>
+        <a href="mint-g.html">
+          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">On-brand ad generator</span></span>
           <i>&rarr;</i>
         </a>
       </nav>

@@ -65,7 +65,7 @@ P = [
  "cta":("Try it","https://segalitoo.github.io/Zoom-for-kids/"),
 },
 {
- "slug":"mint","og":"mint_1","kind":N,"imgs":"mint","h1":"On-brand ad generator",
+ "slug":"mint","og":"mint_1","kind":N,"imgs":"mint","h1":"On-brand ad generator","anchor":"tools",
  "eyebrow":["By night","2026","Built by me, solo","Live"],
  # Seven seconds built in Remotion from layers lifted out of the
  # recording: the cables draw, then each placement lands with a
@@ -73,26 +73,26 @@ P = [
  # tools/mint-board-reveal.py the layers.
  "video":("mint","1256 / 1218","The Mint canvas: a cable drawing to each placement in turn, the placement landing as it arrives"),
  "video_class":"live--solid",
- "lede":"At Payoneer I watched designers rebuild the same ad in four sizes, week after week. Mint "
+ "lede":"At Payoneer I watched designers rebuild the same ad in 4 sizes, week after week. Mint "
+        "takes a brand kit and a prompt and returns every size, copy included.",
+ # The meta and og description keep the previous lede for now (pilot round).
+ "meta":"At Payoneer I watched designers rebuild the same ad in four sizes, week after week. Mint "
         "takes a brand kit, a format and a prompt, and returns finished creative with the copy "
         "already written for the platform. The output is real layout, not a model guessing at text.",
- "notes":[("What annoyed me","The fourth resize of an ad nobody had questioned yet. Skilled people "
-           "spending their week on production rather than on the idea."),
-          ("What I decided","<b>Headless Chrome composites the final artwork</b>, so type stays type. "
-           "A model that paints a headline produces something nobody can edit afterwards."),
-          ("What I built","React 19 and Vite on the front, Supabase for auth and the asset library, "
-           "and Gemini generating both the visual and the platform copy inside the uploaded brand kit.")],
- "scope":[("One prompt, the whole set","Instagram, Facebook, LinkedIn and Stories, generated together"),
-          ("Copy written per platform","Drawn from the brand kit you upload"),
-          ("Type stays type","Headless Chrome composites the artwork, so the words are real"),
-          ("Every result can be remixed","A near miss becomes the next starting point")],
+ "notes":[("What I decided","<b>Headless Chrome composites the artwork</b>, so the type is real "
+           "text, never painted by the model."),
+          ("What I built","React 19 and Vite, Supabase for the asset library, Gemini for visuals "
+           "and copy.")],
+ "scope":[("One prompt, the whole set","Instagram, Facebook, LinkedIn and Stories"),
+          ("Copy written per platform","From your brand kit"),
+          ("Every result can be remixed","A near miss becomes a starting point")],
  "shots":["The canvas: one prompt panel feeding a set of finished placements",
           "A generated placement with its copy, ready to remix",
           "The same brief carried across formats without a redraw"],
  "cta":("Try it","https://payoneer-ad-generator.vercel.app/"),
 },
 {
- "slug":"shhh","og":"shhh_2","kind":N,"next":("ai-workflow.html","AI production workflow"),"imgs":"shhh","h1":"Voice typing for Mac",
+ "slug":"shhh","og":"shhh_2","kind":N,"imgs":"shhh","glue":("not mid-thought.",),"h1":"Voice typing for Mac",
  "eyebrow":["By night","2026","Built by me, solo","Live"],
  "video":None,
  "hero_art_class":"pg-hero__art--flush",
@@ -133,7 +133,7 @@ P = [
  "cta":("Try it","https://segalitoo.github.io/Shhh/"),
 },
 {
- "slug":"payoneer-website","og":"website_1","kind":D,"imgs":"website","h1":"Payoneer website redesign",
+ "slug":"payoneer-website","og":"website_1","kind":D,"glue":("website redesign",),"imgs":"website","h1":"Payoneer website redesign",
  "eyebrow":["By day","Payoneer","2023","Led by me"],
  # The artwork itself, with the part of it that the project was about
  # put in motion. Built in motion/, rendered by npm run art.
@@ -205,7 +205,29 @@ P = [
  "shots":["Persona photography sets, browsable and downloadable as collections",
           "A single asset with its formats and sizes beside it",
           "The icon library, with the writing guidance next to it"],
- "cta":None,
+ "cta":("View live Brand Portal","https://brand.payoneer.com/d/2se7J1LxhL79/"),
+ # Two blocks after Scope, in the page's own components: the metrics as
+ # scope facts, then the source and dates in small type, and the vendor note as a
+ # decision paragraph. Numbers exactly as Ran supplied them: do not round.
+ "extra":"""
+      <section class="pg-scope">
+        <h2 class="pg-scope__k">Adoption and scale (90-day Frontify snapshot)</h2>
+        <div class="pg-scope__g">
+          <p class="pg-scope__i">5,120+ total managed assets<span>+211 QoQ</span></p>
+          <p class="pg-scope__i">506 registered users<span>131 quarterly active (26%), 62 average monthly active (+11 vs. prior 6 calendar months)</span></p>
+          <p class="pg-scope__i">12,455 quarterly asset downloads<span>+2.3k QoQ</span></p>
+          <p class="pg-scope__i">11,004 quarterly external integration uses<span>views &amp; downloads</span></p>
+          <p class="pg-scope__i">6,354 quarterly guidelines page views<span>across 849 unique visitors (+83 QoQ)</span></p>
+          <p class="pg-scope__i">Top active markets<span>China, Israel, Hong Kong, United States</span></p>
+        </div>
+        <p class="pg-scope__src">Source: Frontify analytics, 90 days from Nov&nbsp;4, 2024 to Feb&nbsp;2, 2025. Monthly active users: Aug&nbsp;2024 to Jan&nbsp;2025.</p>
+      </section>
+
+      <section class="pg-scope">
+        <h2 class="pg-scope__k">Vendors and governance</h2>
+        <p class="pg-note__d">I also owned the operations behind the platform. I sourced and evaluated enterprise creative vendors (including Frontify and Shutterstock), ran the commercial negotiations, worked with Legal on contracts and renewals, and managed the rollout across 8&nbsp;in-house designers (Israel, Germany, Argentina), 4&nbsp;freelancers (Israel, Ukraine, US, UK) and 2&nbsp;Israeli agencies.</p>
+      </section>
+""",
 },
 {
  "slug":"customer-image-library","og":"photoshoot_1","kind":D,"imgs":"photoshoot","h1":"Customer image library",
@@ -232,9 +254,15 @@ P = [
           "The same set applied across channels",
           "Scenarios shot to match real use cases rather than generic office stock"],
  "cta":None,
+ "extra":"""
+      <section class="pg-scope">
+        <h2 class="pg-scope__k">Production and agencies</h2>
+        <p class="pg-note__d">I ran production for Payoneer&rsquo;s global customer persona photo library and its flagship digital video commercials, with a UK agency. I oversaw the shoots on location in South Africa, and the whole run from scoping vendors and contracting through Legal to delivering the final assets into the Frontify brand portal.</p>
+      </section>
+""",
 },
 {
- "slug":"icon-packages","og":"icon_packages_1","kind":D,"imgs":"icon_packages","h1":"Icon packages",
+ "slug":"icon-packages","og":"icon_packages_1","kind":D,"glue":("of proportions.",),"imgs":"icon_packages","h1":"Icon packages",
  "eyebrow":["By day","Payoneer","2022 to 2025","Led by me"],
  # Four artefacts of one system, crossing one into the next.
  # Built in motion/, rendered by npm run payoneer.
@@ -261,8 +289,73 @@ P = [
 },
 ]
 
+# The site nav: one link per home-page group, then Contact. The same six
+# labels as the home page. focus-carry.js puts them in a track's order.
+NAV = [("work", "g1", "Brand systems"), ("tools", "g2", "AI systems"),
+       ("bay", "g3", "AI creative"), ("ai", "g5", "Side projects"),
+       ("contact", None, "Contact")]
+
+def nav_links(ind):
+    return "".join(
+        ind + ('<a class="nav__a" href="../#%s" data-group="%s">%s</a>\n' % (h, g, t) if g
+               else '<a class="nav__a" href="../#%s">%s</a>\n' % (h, t))
+        for h, g, t in NAV)
+
+CHEV = ('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M6 9l6 6 6-6"/></svg>')
+
 BY = {p["slug"]: p for p in P}
 ORDER = [p["slug"] for p in P]
+
+# "Next project" runs as one loop over every project page on the home
+# page, in its default order: G1 (with Icon packages from the
+# disclosure), G2, G3, G5, then back to the start. Agent Blueprint is an
+# external app and the iteration log is a tool page, so neither is in
+# the loop. ad-studio.html and ad-motion.html are off the home page and
+# out of the loop. Four of these pages are hand-written; their Next
+# links follow this same list and have to be changed by hand if it
+# changes.
+CHAIN = [
+    ("payoneer-website-g.html", "Payoneer website redesign"),
+    ("email-design-system-g.html", "Scalable email design system"),
+    ("brand-portal-g.html", "Payoneer brand portal"),
+    ("customer-image-library-g.html", "Customer image library"),
+    ("icon-packages-g.html", "Icon packages"),
+    ("ai-workflow.html", "AI production workflow"),
+    ("brief-generator.html", "Brief generator"),
+    ("mint-g.html", "On-brand ad generator"),
+    ("bingo-bay.html", "Bingo Bay, art&#8209;directed with&nbsp;AI"),
+    ("tradersmood.html", "What the chart doesn&rsquo;t&nbsp;show."),
+    ("naymo-g.html", "Voice tab switching for Chrome"),
+    ("zoom-for-kids-g.html", "Kid-friendly Zoom controls"),
+    ("shhh-g.html", "Voice typing for Mac"),
+]
+CHAIN_FILES = [f for f, _ in CHAIN]
+
+# No line may end on one word by itself (Ran's rule). CSS balance and
+# pretty handle most of it; where they cannot, a page lists the last two
+# words that must stay together. Only the visible H1 and lede change (the
+# title, meta and og text stay as they are). In a lede the pair gets a
+# non-breaking space. In an H1 the words are too big for that: two of
+# them can be wider than a phone, so the pair goes in a .pg-keep span
+# that only holds together from the width where it fits (inner-g.css).
+def glue(text, p, heading=False):
+    for pair in p.get("glue", ()):
+        a, b = pair.rsplit(" ", 1)
+        if heading:
+            text = text.replace(pair, '<span class="pg-keep">' + pair + '</span>')
+        else:
+            text = text.replace(pair, a + "&nbsp;" + b)
+    return text
+
+for _p in P:
+    for _pair in _p.get("glue", ()):
+        if _pair not in _p["h1"] and _pair not in _p["lede"]:
+            raise SystemExit("glue pair not in the H1 or lede of %s: %s" % (_p["slug"], _pair))
+
+def next_of(filename):
+    return CHAIN[(CHAIN_FILES.index(filename) + 1) % len(CHAIN)]
 
 THEME = ('<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
          'stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4'
@@ -322,11 +415,10 @@ def gallery(p):
 
 
 def page(p):
-    nxt = BY[ORDER[(ORDER.index(p["slug"]) + 1) % len(ORDER)]]
-    # A page can hand off to one this script does not write. Shhh does:
-    # the hand-written creative pages sit between the tools and Payoneer.
-    nxt_href, nxt_t = p.get("next") or (nxt["slug"] + "-g.html", nxt["h1"])
-    anchor = "ai" if p["kind"] == N else "work"
+    # The loop is CHAIN, above. It runs through the hand-written pages too.
+    nxt_href, nxt_t = next_of(p["slug"] + "-g.html")
+    # Mint sits with the team tooling (#tools), not with the shipped code.
+    anchor = p.get("anchor") or ("ai" if p["kind"] == N else "work")
     notes = "".join(f'''        <div>
           <h2 class="pg-note__k">{k}</h2>
           <p class="pg-note__d">{d}</p>
@@ -348,11 +440,11 @@ def page(p):
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C1020" media="(prefers-color-scheme: dark)">
   <title>{p['h1']} &middot; Ran Segal</title>
-  <meta name="description" content="{p['lede'][:155]}">
+  <meta name="description" content="{p.get('meta', p['lede'])[:155]}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{SITE}/work/{p['slug']}-g.html">
   <meta property="og:title" content="{p['h1']} &middot; Ran Segal">
-  <meta property="og:description" content="{p['lede'][:155]}">
+  <meta property="og:description" content="{p.get('meta', p['lede'])[:155]}">
   <!-- JPEG at the canonical 1200x630, not the WebP export. LinkedIn and X
        do not reliably render WebP previews, and this site is circulated
        as a bare link, so the card is a functional requirement. Built by
@@ -373,30 +465,49 @@ def page(p):
   <script src="../assets/analytics.js?v={ver('assets/analytics.js')}" defer></script>
   <script src="../assets/site.js?v={ver('assets/site.js')}" defer></script>
   <script src="../assets/live.js?v={ver('assets/live.js')}" defer></script>
+  <script src="../assets/focus-carry.js?v={ver('assets/focus-carry.js')}" defer></script>
+  <script>
+    /* ?focus= on a project page: the nav links wait, hidden, until
+       focus-carry.js has put them in the track's order, so the default
+       order never paints (site.css, .is-navsort). DOMContentLoaded comes
+       after every deferred script has run or failed, and the timer is a
+       last resort, so the nav cannot stay hidden. */
+    (function () {{
+      try {{
+        var f = (new URLSearchParams(location.search).get('focus') || '').trim().toLowerCase();
+        if (f !== 'ops' && f !== 'ai' && f !== 'design') return;
+        var r = document.documentElement;
+        var show = function () {{ r.classList.remove('is-navsort'); }};
+        r.classList.add('is-navsort');
+        document.addEventListener('DOMContentLoaded', show);
+        setTimeout(show, 3000);
+      }} catch (e) {{ }}
+    }})();
+  </script>
 </head>
 
 <body class="pg">
   <nav class="nav" id="nav">
     <div class="nav__in">
-      <a class="nav__me" href="../">Ran Segal <span>&middot; Creative Lead</span></a>
-      <div class="nav__links">
-        <a class="nav__a" href="../#ai">AI tools</a>
-        <a class="nav__a" href="../#bay">Creative</a>
-        <a class="nav__a" href="../#work">Work</a>
-      </div>
+      <a class="nav__me" href="../">Ran Segal</a>
+      <div class="nav__links" id="navLinks">
+{nav_links('        ')}      </div>
+      <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navSheet">Menu {CHEV}</button>
       <button class="nav__theme" id="themeBtn" aria-label="Toggle light and dark theme">
         {THEME}
       </button>
     </div>
   </nav>
+  <div class="nav__sheet" id="navSheet" hidden>
+{nav_links('    ')}  </div>
 
   <main>
     <header class="pg-hero">
       <div class="pg-wrap pg-hero__in">
         <div>
           <a class="pg-back" href="../#{anchor}"><i>&larr;</i> All work</a>
-          <h1 class="pg-h1">{p['h1']}</h1>
-          <p class="pg-lede">{p['lede']}</p>{cta}
+          <h1 class="pg-h1">{glue(p['h1'], p, heading=True)}</h1>
+          <p class="pg-lede">{glue(p['lede'], p)}</p>{cta}
         </div>
         <div class="pg-hero__art{art_mod}">
           {hero(p)}
@@ -413,7 +524,7 @@ def page(p):
         <div class="pg-scope__g">
 {scope}        </div>
       </section>
-
+{p.get("extra", "")}
       <section class="pg-ev" aria-label="Screens from the project">
         <div class="pg-gal">
 {gallery(p)}        </div>

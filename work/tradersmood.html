@@ -23,33 +23,66 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="../brand-system/fonts.css?v=130e404c">
   <link rel="stylesheet" href="../brand-system/tokens.css?v=872b09fe">
-  <link rel="stylesheet" href="../assets/site.css?v=c5156de4">
-  <link rel="stylesheet" href="../assets/inner-g.css?v=35db77cb">
+  <link rel="stylesheet" href="../assets/site.css?v=c7a2b076">
+  <link rel="stylesheet" href="../assets/inner-g.css?v=05c54ab0">
   <link rel="stylesheet" href="../assets/bingo-bay.css?v=dbe6f915">
-  <link rel="stylesheet" href="../assets/tradersmood.css?v=810d65d1">
+  <link rel="stylesheet" href="../assets/tradersmood.css?v=e3842e1f">
   <script src="../assets/analytics.js?v=46ce6aca" defer></script>
-  <script src="../assets/site.js?v=0f7e54d3" defer></script>
+  <script src="../assets/site.js?v=597cd68a" defer></script>
   <script src="../assets/bingo-bay.js?v=82fccbc8" defer></script>
+  <script src="../assets/focus-carry.js?v=ec66d624" defer></script>
+  <script>
+    /* ?focus= on a project page: the nav links wait, hidden, until
+       focus-carry.js has put them in the track's order, so the default
+       order never paints (site.css, .is-navsort). DOMContentLoaded comes
+       after every deferred script has run or failed, and the timer is a
+       last resort, so the nav cannot stay hidden. */
+    (function () {
+      try {
+        var f = (new URLSearchParams(location.search).get('focus') || '').trim().toLowerCase();
+        if (f !== 'ops' && f !== 'ai' && f !== 'design') return;
+        var r = document.documentElement;
+        var show = function () { r.classList.remove('is-navsort'); };
+        r.classList.add('is-navsort');
+        document.addEventListener('DOMContentLoaded', show);
+        setTimeout(show, 3000);
+      } catch (e) { }
+    })();
+  </script>
 </head>
 <body class="pg bb-scope">
   <nav class="nav" id="nav">
     <div class="nav__in">
-      <a class="nav__me" href="../">Ran Segal <span>&middot; Creative Lead</span></a>
-      <div class="nav__links">
-        <a class="nav__a" href="../#ai">AI tools</a>
-        <a class="nav__a" href="../#bay">Creative</a>
-        <a class="nav__a" href="../#work">Work</a>
+      <a class="nav__me" href="../">Ran Segal</a>
+      <div class="nav__links" id="navLinks">
+        <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+        <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+        <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+        <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+        <a class="nav__a" href="../#contact">Contact</a>
       </div>
+      <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navSheet">Menu <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="nav__theme" id="themeBtn" aria-label="Toggle light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
   </nav>
+  <div class="nav__sheet" id="navSheet" hidden>
+    <a class="nav__a" href="../#work" data-group="g1">Brand systems</a>
+    <a class="nav__a" href="../#tools" data-group="g2">AI systems</a>
+    <a class="nav__a" href="../#bay" data-group="g3">AI creative</a>
+    <a class="nav__a" href="../#ai" data-group="g5">Side projects</a>
+    <a class="nav__a" href="../#contact">Contact</a>
+  </div>
   <main>
     <header class="pg-hero">
       <div class="pg-wrap pg-hero__in">
         <div>
-          <a class="pg-back" href="../#brand"><i>&larr;</i> All work</a>
+          <a class="pg-back" href="../#bay"><i>&larr;</i> All work</a>
           <h1 class="pg-h1">What the chart doesn&rsquo;t&nbsp;show.</h1>
-          <p class="pg-alias">TradersMood &middot; Brand direction &middot; Video podcast &middot; 2026</p>
-          <p class="pg-lede">A trading firm asked me to brand its new video podcast. Every trading show talks about profits and losses. I built this one around a different question: not where the market went, but how that week felt for the person living through it.</p>
+          <p class="pg-alias">TradersMood &middot; Art direction with AI &middot; Video podcast &middot; 2026</p>
+          <p class="pg-lede">A trading firm asked me to brand its new video podcast. I built it around one question: how did the week feel?</p>
         </div>
         <div class="pg-hero__art tm-hero">
           <div class="tm-phone">
@@ -74,25 +107,24 @@
       <section class="pg-notes">
         <div>
           <h2 class="pg-note__k">What I was asked</h2>
-          <p class="pg-note__d">A brand for a new video podcast about markets and the people who trade them. The brief asked for the idea, the look, one real example of it in use, and the thinking behind each decision.</p>
+          <p class="pg-note__d">A brand for the podcast, with the thinking behind each decision.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I decided</h2>
-          <p class="pg-note__d"><b>Talk about feelings, not forecasts.</b> Each episode is built around one guest and one sentence they said. Behind them, a hand-drawn line shows how their week felt.</p>
+          <p class="pg-note__d"><b>Talk about feelings, not forecasts.</b> One guest and one sentence they said, over a hand-drawn line of their week.</p>
         </div>
         <div>
           <h2 class="pg-note__k">What I made</h2>
-          <p class="pg-note__d">The logo, four moods with a colour each, episode covers for YouTube, Instagram and stories, a ready-to-use Figma template, a short vertical video, and the presentation itself as a website.</p>
+          <p class="pg-note__d">The logo, 4 moods, a Figma cover template and a presentation site. All the imagery was made with AI: the guests, the studio set and the 12-second video.</p>
         </div>
       </section>
 
       <section class="pg-scope">
         <h2 class="pg-scope__k">Scope</h2>
         <div class="pg-scope__g">
-          <p class="pg-scope__i">19 screens, one decision each<span>Each screen shows what I chose, what I dropped, and why</span></p>
-          <p class="pg-scope__i">4 moods, 4 colours<span>Calm, tense, clear and heavy, each with its own colour and line</span></p>
-          <p class="pg-scope__i">17 ready-made templates<span>Covers for YouTube, Instagram posts and stories, in Figma</span></p>
-          <p class="pg-scope__i">From last to first<span>In a mock YouTube feed, one colour change moved the cover from 6th to 1st</span></p>
+          <p class="pg-scope__i">19 screens, one decision each<span>What I chose, what I dropped, and why</span></p>
+          <p class="pg-scope__i">4 moods, 4 colours<span>Calm, tense, clear and heavy</span></p>
+          <p class="pg-scope__i">17 ready-made templates<span>In Figma, for YouTube and Instagram</span></p>
         </div>
       </section>
 
@@ -100,59 +132,48 @@
         <nav class="bb-rail" id="bbRail" aria-label="Chapters">
           <p class="bb-rail__k">Chapters</p>
           <ol>
-            <li><a href="#brief"><span>01</span>The brief</a></li>
-            <li><a href="#idea"><span>02</span>The idea</a></li>
-            <li><a href="#mark"><span>03</span>The logo</a></li>
-            <li><a href="#line"><span>04</span>The mood line</a></li>
-            <li><a href="#feed"><span>05</span>In the feed</a></li>
-            <li><a href="#screens"><span>06</span>Every format</a></li>
-            <li><a href="#limits"><span>07</span>Honest limits</a></li>
+            <li><a href="#idea"><span>01</span>The idea</a></li>
+            <li><a href="#mark"><span>02</span>The logo</a></li>
+            <li><a href="#line"><span>03</span>The mood line</a></li>
+            <li><a href="#screens"><span>04</span>Every format</a></li>
+            <li><a href="#limits"><span>05</span>Honest limits</a></li>
           </ol>
         </nav>
 
         <div>
           <!-- 01 ──────────────────────────────────── -->
-          <section class="bb-ch" id="brief">
-            <p class="bb-ch__n">01 &middot; The brief</p>
-            <h2 class="bb-ch__t">Everyone shows the result. Nobody talks about how it&nbsp;feels.</h2>
-            <p class="bb-ch__d">The brief described the show in six words: financial markets, people, ideas, stories, opinions and industry insights. Four of the six are about people. Yet trading podcasts all look the same: big money numbers, gurus, red and green arrows. And the people watching usually trade alone, at home, in front of a screen. <b>So I built the show around the one thing a price chart can&rsquo;t show: how it felt.</b></p>
+          <section class="bb-ch" id="idea">
+            <p class="bb-ch__n">01 &middot; The idea</p>
+            <h2 class="bb-ch__t">One guest, one&nbsp;sentence.</h2>
+            <p class="bb-ch__d">I explored 3 ideas. 2 were about the crowd. The third, about one person, is the one I kept.</p>
+            <div class="bb-body">
+              <div class="tm-steps">
+                <div><span>01</span><b>The moment</b>A recent market&nbsp;event</div>
+                <div><span>02</span><b>The person</b>Where were you that&nbsp;week?</div>
+                <div><span>03</span><b>The story</b>What it did to&nbsp;them</div>
+                <div><span>04</span><b>The sentence</b>One line becomes the&nbsp;cover</div>
+              </div>
+              <p class="bb-p tm-rule">The host&rsquo;s rule: ask how it felt, never where the market goes.</p>
+            </div>
           </section>
 
           <!-- 02 ──────────────────────────────────── -->
-          <section class="bb-ch" id="idea">
-            <p class="bb-ch__n">02 &middot; The idea</p>
-            <h2 class="bb-ch__t">One guest, one&nbsp;sentence.</h2>
-            <p class="bb-ch__d">I explored three ideas. Two were about the crowd: reading the market&rsquo;s mood through many traders, and a virtual trading floor for people who trade alone. <b>The third was about one person</b>, and that is the one I kept. Every market show already has an expert making predictions. None of them ask how the week actually felt.</p>
+          <section class="bb-ch" id="mark">
+            <p class="bb-ch__n">02 &middot; The logo</p>
+            <h2 class="bb-ch__t">Half typed, half&nbsp;handwritten.</h2>
+            <p class="bb-ch__d">Typed alone, the name looked like every other brand. So <b>Traders</b> is typed and <b>(mood)</b> is handwritten, the way a guest would write it.</p>
             <div class="bb-body">
-              <div class="tm-steps">
-                <div><span>01</span><b>The moment</b>Something that happened in the markets recently.</div>
-                <div><span>02</span><b>The person</b>Where were you that week?</div>
-                <div><span>03</span><b>The story</b>What it did to them, and what they did next.</div>
-                <div><span>04</span><b>The sentence</b>One line from the conversation becomes the cover.</div>
+              <div class="tm-logos">
+                <div class="tm-logo tm-logo--ink"><img src="../images/tradersmood/tradersmood-logo-paper.svg?v=44a0d68a" alt="The TradersMood logo: Traders typed, (mood) handwritten, in light type on the show&rsquo;s dark ground" width="560" height="83"></div>
               </div>
-              <p class="bb-p tm-rule">One rule for the host: ask how it felt, never where the market is going next.</p>
             </div>
           </section>
 
           <!-- 03 ──────────────────────────────────── -->
-          <section class="bb-ch" id="mark">
-            <p class="bb-ch__n">03 &middot; The logo</p>
-            <h2 class="bb-ch__t">Half typed, half&nbsp;handwritten.</h2>
-            <p class="bb-ch__d">Set in a font alone, the name looked like every other brand. So it became two voices: <b>Traders</b> in a clean typeface, the way the show speaks, and <b>(mood)</b> in handwriting between two hand-drawn brackets, the way a guest would write it. The logo never changes. Each episode&rsquo;s mood appears next to it as a small tag, like &ldquo;EP.&nbsp;12 &middot; CALM&rdquo;.</p>
-            <div class="bb-body">
-              <div class="tm-logos">
-                <div class="tm-logo tm-logo--ink"><img src="../images/tradersmood/tradersmood-logo-paper.svg?v=44a0d68a" alt="The TradersMood logo in light type on a dark background" width="560" height="83"></div>
-                <div class="tm-logo tm-logo--clear"><img src="../images/tradersmood/tradersmood-logo-ink.svg?v=802fd0f8" alt="The TradersMood logo in dark type on yellow" width="560" height="83"></div>
-              </div>
-              <p class="bb-p">Ideas I dropped: quote marks in place of the two O&rsquo;s (they read as the number 66), an empty chair inside the O (it looked like an on/off switch), and a different mood written into the logo every week (then the show had no fixed name).</p>
-            </div>
-          </section>
-
-          <!-- 04 ──────────────────────────────────── -->
           <section class="bb-ch" id="line">
-            <p class="bb-ch__n">04 &middot; The mood line</p>
+            <p class="bb-ch__n">03 &middot; The mood line</p>
             <h2 class="bb-ch__t">Their week, drawn as a&nbsp;line.</h2>
-            <p class="bb-ch__d">Behind each guest runs a hand-drawn line. A stock chart shows what the market did; this line shows how the week felt. <b>Each of the four moods has its own colour and shape</b>, so you can read an episode&rsquo;s mood at a glance, even in a small thumbnail.</p>
+            <p class="bb-ch__d">A stock chart shows what the market did. This line shows how the week felt, in a colour and shape per mood.</p>
             <div class="bb-body">
               <div class="tm-lines">
                 <figure><img src="../images/tradersmood/line-calm.svg?v=3457070f" alt="" width="1080" height="300"><figcaption><b>Calm</b>a slow wave</figcaption></figure>
@@ -163,40 +184,21 @@
               <div class="bb-pair">
                 <figure class="bb-fig">
                   <div class="bb-fig__f"><img src="../images/tradersmood/yt-brackets-640.webp?v=071c4237" data-full="../images/tradersmood/yt-brackets-1280.webp?v=2a1fa9dc" alt="The first version: the guest framed by two hand-drawn brackets" width="640" height="360" loading="lazy" decoding="async"></div>
-                  <figcaption><span class="bb-fig__t">Before <small>Brackets around the guest</small></span><span class="bb-fig__d">My first version framed each guest in two hand-drawn brackets. It looked good, but said the same thing every week, so the brackets moved to the logo and the studio set.</span></figcaption>
+                  <figcaption><span class="bb-fig__t">Before <small>Brackets around the guest</small></span><span class="bb-fig__d">They said the same thing every week, so they moved to the logo.</span></figcaption>
                 </figure>
                 <figure class="bb-fig">
                   <div class="bb-fig__f"><img src="../images/tradersmood/yt-calm-720.webp?v=3f7cdb2a" data-full="../images/tradersmood/yt-calm-1440.webp?v=ab897ba9" alt="The final version: the guest on a calm blue background with a slow wavy line behind her" width="720" height="405" loading="lazy" decoding="async"></div>
-                  <figcaption><span class="bb-fig__t">After <small>A line behind the guest</small></span><span class="bb-fig__d">The line changes with every episode, so every cover says something new.</span></figcaption>
+                  <figcaption><span class="bb-fig__t">After <small>A line behind the guest</small></span><span class="bb-fig__d">The line changes every episode, so every cover is new.</span></figcaption>
                 </figure>
               </div>
             </div>
           </section>
 
-          <!-- 05 ──────────────────────────────────── -->
-          <section class="bb-ch" id="feed">
-            <p class="bb-ch__n">05 &middot; In the feed</p>
-            <h2 class="bb-ch__t">From last place to&nbsp;first.</h2>
-            <p class="bb-ch__d">I placed the cover in a realistic YouTube feed, next to real trading-podcast thumbnails, and asked which one gets noticed first. I asked two AI models separately and also ran an eye-tracking prediction tool. On a dark background, the cover came 6th of 6. <b>When the whole background took the mood&rsquo;s colour, it came 1st.</b> Two moods were too pale, so I made their colours stronger until they held up as well.</p>
-            <div class="bb-body">
-              <div class="bb-pair">
-                <figure class="bb-fig">
-                  <div class="bb-fig__f"><img src="../images/tradersmood/test-before-720.webp?v=549f695b" data-full="../images/tradersmood/test-before-1440.webp?v=ed65f476" alt="The feed with the dark version of the cover, ranked sixth of six" width="720" height="349" loading="lazy" decoding="async"></div>
-                  <figcaption><span class="bb-fig__t">Before <small>6th of 6</small></span><span class="bb-fig__d">The dark cover, lost among the loud ones.</span></figcaption>
-                </figure>
-                <figure class="bb-fig">
-                  <div class="bb-fig__f"><img src="../images/tradersmood/test-after-720.webp?v=9ec80a06" data-full="../images/tradersmood/test-after-1440.webp?v=2a61a240" alt="The feed with the cover on a yellow background, ranked first" width="720" height="349" loading="lazy" decoding="async"></div>
-                  <figcaption><span class="bb-fig__t">After <small>1st of 6</small></span><span class="bb-fig__d">The mood colour fills the background, and the words stay calm.</span></figcaption>
-                </figure>
-              </div>
-            </div>
-          </section>
-
-          <!-- 06 ──────────────────────────────────── -->
+          <!-- 04 ──────────────────────────────────── -->
           <section class="bb-ch" id="screens">
-            <p class="bb-ch__n">06 &middot; Every format</p>
+            <p class="bb-ch__n">04 &middot; Every format</p>
             <h2 class="bb-ch__t">Four guests, four moods, every&nbsp;format.</h2>
-            <p class="bb-ch__d">Every cover follows the same few rules: the guest&rsquo;s photo, their sentence with one key word highlighted, the mood line, the logo and the episode tag. A Figma template and a small script produce every size, so <b>a new episode takes a designer about two hours.</b></p>
+            <p class="bb-ch__d">A Figma template and a small script make every size, <b>so a new episode takes a designer about 2 hours.</b></p>
             <div class="bb-body bb-stack">
               <div class="tm-grid tm-grid--yt">
                 <img src="../images/tradersmood/yt-calm-720.webp?v=3f7cdb2a" alt="YouTube cover, calm: I stopped checking my P&amp;L." width="720" height="405" loading="lazy" decoding="async">
@@ -213,28 +215,47 @@
               <div class="bb-pair">
                 <figure class="bb-fig">
                   <div class="bb-fig__f tm-vid"><video src="../assets/media/tradersmood/anatomy.mp4" poster="../assets/media/tradersmood/anatomy-poster.webp" muted loop playsinline preload="none" aria-label="An Instagram post being built up, one layer at a time"></video></div>
-                  <figcaption><span class="bb-fig__t">Built in four layers</span><span class="bb-fig__d">Background, mood line, guest, words. The same order on every format.</span></figcaption>
+                  <figcaption><span class="bb-fig__t">Built in four layers</span><span class="bb-fig__d">Background, mood line, guest, words, in that order.</span></figcaption>
                 </figure>
                 <figure class="bb-fig">
                   <div class="bb-fig__f"><img src="../images/tradersmood/set-720.webp?v=6322b21d" data-full="../images/tradersmood/set-1440.webp?v=4966646a" alt="The recording room, with the logo's brackets as a neon sign behind the guest's chair" width="720" height="402" loading="lazy" decoding="async"></div>
-                  <figcaption><span class="bb-fig__t">The studio</span><span class="bb-fig__d">The brackets from the logo become a neon sign around the guest&rsquo;s chair. The video at the top of this page was shot here.</span></figcaption>
+                  <figcaption><span class="bb-fig__t">The studio</span><span class="bb-fig__d">The logo&rsquo;s brackets become a neon sign around the guest&rsquo;s chair. Made with AI, like the video at the top.</span></figcaption>
+                </figure>
+              </div>
+              <!-- The three guests, one per mood. Tap to play with sound, one
+                   at a time; nothing autoplays (the page script). -->
+              <div class="tm-guests">
+                <figure class="tm-guest">
+                  <video src="../assets/media/tradersmood/guest-maya.mp4" poster="../assets/media/tradersmood/guest-maya-poster.webp" playsinline preload="none"
+                         aria-label="Maya, calm: on the studio set under blue neon brackets, telling her week"></video>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
+                </figure>
+                <figure class="tm-guest">
+                  <video src="../assets/media/tradersmood/guest-priya.mp4" poster="../assets/media/tradersmood/guest-priya-poster.webp" playsinline preload="none"
+                         aria-label="Priya, tense: on the studio set under orange neon brackets, telling her week"></video>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
+                </figure>
+                <figure class="tm-guest">
+                  <video src="../assets/media/tradersmood/guest-marcus.mp4" poster="../assets/media/tradersmood/guest-marcus-poster.webp" playsinline preload="none"
+                         aria-label="Marcus, heavy: on the studio set under purple neon brackets, telling his week"></video>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
                 </figure>
               </div>
             </div>
           </section>
 
-          <!-- 07 ──────────────────────────────────── -->
+          <!-- 05 ──────────────────────────────────── -->
           <section class="bb-ch" id="limits">
-            <p class="bb-ch__n">07 &middot; Honest limits</p>
+            <p class="bb-ch__n">05 &middot; Honest limits</p>
             <h2 class="bb-ch__t">A direction, not results&nbsp;yet.</h2>
-            <p class="bb-ch__d">The show hasn&rsquo;t aired, so there are no real numbers yet. The guests on these covers were made with AI as placeholders; in production, each guest&rsquo;s real photo gets the same black-and-white treatment. The feed test was a quick check with AI models, not with real viewers. <b>I set the three numbers that would show it works in the first 90&nbsp;days.</b></p>
+            <p class="bb-ch__d">Real guests would replace the AI ones. The show hasn&rsquo;t aired, so there are no real numbers yet. I set 3 that would show it works in the first 90 days.</p>
           </section>
         </div>
       </div>
 
       <nav class="pg-next">
-        <a href="ai-workflow.html">
-          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">AI production workflow</span></span>
+        <a href="naymo-g.html">
+          <span><span class="pg-next__k">Next</span><span class="pg-next__t" style="display:block">Voice tab switching for Chrome</span></span>
           <i>&rarr;</i>
         </a>
       </nav>
@@ -288,6 +309,32 @@
         es.forEach(function (e) { if (e.isIntersecting) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); });
       }, { threshold: .5 }).observe(a);
       else if (a) a.controls = true;
+
+      /* The guest clips: tap to play with sound, one at a time. Starting
+         one pauses the others and mutes the hero; scrolling a playing clip
+         away pauses it; at the end it rewinds and shows its poster again.
+         Nothing autoplays, so reduced motion needs nothing extra. */
+      var gs = Array.prototype.slice.call(document.querySelectorAll('.tm-guest'));
+      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting) e.target.pause(); });
+      }, { threshold: .25 }) : null;
+      gs.forEach(function (g) {
+        var gv = g.querySelector('video'), gb = g.querySelector('.tm-pp');
+        if (!gv || !gb) return;
+        function gset() { var p = gv.paused; gb.setAttribute('aria-label', p ? 'Play video' : 'Pause video'); gb.setAttribute('aria-pressed', String(p)); gb.classList.toggle('is-paused', p); }
+        gb.addEventListener('click', function () {
+          if (gv.paused) {
+            gs.forEach(function (o) { var ov = o.querySelector('video'); if (ov && ov !== gv) ov.pause(); });
+            v.muted = true;
+            gv.muted = false;
+            var p = gv.play(); if (p && p.catch) p.catch(function () {});
+          } else gv.pause();
+        });
+        gv.addEventListener('play', gset); gv.addEventListener('pause', gset);
+        gv.addEventListener('ended', function () { gv.currentTime = 0; gv.load(); gset(); });
+        if (io) io.observe(gv);
+        gset();
+      });
     })();
   </script>
 </body>

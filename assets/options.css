@@ -10,18 +10,30 @@
 .o-wrap { width: 100%; max-width: var(--o-max); margin-inline: auto; padding-inline: var(--gut); }
 
 /* ── Hero ──────────────────────────────────────── */
-.o-hero { position: relative; min-height: 78vh; display: grid; align-items: center; overflow: hidden; }
-.o-hero__in { position: relative; z-index: 1; padding-block: 120px 88px; }
+/* Sized to its content, not to the window. At 78vh with 120/88 padding
+   the first card sat at 960px on a 1280x800 screen and 1038px on
+   1440x900, under the fold on both, so a reader saw no work at all
+   before scrolling. The top padding still clears the 56px nav. */
+.o-hero { position: relative; display: grid; align-items: center; overflow: hidden; }
+.o-hero__in { position: relative; z-index: 1; padding-block: 144px 64px; }
 .o-hero__tag {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border-radius: var(--radius-full);
   border: 1px solid var(--hair-hi); font-size: 0.78rem; color: var(--text-secondary);
 }
 .o-hero__tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--success); font-style: normal; }
+/* Two lines on desktop, broken after the comma where the sense breaks
+   (the .o-br in the markup and in the hero script). One step smaller than
+   before, so the space it saves goes above and below the hero and the
+   first card still clears the fold. No max-width: the break sets the
+   line. No margin on top: there is no status tag above the headline. */
 .o-hero__title {
-  margin-top: 26px; max-width: 16ch;
-  font-size: clamp(2.6rem, 6.2vw, 5rem); font-weight: 600;
-  letter-spacing: -0.045em; line-height: 1.02;
+  margin-top: 0; max-width: none;
+  font-size: clamp(2.4rem, 3.9vw, 3.5rem); font-weight: 600;   /* 50px at 1280, 56px at 1440 */
+  letter-spacing: -0.042em; line-height: 1.06;
+  /* Balanced, so on a phone, where the break is hidden, no track leaves
+     one word on a line of its own. */
+  text-wrap: balance;
 }
 .o-hero__title em { font-style: normal; color: var(--primary); }
 /* 62ch, not the 46ch it started at. At 46 the lede ran 522px under an
@@ -29,7 +41,46 @@
    column tucked under a wide one rather than as the same block of
    text. 62ch is 83 per cent of the headline and still inside the 45
    to 75 character measure that stays comfortable to read. */
-.o-hero__lede { margin-top: 24px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); }
+.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+
+/* The hero wall: two slow columns of the work, beside the headline.
+   Desktop only (1081px and up); below that the hero is as it was. */
+.o-wall { display: none; }
+@media (min-width: 1081px) {
+  .o-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 30vw, 420px);
+    grid-template-rows: auto 1fr; column-gap: 56px; padding-block: 120px 48px; }
+  .o-hero__title, .o-hero__lede { grid-column: 1; }
+  .o-hero__lede { align-self: start; }
+  .o-hero__title { font-size: clamp(2.2rem, 3.3vw, 3rem); }          /* 42px at 1280, 48px at 1440 */
+  /* contain: size plus min-height keeps the wall from setting the hero's
+     height; without it the hero grows to the full column, about 1400px. */
+  /* The wall runs up to the nav: the hero's top padding is 120px and the
+     fixed nav is 56px, so a -64px top margin lifts the wall's top edge to
+     the nav's bottom edge at scroll 0. It still stretches over the same
+     grid rows, so the hero's height and the H1 do not move.
+     Mask: no fade at the top, the nav cuts the frames. A long fade over
+     the bottom 36% follows a cosine curve (0.5 + 0.5 cos), so there is no
+     line where the fade starts. */
+  .o-wall { display: grid; grid-column: 2; grid-row: 1 / span 2; align-self: stretch;
+    margin-top: calc(56px - 120px);
+    /* The wall's min-height is what sets the hero's height (it is taller
+       than the text), so it grows by the same 64px: 252px still reaches
+       below the top padding, and the hero stays 420px tall. */
+    contain: size; min-height: calc(252px + 120px - 56px); grid-template-columns: 1fr 1fr; column-gap: 14px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0px, rgba(0,0,0,1) 64%, rgba(0,0,0,0.962) 68.5%, rgba(0,0,0,0.854) 73%, rgba(0,0,0,0.691) 77.5%, rgba(0,0,0,0.5) 82%, rgba(0,0,0,0.309) 86.5%, rgba(0,0,0,0.146) 91%, rgba(0,0,0,0.038) 95.5%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0px, rgba(0,0,0,1) 64%, rgba(0,0,0,0.962) 68.5%, rgba(0,0,0,0.854) 73%, rgba(0,0,0,0.691) 77.5%, rgba(0,0,0,0.5) 82%, rgba(0,0,0,0.309) 86.5%, rgba(0,0,0,0.146) 91%, rgba(0,0,0,0.038) 95.5%, rgba(0,0,0,0) 100%); }
+  /* align-self: start, so each column is as tall as its frames. Stretched,
+     the second column (margin-top -60px) grew 60px past its content and
+     -50% landed 30px past the seam: a jump every loop. */
+  .o-wall__col { align-self: start; animation: oWallUp 48s linear infinite; }
+  .o-wall__col + .o-wall__col { animation-duration: 60s; margin-top: -60px; }
+  /* margin, not gap: with gap, -50% lands half a gap off and the loop jumps */
+  .o-wall img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 10px; margin-bottom: 14px; }
+}
+@keyframes oWallUp { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .o-wall__col { animation: none; } }
+@media print { .o-wall { display: none; } }
 
 /* ── Section heads ─────────────────────────────── */
 /* The section header column is about 580px wide and the grid under it
@@ -42,6 +93,16 @@
    which is what makes it line up with the cards instead of with
    nothing. */
 .o-head { padding-block: 88px 0; }
+/* The first group after the hero, whichever one the track puts first,
+   sits closer to it, so its first row of cards starts above the fold. */
+.o-hero + .o-head,
+.o-hero + .o-band .o-head { padding-top: 56px; }
+
+/* Set by the head script while a ?focus= track is pending, cleared by the
+   script after the last group once the groups are in order. */
+.is-routing main > [data-group] { visibility: hidden; }
+/* The nav is put in the same order by the same script, so it waits too. */
+.is-routing .nav__links { visibility: hidden; }
 .o-head::after {
   content: "";
   display: block;
@@ -50,11 +111,14 @@
   background: var(--hair);
 }
 .o-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
-.o-h2 { margin-top: 14px; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.o-h2 { margin-top: 14px; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
 /* A break a heading only takes when there is room for both halves. On a
    phone the halves wrap on their own and a forced break strands a word. */
 @media (max-width: 640px) { .o-br { display: none; } }
-.o-lede { margin-top: 14px; max-width: 54ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
+.o-lede { margin-top: 14px; max-width: 54ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+/* Group ledes run wider on desktop. G3's lede drops from 4 lines to 3,
+   and G1's from 3 to 2. After the base rule, so it wins. */
+@media (min-width: 1081px) { .o-lede { max-width: 66ch; } }
 
 /* ══ D · SCREENS ═══════════════════════════════════
    One project per viewport, reusing the j6 split exactly.
@@ -268,6 +332,13 @@
   .f-card:hover .f-frame, .f-card:active .f-frame { transform: none; }
 }
 
+/* ── A card that leaves the site ─────────────────
+   Agent Blueprint is a live app, not a page here. Same card; the arrow
+   points out instead of along, and moves that way on hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .f-card--ext:hover .f-btn i { transform: translate(2px, -2px); }
+}
+
 /* ── More projects ─────────────────────────────────
    A disclosure, not a second page: the overflow lands under the grid
    it belongs to. Closed, the panel keeps the hidden attribute so its
@@ -301,22 +372,14 @@
    the space that separates it from the button above it. */
 .f-more__panel .f-grid { padding-top: 36px; }
 
-/* ── A section on its own ground ─────────────────
-   The sections on either side of it run straight on from each other,
-   with only the hairline under each header, so a third one in the
-   middle had nothing to mark where it began or ended. This is the move
-   the project pages make under their heroes: the ground changes to the
-   raised surface, edge to edge, and that change is the separator. No
-   rules, no gradient. It also says the work inside is a different kind
-   of project from the tools above it. */
-.o-band { margin-top: 104px; padding-bottom: 104px; background: var(--surface-1); }
+/* ── G3's wrapper ─────────────────────────────────
+   G3 keeps a wrapper so the ?focus= script can move it as one node.
+   It has no ground of its own: every group looks the same in every view. */
+.o-band { background: none; margin: 0; padding: 0; }
 .o-band .o-head { padding-top: 88px; }
-.o-band + .o-head { padding-top: 96px; }
-
+.o-band + .o-head { padding-top: 88px; }
 @media (max-width: 1080px) {
-  .o-band { margin-top: 72px; padding-bottom: 72px; }
-  .o-band .o-head { padding-top: 64px; }
-  .o-band + .o-head { padding-top: 72px; }
+  .o-band .o-head, .o-band + .o-head { padding-top: 64px; }
 }
 
 /* ── The creative section: three across ────────────
@@ -334,6 +397,13 @@
 }
 @media (max-width: 860px) {
   .f-grid.f-grid--bay { grid-template-columns: minmax(0, 1fr); }
+}
+/* A group of two: two equal cards, same card as every other group.
+   Both images are wide, so the frames are 16:9 at every width. */
+.f-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.f-grid--two .f-frame { aspect-ratio: 16 / 9; }
+@media (max-width: 860px) {
+  .f-grid.f-grid--two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .f-grid { grid-template-columns: minmax(0, 1fr); }
@@ -369,7 +439,9 @@
 
 @media (max-width: 640px) {
   .e-grid { grid-template-columns: 1fr; gap: 30px; }
-  .o-hero__in { padding-block: 96px 64px; }
+  .o-hero__in { padding-block: 112px 40px; }
+  .o-hero__title { font-size: 2.15rem; line-height: 1.08; }
+  .o-hero__lede { font-size: 1.0625rem; margin-top: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -407,27 +479,6 @@
 
 /* The contact block sits directly on the footer rule otherwise. */
 .o-foot { padding-bottom: 88px; }
-
-/* ── A wide card ──────────────────────────────────
-   The spec-ads project sits alone in its band, so its card spans the
-   grid: the frame on the left, the words beside it, centred on it.
-   Under 860px it falls back to the ordinary stacked card. */
-.f-card--wide {
-  grid-column: 1 / -1; display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto auto 1fr;
-  column-gap: clamp(28px, 4.5vw, 72px);
-}
-.f-card--wide .f-frame { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 16 / 9; }
-.f-card--wide picture { display: contents; }
-.f-card--wide .f-card__t { grid-column: 2; grid-row: 2; margin-top: 0; }
-.f-card--wide .f-card__d { grid-column: 2; grid-row: 3; max-width: 46ch; }
-.f-card--wide .f-card__acts { grid-column: 2; grid-row: 4; }
-@media (max-width: 860px) {
-  .f-card--wide { display: flex; }
-  .f-card--wide .f-frame { aspect-ratio: 16 / 15; }
-  .f-card--wide .f-card__t { margin-top: 26px; }
-}
 
 /* ── The close ────────────────────────────────────────────
    This is the last thing read and the only conversion on the site, and

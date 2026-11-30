@@ -65,10 +65,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: var(--wide); margin-inline: auto; padding-inline: var(--gut); }
 .nav__me { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 .nav__me span { color: var(--text-muted); font-weight: 400; }
-.nav__links { display: flex; gap: 4px; margin-left: auto; }
+/* Six links: one per group, then Contact. 2px apart and 11px inside, so
+   all six stay on one line from 861px up. */
+.nav__links { display: flex; gap: 2px; margin-left: auto; }
 
 .nav__a {
-  padding: 6px 12px; border-radius: var(--radius-full);
+  padding: 6px 11px; border-radius: var(--radius-full);
   font-size: 0.82rem; font-weight: 500; color: var(--text-secondary);
   text-decoration: none; white-space: nowrap;
   transition: color 0.2s var(--ez), background 0.2s var(--ez);
@@ -99,6 +101,55 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav__theme .i-moon { display: none; }
 [data-theme="dark"] .nav__theme .i-moon { display: block; }
 [data-theme="dark"] .nav__theme .i-sun { display: none; }
+
+/* ── Menu (860px and below) ──────────────────────
+   Six links do not fit beside the name and the theme toggle on a phone,
+   so below 860px the bar shows one Menu button and the links move to a
+   sheet that drops from under the bar. The sheet is a sibling of .nav
+   holding the same links in the same order; site.js opens and closes
+   it. */
+.nav__menu { display: none; -webkit-tap-highlight-color: transparent; }
+.nav__menu svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.2s var(--ez); }
+.nav__menu[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.nav__sheet {
+  position: fixed; top: 56px; left: 0; right: 0; z-index: 79;
+  padding: 8px var(--gut) 20px;
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--hair);
+  box-shadow: 0 24px 40px -24px rgba(12, 19, 48, 0.25);
+  transition: opacity 150ms var(--ez);
+}
+@starting-style { .nav__sheet { opacity: 0; } }
+.nav__sheet[hidden] { display: none; }
+.nav__sheet .nav__a {
+  display: block; padding: 14px 0;
+  font-size: 1.125rem; font-weight: 500; color: var(--text-primary);
+  border-bottom: 1px solid var(--hair); border-radius: 0; background: none;
+}
+.nav__sheet .nav__a:last-child { border-bottom: 0; }
+
+/* A project page opened with ?focus= hides its nav links until
+   focus-carry.js has put them in the track's order, so the default order
+   never paints. Set by an inline script in the page head, which also
+   clears it on DOMContentLoaded and after 3s, so the nav cannot stay
+   hidden if the script fails. */
+.is-navsort .nav__links, .is-navsort .nav__sheet { visibility: hidden; }
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__menu {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: 999px;
+    /* 44px is the tap-target floor. It has no fill, and the bar centres
+       it, so the taller box does not move the text or the chevron. */
+    min-height: 44px; min-width: 44px;
+    font-size: 0.82rem; font-weight: 500; color: var(--text-secondary);
+  }
+}
+@media (min-width: 861px) {
+  .nav__sheet { display: none; }
+}
 
 /* ── Buttons ───────────────────────────────────── */
 .btn {
@@ -427,5 +478,6 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   .btn i, .back i, .card__go i { transition: none; }
   .lb__in { transform: none; }
   .nav__theme:active, .lb__x:active, .btn:active { transform: none; }
+  .nav__sheet, .nav__menu svg { transition: none; }
   .hfield__glow { animation: none; }
 }

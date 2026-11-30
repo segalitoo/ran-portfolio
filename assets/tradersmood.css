@@ -32,11 +32,19 @@
 .tm-steps b { display: block; color: var(--text-primary); font-weight: 600; font-size: 16px; margin-bottom: 4px; }
 .tm-rule { margin-top: 18px; }
 
-/* 03: the wordmark on its two grounds */
-.tm-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-.tm-logo { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 14px; padding: 0 12%; }
+/* 02: the wordmark, once, on the show's own ink, beside the words */
+#mark { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 300px); column-gap: clamp(32px, 5vw, 64px); }
+#mark > .bb-ch__n, #mark > .bb-ch__t, #mark > .bb-ch__d { grid-column: 1; }
+#mark > .bb-body { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: center; }
+.tm-logos { display: block; }
+.tm-logo { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 14px; padding: 0 15%; }
 .tm-logo img { width: 100%; height: auto; display: block; }
-.tm-logo--ink { background: #16120E; } .tm-logo--clear { background: #F2C14E; }
+.tm-logo--ink { background: #16120E; }
+[data-theme="dark"] .tm-logo--ink { box-shadow: inset 0 0 0 1px rgba(243, 235, 221, .10); }
+/* Dark from the system setting, with no saved theme: the same edge. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tm-logo--ink { box-shadow: inset 0 0 0 1px rgba(243, 235, 221, .10); }
+}
 
 /* 04: the four lines, on ink like the covers */
 .tm-lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 22px; border-radius: 14px; background: #16120E; margin-bottom: 28px; }
@@ -50,12 +58,26 @@
 .tm-grid img { width: 100%; height: auto; display: block; border-radius: 10px; }
 .tm-grid--yt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tm-grid--four { grid-template-columns: 1fr 1fr 1fr .8fr; align-items: start; }
+.tm-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tm-guest { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: #16120E; }
+.tm-guest video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.tm-guest .tm-pp { position: absolute; right: 12px; bottom: 12px; }
 .tm-vid video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #16120E; }
 
 @media (max-width: 760px) {
   .tm-steps { grid-template-columns: 1fr 1fr; }
-  .tm-logos, .tm-grid--yt { grid-template-columns: 1fr; }
+  .tm-grid--yt { grid-template-columns: 1fr; }
+  #mark { display: block; }
+  #mark > .bb-body { margin-top: 28px; }
+  .tm-logo { aspect-ratio: 2 / 1; padding: 0 20%; }
   .tm-lines { grid-template-columns: 1fr 1fr; }
   .tm-grid--four { grid-template-columns: 1fr 1fr; }
+  .tm-guests { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64vw;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut);
+    /* Snap to the gutter, not the screen edge: without this the mandatory
+       snap pulls the first tile 20px left of the text above it. */
+    scroll-padding-inline: var(--gut); }
+  .tm-guest { scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .tm-pp, .tm-snd { transition: none; } }

@@ -68,6 +68,23 @@
 }
 
 .pg-lede { margin-top: 22px; max-width: 52ch; font-size: 1.08rem; line-height: 1.62; color: var(--text-secondary); }
+
+/* No line ends on one word on its own (Ran's rule), as on the home page:
+   headings balance their lines, reading text avoids a short last line.
+   Wrapped in :where so it has no weight of its own, and any block that
+   already sets its own text-wrap keeps it. Every project page loads this
+   file, the hand-written ones included. */
+:where(.pg) :where(h1, h2) { text-wrap: balance; }
+:where(.pg) :where(p, li, dd, figcaption) { text-wrap: pretty; }
+/* The last two words of an H1, held together only where they fit (glue()
+   in tools/build-project-pages.py, and by hand on ai-workflow.html). At
+   H1 size two words can be wider than the column: "production workflow"
+   fits only from 410 to 900px (one column, measured), "website redesign"
+   from 345px up. Outside that window the H1 wraps on its own. Measure
+   again before adding a pair. */
+@media (min-width: 410px) and (max-width: 900px) {
+  .pg-keep { white-space: nowrap; }
+}
 .pg-hero .acts { margin-top: 26px; }
 
 /* The opening shot floats rather than sitting in a well: it is the
@@ -178,8 +195,25 @@
   gap: 32px 40px; padding-top: 34px;
 }
 
+/* Six facts (the brand portal's Frontify numbers) sit 3 + 3, not 4 + 2.
+   The four-fact blocks on the other pages keep four across. */
+@media (min-width: 901px) {
+  .pg-scope__g:has(> .pg-scope__i:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Mint: 2 notes and 3 scope items fill their rows. Pages with 3 notes
+     or 4 scope items are untouched. */
+  .pg-notes:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-scope__g:has(> .pg-scope__i:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .pg-scope__i { font-size: 1.14rem; font-weight: 600; letter-spacing: -0.022em; line-height: 1.3; max-width: 22ch; }
 .pg-scope__i span { display: block; margin-top: 9px; font-size: 0.86rem; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); }
+/* A scope block can carry a paragraph instead of four facts (the vendor
+   and production notes). It reads as a decision note, so it takes the
+   note's type and a reading measure rather than the full column. */
+.pg-scope > .pg-note__d { max-width: 68ch; }
+/* Where a set of numbers came from, under the numbers, in the smallest
+   type the page uses for reading. */
+.pg-scope__src { margin-top: 30px; max-width: 68ch; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
 
 /* ── Next ──────────────────────────────────────────*/
 .pg-next { margin-top: 96px; padding-block: 34px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
