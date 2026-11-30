@@ -40,26 +40,31 @@
     this.live = live;
     var depths = cfg.map(function (D, d) {
       var list = []; D.g.forEach(function (i) { list = list.concat(GROUPS[order[i]]); });
-      var bh = H / D.bands, bands = [];
-      for (var b = 0; b < D.bands; b++) bands.push({ top: b * bh, h: bh, right: 0, t: 0, gap: 0 });
+      /* Desktop: keep 20px clear under the nav and 16px above the hero's bottom edge. */
+      var PT = H > 200 ? 20 : 0, PB = H > 200 ? 16 : 0, bh = (H - PT - PB) / D.bands, bands = [];
+      for (var b = 0; b < D.bands; b++) bands.push({ top: PT + b * bh, h: bh, right: 0, t: 0, gap: 0 });
       return { D: D, d: d, list: list, q: 0, bands: bands };
     });
-    /* Next frame in page order that is not on screen; if every frame of the
-       depth is already showing, take the one whose copy is furthest left. */
-    function pick(dep) {
-      var n = dep.list.length, best = null, bestX = Infinity;
+    /* Next frame in page order with no copy anywhere in the field (all depths);
+       else the first whose nearest copy is at least MIN_DUP px from the spawn point;
+       else none: the band waits and tries again on the next check. */
+    var MIN_DUP = Math.max(FW * 0.5, 240);
+    function pick(dep, x, force) {
+      var n = dep.list.length, best = null, bestD = -1;
       for (var k = 0; k < n; k++) {
-        var name = dep.list[(dep.q + k) % n], mx = -Infinity;
-        live.forEach(function (f) { if (f.name === name) mx = Math.max(mx, self.x(f)); });
-        if (mx === -Infinity) { dep.q = (dep.q + k + 1) % n; return name; }
-        if (mx < bestX) { bestX = mx; best = k; }
+        var name = dep.list[(dep.q + k) % n], near = Infinity;
+        live.forEach(function (f) { if (f.name === name) near = Math.min(near, Math.abs(self.x(f) - x)); });
+        if (near === Infinity) { dep.q = (dep.q + k + 1) % n; return name; }
+        if (near > bestD) { bestD = near; best = k; }
       }
+      if (bestD < MIN_DUP && !force) return null;
       var nm = dep.list[(dep.q + best) % n]; dep.q = (dep.q + best + 1) % n; return nm;
     }
-    function make(dep, band, x) {
+    function make(dep, band, x, force) {
+      var name = pick(dep, x, force); if (!name) return null;
       var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5;
       var y = band.top + r() * Math.max(0, band.h - h);
-      var f = { name: pick(dep), d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed };
+      var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed };
       band.right = x + w; band.t = t; band.gap = (D.gap[0] + r() * (D.gap[1] - D.gap[0])) * GS;
       live.push(f); if (self.onSpawn) self.onSpawn(f);
       return f;
@@ -70,7 +75,7 @@
       depths.forEach(function (dep) {
         dep.bands.forEach(function (band) {
           var x = -r() * dep.D.w[0] - 40;
-          while (x < FW) { make(dep, band, x); x = band.right + band.gap; }
+          while (x < FW) { make(dep, band, x, true); x = band.right + band.gap; }
         });
       });
     };
@@ -108,7 +113,7 @@
     var cfg = phone ? PHONE : DESK;
     flow.onSpawn = function (f) {
       var im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low');
-      im.className = 'hd-f d' + f.d;
+      im.className = 'hd-f d' + f.d; im.style.zIndex = 3 - f.d;   /* nearer always on top */
       im.style.width = f.w + 'px'; im.style.opacity = cfg[f.d].op;
       im.src = DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp';
       var x = flow.x(f);
@@ -130,18 +135,17 @@
     f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' }, { transform: 'translate3d(' + (-f.w) + 'px,' + f.y + 'px,0)' }],
       { duration: dist / f.speed * 1000, easing: 'linear', fill: 'forwards' });
   }
-  function tick(now) {
-    var dt = Math.min(0.25, (now - last) / 1000); last = now;
+  function tick() {
+    var now = performance.now(), dt = Math.min(0.5, (now - last) / 1000); last = now;
     flow.step(dt);
-    raf = requestAnimationFrame(tick);
   }
   function go() {
     if (running || !flow) return; running = true;
     flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); });
-    last = performance.now(); raf = requestAnimationFrame(tick);
+    last = performance.now(); raf = setInterval(tick, 200);
   }
   function stop(keep) {
-    if (raf) cancelAnimationFrame(raf); raf = 0; running = false;
+    if (raf) clearInterval(raf); raf = 0; running = false;
     if (keep && flow) flow.live.forEach(function (f) { if (f.anim) f.anim.pause(); });
     if (!keep && io) { io.disconnect(); io = null; }
   }
