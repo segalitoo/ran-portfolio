@@ -48,7 +48,7 @@
    hero-drift.js). The sizing is here. Tune live in devtools on :root:
    --hd-hero-h is the hero's height from 1081px up. The drift speeds live
    in the depth table at the top of hero-drift.js (px per second). */
-:root { --hd-hero-h: 520px; }
+:root { --hd-hero-h: 440px; }
 @media (min-width: 1081px) {
   .o-hero__in { min-height: var(--hd-hero-h); padding-block: 0; display: flex; flex-direction: column; justify-content: center; }
   .o-hero__title { font-size: clamp(2.2rem, 3.3vw, 3rem); max-width: 9.6em; text-wrap: balance; }   /* 48px at 1440, two lines */

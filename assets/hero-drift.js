@@ -20,7 +20,7 @@
   /* Per depth: groups (indexes into the view order), widths, band count,
      edge-to-edge gap range in px, speed in px/s, opacity. */
   var DESK = [
-    { g: [0, 1], w: [184, 164, 148, 132], bands: 3, gap: [64, 220], speed: 20, op: 1 },
+    { g: [0, 1], w: [172, 154, 140, 126], bands: 3, gap: [64, 220], speed: 20, op: 1 },
     { g: [2], w: [140, 126, 112], bands: 2, gap: [240, 480], speed: 13, op: 0.5 },
     { g: [3], w: [92, 80], bands: 2, gap: [340, 680], speed: 8, op: 0.85, blur: 1 }
   ];
