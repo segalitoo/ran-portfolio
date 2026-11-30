@@ -1,18 +1,14 @@
-/* Home hero: work frames drifting right to left, in depth.
-   Decoration only (aria-hidden, empty alts, no links): the same work is
-   listed in full below. Built after first paint, so no frame is in the way
-   of the headline. Layout numbers: BUILD-SPEC-HERO6. Speeds, hero height and
-   depth looks are CSS custom properties (options.css, hero-drift.css).
-   Keep ORDER in sync with the group-order script in index.html and
-   assets/focus-carry.js. */
+/* Home hero: a continuous flow of work frames, right to left, in depth.
+   Each depth is split into horizontal bands. Every band spawns its next frame
+   just past the right edge when the previous frame in that band has moved a
+   random gap clear, so frames keep coming at scattered heights and sizes and
+   same-depth frames never overlap. Motion is WAAPI on transform (compositor),
+   one rAF loop only decides when to spawn. Speeds, widths and gaps are the
+   depth tables below. Keep ORDER in sync with the group-order script in
+   index.html and assets/focus-carry.js. */
 (function () {
   'use strict';
-  var ORDER = {
-    def: ['g1', 'g2', 'g3', 'g5'],
-    ops: ['g1', 'g2', 'g5', 'g3'],
-    ai: ['g3', 'g2', 'g5', 'g1'],
-    design: ['g1', 'g3', 'g2', 'g5']
-  };
+  var ORDER = { def: ['g1', 'g2', 'g3', 'g5'], ops: ['g1', 'g2', 'g5', 'g3'], ai: ['g3', 'g2', 'g5', 'g1'], design: ['g1', 'g3', 'g2', 'g5'] };
   var GROUPS = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library', 'g1-icons'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
@@ -20,122 +16,137 @@
     g5: ['g5-naymo', 'g5-zoom', 'g5-shhh']
   };
   var DIR = 'images/hero-drift/';
-  /* Slots: [x, y, width, depth] on a reference field. Desktop 879 x 464,
-     phone and tablet strip 390 x 132. x scales with the real width. */
-  var DESK = [
-    [-120, 324, 184, 0], [100, 207, 139, 0], [366, 14, 139, 0], [417, 150, 184, 0], [258, 324, 184, 0], [547, 344, 126, 0], [624, 227, 126, 0], [790, 82, 139, 0],
-    [0, 50, 139, 1], [184, 112, 126, 1], [624, 50, 126, 1], [770, 375, 126, 1],
-    [195, 38, 85, 2], [424, 298, 85, 2]
-  ];
-  var DESK_REF = 879;
-  var PHONE = [
-    [-30, 56, 106, 0], [104, 7, 111, 0], [196, 65, 92, 0], [316, 18, 99, 0],
-    [40, 0, 74, 1], [262, 84, 67, 1], [128, 92, 62, 1]
-  ];
-  var PHONE_REF = 390;
-  /* Which view groups sit at each depth (indexes into the view's order). */
-  var DEPTH_G_DESK = [[0, 1], [2], [3]];
-  var DEPTH_G_PHONE = [[0, 1], [2, 3]];
   var BREAK = 1080;
+  /* Per depth: groups (indexes into the view order), widths, band count,
+     edge-to-edge gap range in px, speed in px/s, opacity. */
+  var DESK = [
+    { g: [0, 1], w: [184, 164, 148, 132], bands: 3, gap: [64, 220], speed: 20, op: 1 },
+    { g: [2], w: [140, 126, 112], bands: 2, gap: [240, 480], speed: 13, op: 0.5 },
+    { g: [3], w: [92, 80], bands: 2, gap: [340, 680], speed: 8, op: 0.85, blur: 1 }
+  ];
+  var PHONE = [
+    { g: [0, 1], w: [99, 90, 82], bands: 2, gap: [22, 84], speed: 12, op: 1 },
+    { g: [2, 3], w: [74, 66], bands: 2, gap: [60, 160], speed: 7, op: 0.5 }
+  ];
 
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var field, io, lastW = 0, lastPhone = null, timer;
+  /* Seeded random, so the still state is the same every visit. */
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-  function sizeFor(w) {
-    var px = w * (window.devicePixelRatio || 1);
-    return px <= 200 ? 200 : px <= 320 ? 320 : px <= 480 ? 480 : 720;
+  /* The flow, with no DOM: used for the page and for measuring coverage. */
+  function Flow(cfg, FW, H, order, seed) {
+    var r = rng(seed || 7), t = 0, live = [], self = this;
+    /* Gaps shrink on narrow fields so no full-height empty column opens (reference field 860 px desktop, 390 px phone). */
+    var GS = Math.min(1, FW / (H > 200 ? 860 : 390));
+    this.live = live;
+    var depths = cfg.map(function (D, d) {
+      var list = []; D.g.forEach(function (i) { list = list.concat(GROUPS[order[i]]); });
+      var bh = H / D.bands, bands = [];
+      for (var b = 0; b < D.bands; b++) bands.push({ top: b * bh, h: bh, right: 0, t: 0, gap: 0 });
+      return { D: D, d: d, list: list, q: 0, bands: bands };
+    });
+    /* Next frame in page order that is not on screen; if every frame of the
+       depth is already showing, take the one whose copy is furthest left. */
+    function pick(dep) {
+      var n = dep.list.length, best = null, bestX = Infinity;
+      for (var k = 0; k < n; k++) {
+        var name = dep.list[(dep.q + k) % n], mx = -Infinity;
+        live.forEach(function (f) { if (f.name === name) mx = Math.max(mx, self.x(f)); });
+        if (mx === -Infinity) { dep.q = (dep.q + k + 1) % n; return name; }
+        if (mx < bestX) { bestX = mx; best = k; }
+      }
+      var nm = dep.list[(dep.q + best) % n]; dep.q = (dep.q + best + 1) % n; return nm;
+    }
+    function make(dep, band, x) {
+      var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5;
+      var y = band.top + r() * Math.max(0, band.h - h);
+      var f = { name: pick(dep), d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed };
+      band.right = x + w; band.t = t; band.gap = (D.gap[0] + r() * (D.gap[1] - D.gap[0])) * GS;
+      live.push(f); if (self.onSpawn) self.onSpawn(f);
+      return f;
+    }
+    this.x = function (f, at) { return f.x0 - f.speed * ((at === undefined ? t : at) - f.t0); };
+    /* Fill the field at t = 0: every band laid out from a random start left of the fade to past the right edge. */
+    this.warm = function () {
+      depths.forEach(function (dep) {
+        dep.bands.forEach(function (band) {
+          var x = -r() * dep.D.w[0] - 40;
+          while (x < FW) { make(dep, band, x); x = band.right + band.gap; }
+        });
+      });
+    };
+    /* Advance the clock; spawn wherever a band has room at the right edge. */
+    this.step = function (dt) {
+      t += dt;
+      for (var i = live.length - 1; i >= 0; i--) { var f = live[i]; if (self.x(f) + f.w < 0) { live.splice(i, 1); if (self.onGone) self.onGone(f); } }
+      depths.forEach(function (dep) {
+        dep.bands.forEach(function (band) {
+          var right = band.right - dep.D.speed * (t - band.t);
+          if (right + band.gap <= FW) make(dep, band, Math.max(FW, right + band.gap));
+        });
+      });
+    };
+    this.time = function () { return t; };
   }
+  window.__hdFlow = Flow; window.__hdCfg = { DESK: DESK, PHONE: PHONE, ORDER: ORDER };
+
+  var field, io, raf, flow, last = 0, running = false, lastW = 0, timer;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function sizeFor(w) { var px = w * (window.devicePixelRatio || 1); return px <= 200 ? 200 : px <= 320 ? 320 : px <= 480 ? 480 : 720; }
 
   function build() {
-    var hero = document.querySelector('.o-hero');
-    var lede = document.getElementById('heroLede');
+    var hero = document.querySelector('.o-hero'), lede = document.getElementById('heroLede');
     if (!hero || !lede) return;
+    stop();
     var phone = window.innerWidth <= BREAK;
     if (field && field.parentNode) field.parentNode.removeChild(field);
-    if (io) io.disconnect();
-    field = document.createElement('div');
-    field.className = 'hd-field';
-    field.setAttribute('aria-hidden', 'true');
+    field = document.createElement('div'); field.className = 'hd-field'; field.setAttribute('aria-hidden', 'true');
     if (phone) lede.parentNode.insertBefore(field, lede.nextSibling); else hero.appendChild(field);
-    var FW = field.getBoundingClientRect().width;
-    lastW = window.innerWidth; lastPhone = phone;
-    if (!FW) return;
-    var focus = document.documentElement.getAttribute('data-focus');
-    var order = ORDER[focus] || ORDER.def;
-    var slotsAll = phone ? PHONE : DESK;
-    var SX = FW / (phone ? PHONE_REF : DESK_REF);
-    var depths = phone ? DEPTH_G_PHONE : DEPTH_G_DESK;
-    var calm = mq.matches;
-    var made = [];
-
-    depths.forEach(function (gs, d) {
-      var list = [];
-      gs.forEach(function (i) { list = list.concat(GROUPS[order[i]]); });
-      var ss = slotsAll.filter(function (s) { return s[3] === d; })
-        .map(function (s) { return [s[0] * SX, s[1], s[2]]; })
-        .sort(function (a, b) { return a[0] - b[0]; });
-      /* Fewer frames than slots: drop the extra slots, leftmost first, so no frame repeats. */
-      while (ss.length > list.length) ss.shift();
-      var maxW = Math.max.apply(null, ss.map(function (s) { return s[2]; }));
-      var dx = maxW + (phone ? 30 : 60);
-      /* More frames than slots: the rest wait off the right edge, one dx
-         apart, reusing the lanes (y, width) of the slots in turn. */
-      var k = 0;
-      while (ss.length < list.length) {
-        var src = ss[k % ss.length];
-        ss.push([Math.max(FW + maxW, ss[ss.length - 1][0]) + dx, src[1], src[2]]);
-        k++;
-      }
-      var Xmax = Math.max(FW + maxW, ss[ss.length - 1][0] + dx);
-      var dist = Xmax + maxW;
-      /* The page order starts at the first slot clear of the left fade. */
-      var n = ss.length;
-      var s0 = 0;
-      for (var q = 0; q < n; q++) { if (ss[q][0] >= FW * 0.26) { s0 = q; break; } }
-      ss.forEach(function (s, i) {
-        var name = list[((i - s0 + n) % n) % list.length];
-        var w = Math.round(s[2]);
-        var im = new Image();
-        im.alt = '';
-        im.decoding = 'async';
-        im.setAttribute('fetchpriority', 'low');
-        im.className = 'hd-f d' + d;
-        im.style.width = w + 'px';
-        im.style.top = s[1] + 'px';
-        im.style.left = Xmax.toFixed(1) + 'px';
-        im.style.zIndex = 10 - d;
-        im.style.setProperty('--dist', dist.toFixed(1));
-        im.style.setProperty('--off', (Xmax - s[0]).toFixed(1));
-        if (calm) im.style.transition = 'none';
-        im.onload = function () { im.classList.add('is-in'); };
-        im.src = DIR + name + '-' + sizeFor(w) + '.webp';
-        made.push(im);
-      });
-    });
-    made.forEach(function (im) { field.appendChild(im); });
-
-    /* Pause when the field is off screen. */
+    var rect = field.getBoundingClientRect(), FW = rect.width, H = rect.height; lastW = window.innerWidth;
+    if (!FW || !H) return;
+    var order = ORDER[document.documentElement.getAttribute('data-focus')] || ORDER.def;
+    flow = new Flow(phone ? PHONE : DESK, FW, H, order, 7);
+    var cfg = phone ? PHONE : DESK;
+    flow.onSpawn = function (f) {
+      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low');
+      im.className = 'hd-f d' + f.d;
+      im.style.width = f.w + 'px'; im.style.opacity = cfg[f.d].op;
+      im.src = DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp';
+      var x = flow.x(f);
+      im.style.transform = 'translate3d(' + x + 'px,' + f.y + 'px,0)';
+      field.appendChild(im); f.el = im;
+      if (!reduce.matches) startAnim(f);
+    };
+    flow.onGone = function (f) { if (f.anim) f.anim.cancel(); if (f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el); };
+    flow.warm();
+    if (reduce.matches) return;
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { field.classList.toggle('hd-paused', !e.isIntersecting); });
-      });
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(true); }); });
       io.observe(field);
-    }
+    } else go();
   }
-
-  /* After first paint: the frames are decoration, the headline is not. */
-  function start() {
-    var go = function () { setTimeout(build, 0); };
-    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(go); }); else go();
+  function startAnim(f) {
+    var x = flow.x(f), dist = x + f.w;
+    if (dist <= 1) return;   /* already past the left edge: the flow removes it on the next step */
+    f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' }, { transform: 'translate3d(' + (-f.w) + 'px,' + f.y + 'px,0)' }],
+      { duration: dist / f.speed * 1000, easing: 'linear', fill: 'forwards' });
   }
+  function tick(now) {
+    var dt = Math.min(0.25, (now - last) / 1000); last = now;
+    flow.step(dt);
+    raf = requestAnimationFrame(tick);
+  }
+  function go() {
+    if (running || !flow) return; running = true;
+    flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); });
+    last = performance.now(); raf = requestAnimationFrame(tick);
+  }
+  function stop(keep) {
+    if (raf) cancelAnimationFrame(raf); raf = 0; running = false;
+    if (keep && flow) flow.live.forEach(function (f) { if (f.anim) f.anim.pause(); });
+    if (!keep && io) { io.disconnect(); io = null; }
+  }
+  document.addEventListener('visibilitychange', function () { if (!flow || reduce.matches) return; if (document.hidden) stop(true); else if (field && field.getBoundingClientRect().bottom > 0) go(); });
+  function start() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(build, 0); }); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-
-  /* Rebuild when the window width changes (devtools resize, rotate). Height
-     changes alone, such as a phone address bar, do nothing. */
-  window.addEventListener('resize', function () {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      if (window.innerWidth !== lastW) build();
-    }, 250);
-  });
+  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { if (window.innerWidth !== lastW) build(); }, 250); });
 })();

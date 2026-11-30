@@ -46,11 +46,9 @@
 
 /* The hero: work frames drift right to left (assets/hero-drift.css and
    hero-drift.js). The sizing is here. Tune live in devtools on :root:
-   --hd-hero-h is the hero's height from 1081px up, --hd-speed-0, -1, -2
-   are the front, middle and far drift speeds in px per second (phone and
-   tablet: -0 front, -1 back). */
-:root { --hd-hero-h: 520px; --hd-speed-0: 12; --hd-speed-1: 7; --hd-speed-2: 4; }
-@media (max-width: 1080px) { :root { --hd-speed-0: 7; --hd-speed-1: 4; } }
+   --hd-hero-h is the hero's height from 1081px up. The drift speeds live
+   in the depth table at the top of hero-drift.js (px per second). */
+:root { --hd-hero-h: 520px; }
 @media (min-width: 1081px) {
   .o-hero__in { min-height: var(--hd-hero-h); padding-block: 0; display: flex; flex-direction: column; justify-content: center; }
   .o-hero__title { font-size: clamp(2.2rem, 3.3vw, 3rem); max-width: 9.6em; text-wrap: balance; }   /* 48px at 1440, two lines */
@@ -72,6 +70,7 @@
    sits closer to it, so its first row of cards starts above the fold. */
 .o-hero + .o-head,
 .o-hero + .o-band .o-head { padding-top: 48px; }
+@media (min-width: 1081px) { .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 80px; } }
 @media (min-width: 641px) and (max-width: 1080px) {
   .o-hero__in { padding-block: 104px 0; }
   .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 40px; }
