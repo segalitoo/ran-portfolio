@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="../brand-system/tokens.css?v=872b09fe">
   <link rel="stylesheet" href="../assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="../assets/inner-g.css?v=05c54ab0">
-  <link rel="stylesheet" href="../assets/bingo-bay.css?v=dbe6f915">
-  <link rel="stylesheet" href="../assets/tradersmood.css?v=e3842e1f">
+  <link rel="stylesheet" href="../assets/bingo-bay.css?v=1e07b32f">
+  <link rel="stylesheet" href="../assets/tradersmood.css?v=2edb3e61">
   <script src="../assets/analytics.js?v=46ce6aca" defer></script>
   <script src="../assets/site.js?v=597cd68a" defer></script>
   <script src="../assets/bingo-bay.js?v=82fccbc8" defer></script>
@@ -177,9 +177,9 @@
             <div class="bb-body">
               <div class="tm-lines">
                 <figure><img src="../images/tradersmood/line-calm.svg?v=3457070f" alt="" width="1080" height="300"><figcaption><b>Calm</b>a slow wave</figcaption></figure>
-                <figure><img src="../images/tradersmood/line-tense.svg?v=ce5d1214" alt="" width="1080" height="300"><figcaption><b>Tense</b>a nervous zigzag</figcaption></figure>
+                <figure><img src="../images/tradersmood/line-tense.svg?v=ce5d1214" alt="" width="1080" height="300"><figcaption><b>Tense</b>a nervous&nbsp;zigzag</figcaption></figure>
                 <figure><img src="../images/tradersmood/line-clear.svg?v=bdd25307" alt="" width="1080" height="300"><figcaption><b>Clear</b>a scribble that turns into a climb</figcaption></figure>
-                <figure><img src="../images/tradersmood/line-heavy.svg?v=bfd7debf" alt="" width="1080" height="300"><figcaption><b>Heavy</b>drops, then drags</figcaption></figure>
+                <figure><img src="../images/tradersmood/line-heavy.svg?v=bfd7debf" alt="" width="1080" height="300"><figcaption><b>Heavy</b>drops, then&nbsp;drags</figcaption></figure>
               </div>
               <div class="bb-pair">
                 <figure class="bb-fig">
@@ -228,17 +228,17 @@
                 <figure class="tm-guest">
                   <video src="../assets/media/tradersmood/guest-maya.mp4" poster="../assets/media/tradersmood/guest-maya-poster.webp" playsinline preload="none"
                          aria-label="Maya, calm: on the studio set under blue neon brackets, telling her week"></video>
-                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play with sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z" fill="currentColor"/><path d="M15.4 9.4a3.7 3.7 0 0 1 0 5.2M17.9 6.9a7.2 7.2 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
                 </figure>
                 <figure class="tm-guest">
                   <video src="../assets/media/tradersmood/guest-priya.mp4" poster="../assets/media/tradersmood/guest-priya-poster.webp" playsinline preload="none"
                          aria-label="Priya, tense: on the studio set under orange neon brackets, telling her week"></video>
-                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play with sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z" fill="currentColor"/><path d="M15.4 9.4a3.7 3.7 0 0 1 0 5.2M17.9 6.9a7.2 7.2 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
                 </figure>
                 <figure class="tm-guest">
                   <video src="../assets/media/tradersmood/guest-marcus.mp4" poster="../assets/media/tradersmood/guest-marcus-poster.webp" playsinline preload="none"
                          aria-label="Marcus, heavy: on the studio set under purple neon brackets, telling his week"></video>
-                  <button class="tm-pp is-paused" type="button" aria-label="Play video" aria-pressed="true"></button>
+                  <button class="tm-pp is-paused" type="button" aria-label="Play with sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z" fill="currentColor"/><path d="M15.4 9.4a3.7 3.7 0 0 1 0 5.2M17.9 6.9a7.2 7.2 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
                 </figure>
               </div>
             </div>
@@ -321,7 +321,7 @@
       gs.forEach(function (g) {
         var gv = g.querySelector('video'), gb = g.querySelector('.tm-pp');
         if (!gv || !gb) return;
-        function gset() { var p = gv.paused; gb.setAttribute('aria-label', p ? 'Play video' : 'Pause video'); gb.setAttribute('aria-pressed', String(p)); gb.classList.toggle('is-paused', p); }
+        function gset() { var p = gv.paused; gb.setAttribute('aria-label', p ? 'Play with sound' : 'Pause'); gb.setAttribute('aria-pressed', String(p)); gb.classList.toggle('is-paused', p); }
         gb.addEventListener('click', function () {
           if (gv.paused) {
             gs.forEach(function (o) { var ov = o.querySelector('video'); if (ov && ov !== gv) ov.pause(); });

@@ -61,7 +61,13 @@
 .tm-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .tm-guest { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: #16120E; }
 .tm-guest video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.tm-guest .tm-pp { position: absolute; right: 12px; bottom: 12px; }
+/* The guest button: a paper pill, play plus a speaker (the clip plays
+   with sound), bottom left, clear of the mic arm. 64x44 keeps the tap height. */
+.tm-guest .tm-pp { position: absolute; left: 12px; bottom: 12px; width: 64px; border-radius: 999px;
+  background: rgba(243, 235, 221, .94); box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .5); }
+.tm-guest .tm-pp::before, .tm-guest .tm-pp::after { background: #16120E; }
+.tm-guest .tm-pp.is-paused::before { left: 15px; background: none; border-color: transparent transparent transparent #16120E; }
+.tm-guest .tm-pp svg { position: absolute; right: 11px; top: 13px; width: 18px; height: 18px; color: #16120E; }
 .tm-vid video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #16120E; }
 
 @media (max-width: 760px) {

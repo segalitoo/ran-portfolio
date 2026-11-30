@@ -138,9 +138,11 @@ P = [
  # The artwork itself, with the part of it that the project was about
  # put in motion. Built in motion/, rendered by npm run art.
  "video":("payoneer-website","640 / 600","The Payoneer homepage, the brand gradient travelling round its arc"),
- "lede":"After the rebrand, the site no longer matched the company. I led the redesign process that turned "
-        "the new identity into a working web experience, and built it as a modular system so "
-        "regional teams could adapt pages to their market without redrawing them.",
+ "lede":"I led the initiative to redesign payoneer.com after the rebrand. I set it up as a modular system, "
+        "so regional teams could adapt pages to their market without redrawing them.",
+ # The whole lede, uncut: the 155-character cut ended mid-sentence.
+ "meta_full":"I led the initiative to redesign payoneer.com after the rebrand. I set it up as a modular system, "
+             "so regional teams could adapt pages to their market without redrawing them.",
  "notes":[("What I inherited","A legacy interface that predated the rebrand, with page templates that "
            "had drifted apart market by market."),
           ("What I decided","To solve it as a system rather than a redesign. <b>Shared components with "
@@ -280,7 +282,7 @@ P = [
            "the brand portal from 2022 to 2025.")],
  "scope":[("Three tiers, one family","Functional, illustrative and animated"),
           ("One stroke weight and proportion set","What makes the tiers read as a single language"),
-          ("Usage guidance included","So the tiers are not used interchangeably"),
+          ("Usage guidance included","So the tiers are not used&nbsp;interchangeably"),
           ("Maintained 2022 to 2025","Alongside the brand portal")],
  "shots":["The functional grid, drawn to one stroke weight",
           "Illustrative icons against the functional set they sit beside",
@@ -415,6 +417,9 @@ def gallery(p):
 
 
 def page(p):
+    # A page can give a whole meta description that ends on a full sentence
+    # (meta_full); otherwise the old 155-character cut stands, unchanged.
+    desc = p["meta_full"] if "meta_full" in p else p.get("meta", p["lede"])[:155]
     # The loop is CHAIN, above. It runs through the hand-written pages too.
     nxt_href, nxt_t = next_of(p["slug"] + "-g.html")
     # Mint sits with the team tooling (#tools), not with the shipped code.
@@ -440,11 +445,11 @@ def page(p):
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C1020" media="(prefers-color-scheme: dark)">
   <title>{p['h1']} &middot; Ran Segal</title>
-  <meta name="description" content="{p.get('meta', p['lede'])[:155]}">
+  <meta name="description" content="{desc}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{SITE}/work/{p['slug']}-g.html">
   <meta property="og:title" content="{p['h1']} &middot; Ran Segal">
-  <meta property="og:description" content="{p.get('meta', p['lede'])[:155]}">
+  <meta property="og:description" content="{desc}">
   <!-- JPEG at the canonical 1200x630, not the WebP export. LinkedIn and X
        do not reliably render WebP previews, and this site is circulated
        as a bare link, so the card is a functional requirement. Built by

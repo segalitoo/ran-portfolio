@@ -43,9 +43,11 @@ them can.
   polish. A single project is often the thing worth sending, not the whole site.
 - Read on desktop first, phone second.
 - The home page has four fixed groups: Payoneer systems (`#work`), AI team
-  tooling (`#tools`: AI production workflow, brief generator, Mint, Agent
-  Blueprint), AI creative craft (`#bay`, nav label "AI creative": Bingo Bay
-  and TradersMood, two equal cards) and shipped code (`#ai`: Naymo, Zoom
+  tooling (`#tools`: AI production workflow, brief generator, Mint, then the
+  two live apps as a pair: AI image studio, external at
+  https://rebg-ruddy.vercel.app/, and Agent Blueprint), AI creative craft
+  (`#bay`, nav label "AI creative": Bingo Bay and TradersMood, two equal
+  cards) and shipped code (`#ai`: Naymo, Zoom
   for Kids, Shhh). The old `#brand` group is gone; an empty `#brand` anchor
   in the `#bay` head catches old links. Cards never move between groups.
   `?focus=ops`, `?focus=ai` and `?focus=design` only reorder whole groups,

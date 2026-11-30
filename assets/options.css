@@ -46,6 +46,7 @@
 /* The hero wall: two slow columns of the work, beside the headline.
    Desktop only (1081px and up); below that the hero is as it was. */
 .o-wall { display: none; }
+.o-wall picture { display: block; }
 @media (min-width: 1081px) {
   .o-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 30vw, 420px);
     grid-template-rows: auto 1fr; column-gap: 56px; padding-block: 120px 48px; }
@@ -381,6 +382,20 @@
 @media (max-width: 1080px) {
   .o-band .o-head, .o-band + .o-head { padding-top: 64px; }
 }
+
+/* ── G2: three case studies, then the two live apps as a pair ── */
+@media (min-width: 861px) {
+  .f-grid.f-grid--g2 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .f-grid .is-third { grid-column: span 2; }
+  .f-grid .is-half { grid-column: span 3; }
+}
+@media (max-width: 860px) {
+  .f-grid.f-grid--g2 { grid-template-columns: minmax(0, 1fr); }
+}
+/* The two live apps keep wide frames at every width: the before | after
+   pair would lose both birds in a square. */
+.f-grid .is-half .f-frame { aspect-ratio: 16 / 9; }
+.f-grid .is-half .f-frame img { object-position: 50% 0; }
 
 /* ── The creative section: three across ────────────
    Read left to right as one argument: the workflow, the event that ran

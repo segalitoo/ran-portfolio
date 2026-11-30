@@ -434,3 +434,8 @@
   .bb-fig__f:hover, .bb-sw__i:hover .bb-sw__c { transform: none; }
   .bb-cell:hover img { transform: none; }
 }
+
+/* Two words of a caption held together only where they fit: "playful
+   dolphin" is wider than its cast column below 335px (measured). */
+.bb-cast figcaption .bb-keep { display: inline; margin: 0; opacity: 1; }
+@media (min-width: 335px) { .bb-cast figcaption .bb-keep { white-space: nowrap; } }
