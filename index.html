@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-drift.css?v=fd9e532a">
-  <link rel="stylesheet" href="assets/options.css?v=ab15c899">
+  <link rel="stylesheet" href="assets/options.css?v=7849c9d9">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=89198896" defer></script>
@@ -93,7 +93,11 @@
   <main id="top">
     <section class="o-hero">
       <div class="o-wrap o-hero__in">
-        <h1 class="o-hero__title" id="heroTitle">Brand systems and AI workflows.</h1>
+        <!-- His name is the first line of the title, so a visitor who lands
+             from a link sees whose page this is before what it says. In the
+             h1, so screen readers and search read the name first. The script
+             below swaps only the claim (#heroTitle), never the name. -->
+        <h1 class="o-hero__title"><span class="o-hero__name">Ran Segal</span> <span class="o-hero__claim" id="heroTitle">Brand systems and AI workflows.</span></h1>
         <p class="o-hero__lede" id="heroLede">15+&nbsp;years leading international design&nbsp;teams, enterprise brand infrastructure, and performance studios. Today I&nbsp;build repeatable AI production pipelines and custom tools that keep quality high at speed.</p>
         <script>
           /* Hero copy and title for ?focus= tracks. Inline and right after

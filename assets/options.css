@@ -37,6 +37,12 @@
   text-wrap: balance;
 }
 .o-hero__title em { font-style: normal; color: var(--primary); }
+/* The name: first line of the h1, the same face as the claim at about half
+   its size (26px against 48 at 1440, 20 against 34 on a phone), so it reads
+   as part of the title and the claim stays the hero. 1.6x the nav wordmark
+   at its smallest. Block, so it always sits on its own line above. */
+.o-hero__name { display: block; margin-bottom: 0.42em; font-size: max(1.25rem, 0.54em); line-height: 1.1; letter-spacing: -0.01em; color: var(--text-primary); }
+.o-hero__claim { display: block; }
 /* 62ch, not the 46ch it started at. At 46 the lede ran 522px under an
    844px headline, 62 per cent of its width, which read as a narrow
    column tucked under a wide one rather than as the same block of
@@ -50,7 +56,7 @@
    in the depth table at the top of hero-drift.js (px per second). */
 :root { --hd-hero-h: 440px; }
 @media (min-width: 1081px) {
-  .o-hero__in { min-height: var(--hd-hero-h); padding-block: 0; display: flex; flex-direction: column; justify-content: center; }
+  .o-hero__in { min-height: var(--hd-hero-h); padding-block: 80px 24px; display: flex; flex-direction: column; justify-content: center; }
   .o-hero__title { font-size: clamp(2.2rem, 3.3vw, 3rem); max-width: 9.6em; text-wrap: balance; }   /* 48px at 1440, two lines */
   .o-hero__lede { max-width: 34ch; font-size: 1.0625rem; margin-top: 24px; }                         /* 365px wide, was 681 */
 }
