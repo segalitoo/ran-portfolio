@@ -80,6 +80,14 @@
     { g: [0, 1, 2, 3], w: [99, 90, 82], bands: ['all', 'all'], gap: [20, 64], speed: 18, op: 1 },
     { doodle: 1, w: [32, 26], bands: ['doodle', 'doodle'], gap: [70, 180], speed: 10, op: 1 }
   ];
+  /* Up to 640px the strip is 240px high (hero-drift.css). Items keep the scale of the 184px version (1.394 x the 132px
+     strip of 641 to 1080). pad = clear space inside the strip's top and bottom; lanes leave 24px between the two bands
+     (216px usable: 96 + 24 + 96); gap = at least 32px between neighbours in a band (not shrunk on narrow fields). */
+  var SMALL = [
+    { g: [0, 1, 2, 3], w: [138, 125, 114], bands: ['all', 'all'], pad: 12, lanes: [[0, 96 / 216], [120 / 216, 1]], gap: [34, 76], speed: 18, op: 1 },
+    { doodle: 1, w: [45, 36], bands: ['doodle', 'doodle'], pad: 12, lanes: [[0, 96 / 216], [120 / 216, 1]], gap: [70, 180], speed: 10, op: 1 }
+  ];
+  SMALL.small = true;
   /* Frames that read dark: never two near each other (mean luminance under 0.4, measured on the 200px files). */
   var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-guests': 1, 'g5-naymo': 1 };
   var TINTS = ['ink', 'blue', 'orange', 'violet', 'gold', 'teal', 'ink', 'rose'];
@@ -90,14 +98,14 @@
   function Flow(cfg, FW, H, order, seed) {
     var r = rng(seed || 7), t = 0, live = [], self = this;
     /* Gaps shrink on narrow fields so no full-height empty column opens (reference field 860 px desktop, 390 px phone). */
-    var GS = Math.min(1, FW / (H > 200 ? 860 : 390));
+    var BIG = H > 200 && !cfg.small, GS = cfg.small ? 1 : Math.min(1, FW / (BIG ? 860 : 390));
     this.live = live;
     var depths = cfg.map(function (D, d) {
       var list = D.doodle ? window.__doodle.names.map(function (n) { return 'dd-' + n; })
-        : mix(D.g.map(function (i) { return order[i]; }), H > 200 || d === 0);
+        : mix(D.g.map(function (i) { return order[i]; }), BIG || d === 0);
       var lists = { all: list, loose: list.filter(function (n) { return LOOSE[n]; }), doodle: list };
       /* Desktop: keep 20px clear under the nav and 16px above the hero's bottom edge. */
-      var PT = H > 200 ? 20 : 0, PB = H > 200 ? 16 : 0, U = H - PT - PB, n = D.bands.length, bands = [];
+      var PT = D.pad !== undefined ? D.pad : BIG ? 20 : 0, PB = D.pad !== undefined ? D.pad : BIG ? 16 : 0, U = H - PT - PB, n = D.bands.length, bands = [];
       D.bands.forEach(function (k, b) { var ln = D.lanes ? D.lanes[b] : [b / n, (b + 1) / n];
         bands.push({ top: PT + ln[0] * U, h: (ln[1] - ln[0]) * U, kind: k, right: 0, t: 0, gap: 0, last: '' }); });
       return { D: D, d: d, lists: lists, q: { all: 0, loose: 0, doodle: 0 }, bands: bands };
@@ -165,7 +173,7 @@
     };
     this.time = function () { return t; };
   }
-  window.__hdFlow = Flow; window.__hdCfg = { DESK: DESK, PHONE: PHONE, ORDER: ORDER };
+  window.__hdFlow = Flow; window.__hdCfg = { DESK: DESK, PHONE: PHONE, SMALL: SMALL, ORDER: ORDER };
 
   var field, io, raf, flow, last = 0, running = false, lastW = 0, timer;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -175,15 +183,15 @@
     var hero = document.querySelector('.o-hero'), lede = document.getElementById('heroLede');
     if (!hero || !lede) return;
     stop();
-    var phone = window.innerWidth <= BREAK;
+    var phone = window.innerWidth <= BREAK, TBL = window.innerWidth <= 640 ? SMALL : PHONE;
     if (field && field.parentNode) field.parentNode.removeChild(field);
     field = document.createElement('div'); field.className = 'hd-field'; field.setAttribute('aria-hidden', 'true');
     if (phone) lede.parentNode.insertBefore(field, lede.nextSibling); else hero.appendChild(field);
     var rect = field.getBoundingClientRect(), FW = rect.width, H = rect.height; lastW = window.innerWidth;
     if (!FW || !H) return;
     var order = ORDER[document.documentElement.getAttribute('data-focus')] || ORDER.def;
-    flow = new Flow(phone ? PHONE : DESK, FW, H, order, 7);
-    var cfg = phone ? PHONE : DESK;
+    flow = new Flow(phone ? TBL : DESK, FW, H, order, 7);
+    var cfg = phone ? TBL : DESK;
     flow.onSpawn = function (f) {
       var L = LOOSE[f.name], im;
       if (f.name.indexOf('dd-') === 0) { im = window.__doodle.el(f.name.slice(3), f.tint, !reduce.matches); }
