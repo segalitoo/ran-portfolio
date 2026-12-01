@@ -47,8 +47,10 @@
    block. The title balances its lines, so its box (max-width 9.6em) is wider
    than its longest line, and CSS cannot see that line. The inline script in
    index.html measures it and sets --o-title-w on .o-hero__in. Without the
-   script the lede falls back to 60ch. text-wrap: pretty, not balance, so
-   lines fill toward that edge and the last line is never a lone word. From
+   script the lede falls back to 60ch. The script adds 24px, so the lede may
+   run a little wider than the title. text-wrap: pretty, not balance, so
+   lines fill toward that edge. The hero copy has no non-breaking spaces
+   except "15+ years" and "3D craft": they made lines zigzag. From
    641px up only: on a phone the lede already runs the full column and
    narrowing it to the title would only add lines, so it keeps balance. */
 .o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
