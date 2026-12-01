@@ -12,7 +12,7 @@
   var GROUPS = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
-    g3: ['g3-keyart', 'g3-guests', 'g3-lobby'],
+    g3: ['g3-keyart', 'g3-chart', 'g3-lobby'],
     g5: ['g5-naymo', 'g5-shhh']
   };
   /* Loose elements (Addendum 6): out of the frame, by group. s = height as a share of the
@@ -21,7 +21,7 @@
   var FULL = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library', 'g1-icons'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
-    g3: ['g3-keyart', 'g3-guests', 'g3-lobby', 'g3-calm'],
+    g3: ['g3-keyart', 'g3-chart', 'g3-lobby', 'g3-calm'],
     g5: ['g5-naymo', 'g5-zoom', 'g5-shhh']
   };
   var LOOSE_BY = {
@@ -68,7 +68,7 @@
      the first of them one per band (website top lane, library bottom lane, where a depth has both). A loose opener
      waits until the frames before it are placed. In the first fill at most one Bingo Bay frame, and never one of the
      first five frames (Ran asked for not the first two; the opening has five). The flow is seeded, so the opening is the same on every visit. */
-  var OPEN = ['g1-website', 'g1-library', 'g3-guests', 'g2-studio', 'zoom-panel'];
+  var OPEN = ['g1-website', 'g1-library', 'g3-chart', 'g2-studio', 'zoom-panel'];
   var BINGO = { 'g3-keyart': 1, 'g3-lobby': 1 };
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
@@ -95,7 +95,7 @@
   ];
   SMALL.small = true;
   /* Frames that read dark: never two near each other (mean luminance under 0.4, measured on the 200px files). */
-  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-guests': 1, 'g5-naymo': 1 };
+  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-chart': 1, 'g5-naymo': 1 };
   /* Seeded random, so the still state is the same every visit. */
   function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 

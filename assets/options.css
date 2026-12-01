@@ -431,6 +431,11 @@
    Both images are wide, so the frames are 16:9 at every width. */
 .f-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .f-grid--two .f-frame { aspect-ratio: 16 / 9; }
+/* A <picture> inside a frame fills it like a bare img does. */
+.f-frame picture { display: block; width: 100%; height: 100%; }
+/* TradersMood's ink card on the dark page: a 1px edge so the frame does not melt into the navy.
+   Outline, not border: it draws over the image and keeps the 12px radius. Only this card. */
+[data-theme="dark"] .f-frame--ink { outline: 1px solid var(--border); outline-offset: -1px; }
 @media (max-width: 860px) {
   .f-grid.f-grid--two { grid-template-columns: minmax(0, 1fr); }
 }

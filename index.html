@@ -32,12 +32,12 @@
   <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-drift.css?v=fd9e532a">
-  <link rel="stylesheet" href="assets/options.css?v=95497da8">
+  <link rel="stylesheet" href="assets/options.css?v=166da3ba">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=89198896" defer></script>
   <script src="assets/hero-doodle.js?v=f931dda4" defer></script>
-  <script src="assets/hero-drift.js?v=2562cca3" defer></script>
+  <script src="assets/hero-drift.js?v=7d931265" defer></script>
   <script src="assets/options.js?v=2116905c" defer></script>
   <script src="assets/grid-lines.js?v=7753b239" defer></script>
   <script src="assets/focus-carry.js?v=f4090265" defer></script>
@@ -489,14 +489,20 @@
         </article>
 
         <article class="f-card rv">
-          <div class="f-frame">
-            <img src="images/card/tradersmood-guests-800.webp?v=a0266cc6"
-                 srcset="images/card/tradersmood-guests-800.webp?v=a0266cc6 800w, images/card/tradersmood-guests-1600.webp?v=859ce420 1600w"
-                 sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
-                 alt="3 AI-made TradersMood guests on the dark studio set, each under neon brackets in their mood colour: blue for calm, orange for tense, purple for heavy." width="800" height="450" loading="lazy" decoding="async">
+          <div class="f-frame f-frame--ink">
+            <picture>
+              <source media="(max-width: 640px)"
+                      srcset="images/card/tradersmood-chart-phone-720.webp?v=6500b597 720w, images/card/tradersmood-chart-phone-1280.webp?v=1bb7785f 1280w"
+                      sizes="calc(100vw - 40px)">
+              <img src="images/card/tradersmood-chart-800.webp?v=67b453df"
+                   srcset="images/card/tradersmood-chart-800.webp?v=67b453df 800w, images/card/tradersmood-chart-1600.webp?v=a7b069ef 1600w"
+                   sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
+                   alt="A thin market chart drifting sideways, and over it a thick yellow hand-drawn line for how the week felt: a few waves, then a steady climb. The TradersMood logo sits top left."
+                   width="800" height="450" loading="lazy" decoding="async">
+            </picture>
           </div>
           <h3 class="f-card__t"><a href="work/tradersmood.html">What the chart doesn&rsquo;t show</a></h3>
-          <p class="f-card__d">A&nbsp;trading firm asked for a&nbsp;podcast brand. I&nbsp;built it on how the week felt: one guest, one of 4&nbsp;moods, one colour. I&nbsp;made the guests and the set with AI.</p>
+          <p class="f-card__d">A&nbsp;trading firm asked me to brand its video podcast. Each guest&rsquo;s week becomes a&nbsp;hand-drawn line in one of 4&nbsp;moods, and all the imagery is made with AI.</p>
           <div class="f-card__acts">
             <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
           </div>

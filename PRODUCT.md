@@ -176,9 +176,9 @@ Real and verifiable:
   video, and the 19-screen presentation live at tradersmood.vercel.app. All
   TradersMood imagery (guests, studio set, video) was made with AI, and the
   page says so. The feed test (6th of 6, then 1st, a check with AI models, not
-  viewers) is no longer on the page. The home card shows three guests on the set
-  (`images/card/tradersmood-guests-*`, built by `tools/tradersmood-assets.py
-  --guests-only`). Images come from
+  viewers) is no longer on the page. The home card shows the market line against
+  how the week felt (`images/card/tradersmood-chart-*`, built by
+  `tools/tradersmood-chart.mjs`), not the guests. Images come from
   `tools/tradersmood-assets.py`. Copy is plain language for readers who never saw
   the process: no internal terms (ink, ground, swipe, renderer) on the page.
 - Link-preview images live in `images/og/` and are referenced only from `<meta>`
