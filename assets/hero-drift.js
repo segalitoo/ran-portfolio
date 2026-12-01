@@ -10,11 +10,60 @@
   'use strict';
   var ORDER = { def: ['g1', 'g2', 'g3', 'g5'], ops: ['g1', 'g2', 'g5', 'g3'], ai: ['g3', 'g2', 'g5', 'g1'], design: ['g1', 'g3', 'g2', 'g5'] };
   var GROUPS = {
+    g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library'],
+    g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
+    g3: ['g3-keyart', 'g3-guests', 'g3-lobby'],
+    g5: ['g5-naymo', 'g5-shhh']
+  };
+  /* Loose elements (Addendum 6): out of the frame, by group. s = height as a share of the
+     slot height (w / 1.5); ar = width / height; line items size by width (bw = share of slot width). */
+  /* Depths without loose elements (far, and the phone's back depth) keep today's full frame list. */
+  var FULL = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library', 'g1-icons'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
     g3: ['g3-keyart', 'g3-guests', 'g3-lobby', 'g3-calm'],
     g5: ['g5-naymo', 'g5-zoom', 'g5-shhh']
   };
+  var LOOSE_BY = {
+    g1: ['ic-user', 'pp-a', 'ic-idmag', 'pp-big', 'ic-upgrade', 'chip-dark', 'ic-faceid', 'pp-b', 'pp-c'],
+    g2: [],
+    g3: ['tm-calm', 'bb-mango', 'tm-tense', 'bb-shelly', 'tm-heavy', 'bb-coral', 'tm-clear'],
+    g5: ['zoom-panel']
+  };
+  var P = 'images/hero-loose/';
+  var LOOSE = {
+    /* Characters at 70% of round 2, each on a soft oval behind its middle. */
+    'bb-mango': { src: P + 'bb-mango.webp', ar: 723 / 720 * 1.25, s: 0.6, kind: 'char', rot: -3, ground: 'leaf' },
+    'bb-shelly': { src: P + 'bb-shelly.webp', ar: 511 / 720 * 1.25, s: 0.6, kind: 'char', rot: 2, ground: 'oval' },
+    'bb-coral': { src: P + 'bb-coral.webp', ar: 851 / 720 * 1.25, s: 0.5, kind: 'char', rot: 0, ground: 'wide' },
+    'tm-calm': { mood: 'calm', bw: 1.0, kind: 'mood' },
+    'tm-tense': { mood: 'tense', bw: 0.9, kind: 'mood' },
+    'tm-heavy': { mood: 'heavy', bw: 0.95, kind: 'mood' },
+    'tm-clear': { mood: 'clear', bw: 0.95, kind: 'mood' },
+    'pp-a': { src: P + 'pp-a.webp', ar: 0.9799, s: 0.98, kind: 'person' },
+    'pp-b': { src: P + 'pp-b.webp', ar: 0.9811, s: 1.0, kind: 'person' },
+    'pp-c': { src: P + 'pp-c.webp', ar: 0.963, s: 1.0, kind: 'person' },
+    'pp-big': { src: P + 'pp-big.webp', ar: 1.1632, s: 1.0, kind: 'person' },
+    'ic-user': { src: P + 'ic-user.svg', ar: 1, s: 0.6, kind: 'icon' },
+    'ic-idmag': { src: P + 'ic-idmag.svg', ar: 180 / 189, s: 0.7, kind: 'icon' },
+    'ic-upgrade': { src: P + 'ic-upgrade.svg', ar: 1, s: 0.7, kind: 'icon' },
+    'ic-faceid': { src: P + 'ic-faceid.svg', ar: 1, s: 0.6, kind: 'icon' },
+    'chip-dark': { src: P + 'chip-dark.svg', ar: 1, s: 1.0, kind: 'chip' },
+    'zoom-panel': { src: P + 'zoom-panel.webp', ar: 1422 / 1932, s: 1.05, kind: 'panel' }
+  };
+  /* One loose element after every EVERY frames. The frame order repeats until every loose element
+     has a place, so the share stays one in EVERY + 1 however long the loose list is. */
+  var EVERY = 2;
+  function mix(groups, loose) {
+    var fr = [], lo = [], gi;
+    var fl = groups.map(function (g) { return (loose ? GROUPS : FULL)[g].slice(); }), ll = groups.map(function (g) { return loose ? LOOSE_BY[g].slice() : []; });
+    for (var k = 0; fl.some(function (a) { return a.length; }); k++) { gi = k % fl.length; if (fl[gi].length) fr.push(fl[gi].shift()); }
+    for (var j = 0; ll.some(function (a) { return a.length; }); j++) { gi = j % ll.length; if (ll[gi].length) lo.push(ll[gi].shift()); }
+    if (!lo.length) return fr;
+    var per = Math.max(1, Math.floor(fr.length / EVERY)), rounds = Math.ceil(lo.length / per), out = [], li = 0;
+    for (var r = 0; r < rounds; r++) fr.forEach(function (f, i) { out.push(f); if ((i + 1) % EVERY === 0 && li < lo.length) out.push(lo[li++]); });
+    return out;
+  }
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
   /* Per depth: groups (indexes into the view order), widths, band count,
@@ -39,7 +88,7 @@
     var GS = Math.min(1, FW / (H > 200 ? 860 : 390));
     this.live = live;
     var depths = cfg.map(function (D, d) {
-      var list = []; D.g.forEach(function (i) { list = list.concat(GROUPS[order[i]]); });
+      var list = mix(D.g.map(function (i) { return order[i]; }), !D.blur && (H > 200 || d === 0));   /* phones: loose only in front */
       /* Desktop: keep 20px clear under the nav and 16px above the hero's bottom edge. */
       var PT = H > 200 ? 20 : 0, PB = H > 200 ? 16 : 0, bh = (H - PT - PB) / D.bands, bands = [];
       for (var b = 0; b < D.bands; b++) bands.push({ top: PT + b * bh, h: bh, right: 0, t: 0, gap: 0 });
@@ -62,7 +111,8 @@
     }
     function make(dep, band, x, force) {
       var name = pick(dep, x, force); if (!name) return null;
-      var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5;
+      var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5, L = LOOSE[name];
+      if (L) { if (L.bw) { w = w * L.bw; h = w / (L.mood ? window.__mood.ar(L.mood) : L.ar); } else { h = h * L.s; w = h * L.ar; } }
       var y = band.top + r() * Math.max(0, band.h - h);
       var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed };
       band.right = x + w; band.t = t; band.gap = (D.gap[0] + r() * (D.gap[1] - D.gap[0])) * GS;
@@ -112,13 +162,19 @@
     flow = new Flow(phone ? PHONE : DESK, FW, H, order, 7);
     var cfg = phone ? PHONE : DESK;
     flow.onSpawn = function (f) {
-      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low');
-      im.className = 'hd-f d' + f.d; im.style.zIndex = 3 - f.d;   /* nearer always on top */
-      im.style.width = f.w + 'px'; im.style.opacity = cfg[f.d].op;
-      im.src = DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp';
+      var L = LOOSE[f.name], im;
+      if (L && L.mood) { im = window.__mood.el(L.mood, !reduce.matches); }
+      else if (L && L.ground) { im = document.createElement('div'); var g = document.createElement('i'), ci = new Image(); ci.alt = ''; ci.decoding = 'async'; ci.src = L.src; g.className = 'hd-g'; im.appendChild(g); im.appendChild(ci); }
+      else { im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low'); im.src = L ? L.src : DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp'; }
+      im.setAttribute('class', L ? 'hd-f hd-l k-' + L.kind + (L.ground ? ' g-' + L.ground : '') + ' d' + f.d : 'hd-f d' + f.d); im.style.zIndex = 3 - f.d;   /* nearer always on top */
+      im.style.width = f.w + 'px'; if (L) im.style.height = f.h + 'px'; im.style.opacity = cfg[f.d].op;
+      /* A character tilts on its ground; the ground stays level. */
+      f.rot = ''; if (L && L.rot && L.ground) im.lastChild.style.rotate = L.rot + 'deg'; else if (L && L.rot) f.rot = ' rotate(' + L.rot + 'deg)';
       var x = flow.x(f);
-      im.style.transform = 'translate3d(' + x + 'px,' + f.y + 'px,0)';
+      im.style.transform = 'translate3d(' + x + 'px,' + f.y + 'px,0)' + f.rot;
       field.appendChild(im); f.el = im;
+      /* Chrome starts a SMIL timeline only after the first geometry read; without this a mood line sits still for its whole first cycle (calm 9 s). */
+      if (L && L.mood) im.getBBox();
       if (!reduce.matches) startAnim(f);
     };
     flow.onGone = function (f) { if (f.anim) f.anim.cancel(); if (f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el); };
@@ -132,7 +188,7 @@
   function startAnim(f) {
     var x = flow.x(f), dist = x + f.w;
     if (dist <= 1) return;   /* already past the left edge: the flow removes it on the next step */
-    f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' }, { transform: 'translate3d(' + (-f.w) + 'px,' + f.y + 'px,0)' }],
+    f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' + (f.rot || '') }, { transform: 'translate3d(' + (-f.w) + 'px,' + f.y + 'px,0)' + (f.rot || '') }],
       { duration: dist / f.speed * 1000, easing: 'linear', fill: 'forwards' });
   }
   function tick() {
@@ -141,12 +197,12 @@
   }
   function go() {
     if (running || !flow) return; running = true;
-    flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); });
+    flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); if (f.el && f.el.unpauseAnimations) f.el.unpauseAnimations(); });
     last = performance.now(); raf = setInterval(tick, 200);
   }
   function stop(keep) {
     if (raf) clearInterval(raf); raf = 0; running = false;
-    if (keep && flow) flow.live.forEach(function (f) { if (f.anim) f.anim.pause(); });
+    if (keep && flow) flow.live.forEach(function (f) { if (f.anim) f.anim.pause(); if (f.el && f.el.pauseAnimations) f.el.pauseAnimations(); });
     if (!keep && io) { io.disconnect(); io = null; }
   }
   document.addEventListener('visibilitychange', function () { if (!flow || reduce.matches) return; if (document.hidden) stop(true); else if (field && field.getBoundingClientRect().bottom > 0) go(); });

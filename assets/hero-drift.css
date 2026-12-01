@@ -27,3 +27,22 @@
   .hd-f { border-radius: 7px; }
 }
 @media (max-width: 640px) { .hd-field { margin-top: 16px; } }
+
+/* Addendum 6: loose elements, no frame */
+.hd-l { aspect-ratio: auto; object-fit: contain; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.hd-f.hd-l.d0 { box-shadow: none; }
+/* Bingo Bay: each character stands on or sits in its own soft ground, in the event's palette. */
+.k-char { position: absolute; left: 0; top: 0; will-change: transform; }
+.k-char img { position: absolute; left: 10%; bottom: 0; width: 80%; height: auto; z-index: 1; transform-origin: 50% 100%; }   /* the footprint is 1.25 x the character, so its ground stays inside it */
+.k-char.d0 img { filter: drop-shadow(0 6px 6px rgba(58,42,92,.16)); }
+.hd-g { position: absolute; display: block; }
+.k-mood { display: block; }
+/* Payoneer line icons are drawn in #252526: on the dark page they sit on a pale disc, as on the icon sheet. */
+[data-theme="dark"] .k-icon { background: #EEF0F5; border-radius: 50%; box-shadow: 0 0 0 7px #EEF0F5; }   /* px ring, not % padding: % padding resolves against the field width */
+/* Round 3 grounds: a soft oval behind the character's middle (the Splash look Ran liked), not a floor. */
+.g-oval .hd-g { left: 0; right: 0; top: 16%; bottom: 2%; border-radius: 50%; background: color-mix(in srgb, #FF6F61 20%, var(--surface-0)); }
+.g-leaf .hd-g { left: 4%; right: 6%; top: 22%; bottom: 8%; border-radius: 62% 38% 54% 46% / 52% 58% 42% 48%; background: color-mix(in srgb, #FFC24B 30%, var(--surface-0)); }
+.g-wide .hd-g { left: 0; right: 0; top: 26%; bottom: 4%; border-radius: 48% 52% 50% 50% / 56% 56% 44% 44%; background: color-mix(in srgb, #1FB8A6 22%, var(--surface-0)); }
+[data-theme="dark"] .g-oval .hd-g { background: color-mix(in srgb, #FF6F61 24%, var(--surface-0)); }
+[data-theme="dark"] .g-leaf .hd-g { background: color-mix(in srgb, #FFC24B 24%, var(--surface-0)); }
+[data-theme="dark"] .g-wide .hd-g { background: color-mix(in srgb, #1FB8A6 26%, var(--surface-0)); }
