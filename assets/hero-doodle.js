@@ -32,17 +32,17 @@
     loop: [100, 46, [range(60, function (t) { return [6 + 80 * t - 9 * Math.sin(t * 6 * Math.PI), 27 - 15 * Math.cos(t * 6 * Math.PI) + noise(t * 60, 5) * .6]; })], ''],
     underline: [100, 30, [range(30, function (t) { var x = 4 + 90 * t; return [x, 12 - 5 * t + noise(x, 6) * 1.1]; }), range(24, function (t) { var x = 14 + 74 * t; return [x, 24 - 4 * t + noise(x, 8) * 1.1]; })], '']
   };
-  var HW = 4.2;   /* half width in box units: about 3 px of stroke at a 36 px doodle */
+  var HW = 2.9;   /* half width in box units: 60% of the old stroke on screen at 85% size (was 4.2) */
   var cache = {};
   function d(name) { if (!cache[name]) { var s = S[name]; cache[name] = s[2].map(function (P, i) { return stroke(P, HW, i + name.length); }).join(''); } return cache[name]; }
   window.__doodle = {
     names: Object.keys(S),
     ar: function (n) { var s = S[n]; return (s[0] + 2 * HW + 4) / (s[1] + 2 * HW + 4); },
-    el: function (n, tint, animate) {
+    el: function (n, animate) {
       var s = S[n], NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), g = document.createElementNS(NS, 'g'), p = document.createElementNS(NS, 'path');
       var pad = HW + 2; svg.setAttribute('viewBox', [-pad, -pad, s[0] + 2 * pad, s[1] + 2 * pad].join(' ')); svg.setAttribute('aria-hidden', 'true');
       p.setAttribute('d', d(n)); g.appendChild(p); svg.appendChild(g);
-      svg.setAttribute('class', 'dd t-' + tint + (animate && s[3] ? ' i-' + s[3] : ''));
+      svg.setAttribute('class', 'dd t-ink' + (animate && s[3] ? ' i-' + s[3] : ''));
       return svg;
     }
   };

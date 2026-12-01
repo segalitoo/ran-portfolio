@@ -47,16 +47,10 @@
 [data-theme="dark"] .g-oval .hd-g { background: color-mix(in srgb, #FF6F61 24%, var(--surface-0)); }
 [data-theme="dark"] .g-leaf .hd-g { background: color-mix(in srgb, #FFC24B 24%, var(--surface-0)); }
 [data-theme="dark"] .g-wide .hd-g { background: color-mix(in srgb, #1FB8A6 26%, var(--surface-0)); }
-/* Addendum 7: doodles (far layer). Fill is the outline; colours mix into the page ground so they hold in both themes.
+/* Addendum 7: doodles (far layer). Fill is the outline; grey only (t-ink), mixed into the page ground so it holds in both themes.
    Mix strengths are the round 4 mock's times 0.9 (Ran: doodles 10% lighter, light and dark). */
 .k-doodle { display: block; overflow: visible; }
 .dd path { fill: color-mix(in srgb, var(--text-primary) 21.6%, var(--surface-0)); }
-.dd.t-blue path { fill: color-mix(in srgb, #47B7F1 55.8%, var(--surface-0)); }
-.dd.t-orange path { fill: color-mix(in srgb, #F0914A 52.2%, var(--surface-0)); }
-.dd.t-violet path { fill: color-mix(in srgb, #AE84F2 54%, var(--surface-0)); }
-.dd.t-gold path { fill: color-mix(in srgb, #F2C14E 64.8%, var(--surface-0)); }
-.dd.t-teal path { fill: color-mix(in srgb, #1FB8A6 52.2%, var(--surface-0)); }
-.dd.t-rose path { fill: color-mix(in srgb, #FF5C7A 45%, var(--surface-0)); }
 [data-theme="dark"] .dd.t-ink path { fill: color-mix(in srgb, var(--text-primary) 27%, var(--surface-0)); }
 .dd g { transform-box: fill-box; transform-origin: 50% 50%; }
 .dd.i-twinkle g { animation: ddTwinkle 3.6s ease-in-out infinite; }

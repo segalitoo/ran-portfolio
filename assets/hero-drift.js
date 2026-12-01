@@ -74,23 +74,22 @@
   var DESK = [
     { g: [0, 1], w: [172, 154, 140, 126], bands: ['all', 'all'], lanes: [[0, 1 / 3], [2 / 3, 1]], gap: [76, 180], speed: 30, op: 1 },
     { g: [2, 3], w: [112, 100, 90], bands: ['all'], lanes: [[1 / 3, 2 / 3]], gap: [90, 210], speed: 19, op: 1 },
-    { doodle: 1, w: [46, 38, 30], bands: ['doodle', 'doodle', 'doodle'], gap: [110, 300], speed: 11, op: 1 }
+    { doodle: 1, w: [39, 32, 26], bands: ['doodle', 'doodle', 'doodle'], gap: [110, 300], speed: 11, op: 1 }
   ];
   var PHONE = [
     { g: [0, 1, 2, 3], w: [99, 90, 82], bands: ['all', 'all'], gap: [20, 64], speed: 18, op: 1 },
-    { doodle: 1, w: [32, 26], bands: ['doodle', 'doodle'], gap: [70, 180], speed: 10, op: 1 }
+    { doodle: 1, w: [27, 22], bands: ['doodle', 'doodle'], gap: [70, 180], speed: 10, op: 1 }
   ];
   /* Up to 640px the strip is 240px high (hero-drift.css). Items keep the scale of the 184px version (1.394 x the 132px
      strip of 641 to 1080). pad = clear space inside the strip's top and bottom; lanes leave 24px between the two bands
      (216px usable: 96 + 24 + 96); gap = at least 32px between neighbours in a band (not shrunk on narrow fields). */
   var SMALL = [
     { g: [0, 1, 2, 3], w: [138, 125, 114], bands: ['all', 'all'], pad: 12, lanes: [[0, 96 / 216], [120 / 216, 1]], gap: [34, 76], speed: 18, op: 1 },
-    { doodle: 1, w: [45, 36], bands: ['doodle', 'doodle'], pad: 12, lanes: [[0, 96 / 216], [120 / 216, 1]], gap: [70, 180], speed: 10, op: 1 }
+    { doodle: 1, w: [38, 31], bands: ['doodle', 'doodle'], pad: 12, lanes: [[0, 96 / 216], [120 / 216, 1]], gap: [70, 180], speed: 10, op: 1 }
   ];
   SMALL.small = true;
   /* Frames that read dark: never two near each other (mean luminance under 0.4, measured on the 200px files). */
   var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-guests': 1, 'g5-naymo': 1 };
-  var TINTS = ['ink', 'blue', 'orange', 'violet', 'gold', 'teal', 'ink', 'rose'];
   /* Seeded random, so the still state is the same every visit. */
   function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
@@ -144,7 +143,8 @@
       else if (L) { if (L.bw) { w = w * L.bw; h = w / (L.mood ? window.__mood.ar(L.mood) : L.ar); } else { h = h * L.s; w = h * L.ar; } }
       if (h > band.h) { w = w * band.h / h; h = band.h; }   /* never taller than its band */
       var y = band.top + r() * Math.max(0, band.h - h);
-      var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed, tint: dd ? TINTS[Math.floor(r() * TINTS.length)] : '' };
+      if (dd) r();   /* the draw that used to pick a tint: kept so the seeded layout stays as it was */
+      var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed, tint: dd ? 'ink' : '' };   /* doodles are grey only */
       var gp = band.kind === 'loose' && D.gapL ? D.gapL : D.gap;
       band.right = x + w; band.t = t; band.gap = (gp[0] + r() * (gp[1] - gp[0])) * GS; band.last = isFrame(name) ? 'frame' : 'loose';
       live.push(f); if (self.onSpawn) self.onSpawn(f);
@@ -197,7 +197,7 @@
     var cfg = phone ? TBL : DESK;
     flow.onSpawn = function (f) {
       var L = LOOSE[f.name], im;
-      if (f.name.indexOf('dd-') === 0) { im = window.__doodle.el(f.name.slice(3), f.tint, !reduce.matches); }
+      if (f.name.indexOf('dd-') === 0) { im = window.__doodle.el(f.name.slice(3), !reduce.matches); }
       else if (L && L.mood) { im = window.__mood.el(L.mood, !reduce.matches); }
       else if (L && L.ground) { im = document.createElement('div'); var g = document.createElement('i'), ci = new Image(); ci.alt = ''; ci.decoding = 'async'; ci.src = L.src; g.className = 'hd-g'; im.appendChild(g); im.appendChild(ci); }
       else { im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low'); im.src = L ? L.src : DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp'; }
