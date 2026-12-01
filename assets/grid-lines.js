@@ -41,13 +41,22 @@
     });
     return out;
   }
+  /* Page R1, hero lines: a rail that crosses the hero's drift field is
+     cut for the field's full height, flush (no 16px pad), so no line runs
+     over the passing frames. options.css says which rails at which width
+     (--gg-hero-cut: 1); this only works out y from the field's box. */
   function draw() {
     raf = 0;
     var top = layer.getBoundingClientRect().top, H = layer.clientHeight, bx = boxes();
+    var field = document.querySelector('.hd-field'), fb = field && field.getBoundingClientRect();
     rails.forEach(function (rail) {
       var rr = rail.getBoundingClientRect();
       if (!rr.height) { rail.textContent = ''; return; }   /* a rail CSS hides at this width */
       var x = rr.left + 0.5, segs = [[0, H]];
+      if (fb && fb.height && getComputedStyle(rail).getPropertyValue('--gg-hero-cut').trim() === '1') {
+        var fa = fb.top - top, fz = fb.bottom - top;
+        segs = [[0, fa], [fz, H]].filter(function (s) { return s[1] - s[0] >= MIN; });
+      }
       bx.forEach(function (b) {
         if (x < b.left - PAD_X || x > b.right + PAD_X) return;
         var a = b.top - top - PAD_Y, z = b.bottom - top + PAD_Y;
@@ -71,5 +80,15 @@
   new ResizeObserver(queue).observe(main);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
   window.addEventListener('load', queue);
+  /* hero-drift.js adds the field two frames after DOMContentLoaded. On a
+     warm (cached) load that lands after the first draw and after load, and
+     nothing resizes main, so the hero cut above would never be made. Redraw
+     once the field is in the page. */
+  if (!document.querySelector('.hd-field') && window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      if (document.querySelector('.hd-field')) { mo.disconnect(); queue(); }
+    });
+    mo.observe(main, { childList: true, subtree: true });
+  }
   queue();
 })();

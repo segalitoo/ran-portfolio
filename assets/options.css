@@ -42,7 +42,7 @@
    column tucked under a wide one rather than as the same block of
    text. 62ch is 83 per cent of the headline and still inside the 45
    to 75 character measure that stays comfortable to read. */
-.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
 
 /* The hero: work frames drift right to left (assets/hero-drift.css and
    hero-drift.js). The sizing is here. Tune live in devtools on :root:
@@ -93,10 +93,16 @@
 /* A break a heading only takes when there is room for both halves. On a
    phone the halves wrap on their own and a forced break strands a word. */
 @media (max-width: 640px) { .o-br { display: none; } }
-.o-lede { margin-top: 14px; max-width: 54ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
-/* Group ledes run wider on desktop. G3's lede drops from 4 lines to 3,
-   and G1's from 3 to 2. After the base rule, so it wins. */
-@media (min-width: 1081px) { .o-lede { max-width: 66ch; } }
+.o-lede { margin-top: 14px; max-width: 54ch; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
+/* Page R1, line breaks. Short text (headings, card titles, ledes, card
+   copy) balances; long paragraphs keep pretty. Ledes sit at one measure,
+   54ch, at every width, so a lede is never wider than its heading.
+   Phrase spans in the ledes: .nw holds a clause together where the column
+   is 579px wide (641px up); .nb holds a short phrase or a hyphenated word
+   together at every width (all are under 150px). */
+.f-card__t, .o-foot__t { text-wrap: balance; }
+@media (min-width: 641px) { .nw { white-space: nowrap; } }
+.nb { white-space: nowrap; }
 
 /* ══ D · SCREENS ═══════════════════════════════════
    One project per viewport, reusing the j6 split exactly.
@@ -225,8 +231,8 @@
   border-radius: 12px;
 }
 
-/* pretty asks the browser to avoid leaving a lone word on the last
-   line, which is cheaper than binding every short word by hand. */
+/* balance evens the lines (Page R1); short words are bound to the next
+   one by hand in the markup, so no line ends on I, a or a count. */
 /* The 22px below is a floor, not a gap. The action row is pinned with
    margin-top: auto, which collapses to zero on whichever card in a row
    is tallest, and that would put the hairline hard against this
@@ -234,7 +240,7 @@
    absorbs what is left over. */
 .f-card__d {
   margin-top: 13px; margin-bottom: 22px;
-  font-size: 0.9rem; line-height: 1.39; color: var(--text-secondary); text-wrap: pretty;
+  font-size: 0.9rem; line-height: 1.39; color: var(--text-secondary); text-wrap: balance;
 }
 
 /* Pinned to the bottom so a longer description cannot stagger the link
@@ -350,14 +356,29 @@
    the space that separates it from the button above it. */
 .f-more__panel .f-grid { padding-top: 36px; }
 
-/* ── G3's wrapper ─────────────────────────────────
-   G3 keeps a wrapper so the ?focus= script can move it as one node.
-   It has no ground of its own: every group looks the same in every view. */
+/* ── Group wrappers ───────────────────────────────
+   Every group is one .o-band.o-sec node, so the ?focus= script moves it
+   as one. It has no ground of its own: every group looks the same in
+   every view. */
 .o-band { background: none; margin: 0; padding: 0; }
 .o-band .o-head { padding-top: 88px; }
 .o-band + .o-head { padding-top: 88px; }
 @media (max-width: 1080px) {
   .o-band .o-head, .o-band + .o-head { padding-top: 64px; }
+}
+/* Page R1, section spacing (option C): air plus a full-width rule opening
+   each section after the first, the same hairline as under the nav and at
+   the hero foot. The gutter rails cross it. The first group keeps the
+   .o-hero + .o-band .o-head spacing above. */
+.o-sec + .o-sec { margin-top: 72px; border-top: 1px solid var(--hair); }
+.o-sec + .o-sec .o-head { padding-top: 88px; }
+@media (max-width: 1080px) {
+  .o-sec + .o-sec { margin-top: 56px; }
+  .o-sec + .o-sec .o-head { padding-top: 64px; }
+}
+@media (max-width: 640px) {
+  .o-sec + .o-sec { margin-top: 48px; }
+  .o-sec + .o-sec .o-head { padding-top: 56px; }
 }
 
 /* ── G2: three case studies, then the two live apps as a pair ── */
@@ -440,6 +461,8 @@
   .o-hero__lede { font-size: 1rem; line-height: 1.5; margin-top: 20px; }
   .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 32px; }
 }
+/* Under 360px the ops hero lede runs to 7 lines, past what balance handles. */
+@media (max-width: 359px) { .o-hero__lede { text-wrap: pretty; } }
 /* Recia sets a little wider than Inter: below 340px the default and ai
    headlines took a third line at 2.15rem. 33px keeps them at two. */
 @media (max-width: 339px) {
@@ -551,4 +574,14 @@ main { position: relative; isolation: isolate; }
 /* Under 1081px the frame strip ends 5px above the hero's foot, so a rule
    there would sit on the frames. The section head's own rule follows. */
 @media (max-width: 1080px) { .o-hero::after { display: none; } }
+/* Page R1, hero lines: no rail runs over the drift field. From 1081px
+   the field is the right of the hero, so the three rails right of the
+   text column stop at the hero foot; the two left of it stay. At 1080 and
+   below the field is the strip, and every rail is cut across the strip's
+   height (the edge rails at 2 to 3 per cent in still cross visible frames
+   on the right, where the mask is at 75 per cent). grid-lines.js reads
+   this flag and cuts flush, with no 16px pad. */
+.gg__l { --gg-hero-cut: 0; }
+@media (min-width: 1081px) { .gg__l:nth-child(n+3) { --gg-hero-cut: 1; } }
+@media (max-width: 1080px) { .gg__l { --gg-hero-cut: 1; } }
 @media print { .gg, .o-hero::before, .o-hero::after { display: none; } }

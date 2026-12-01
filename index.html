@@ -32,14 +32,14 @@
   <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-drift.css?v=7c585852">
-  <link rel="stylesheet" href="assets/options.css?v=9f31aefc">
+  <link rel="stylesheet" href="assets/options.css?v=f1025936">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=02980865" defer></script>
   <script src="assets/hero-doodle.js?v=5402ed5b" defer></script>
   <script src="assets/hero-drift.js?v=cab30d4b" defer></script>
   <script src="assets/options.js?v=2116905c" defer></script>
-  <script src="assets/grid-lines.js?v=c2c48609" defer></script>
+  <script src="assets/grid-lines.js?v=7753b239" defer></script>
   <script src="assets/focus-carry.js?v=f4090265" defer></script>
   <script>
     /* ?focus= tracks: ops, ai, design. Anything else, or nothing, is the
@@ -94,7 +94,7 @@
     <section class="o-hero">
       <div class="o-wrap o-hero__in">
         <h1 class="o-hero__title" id="heroTitle">Brand systems and AI workflows.</h1>
-        <p class="o-hero__lede" id="heroLede">15+ years leading international design teams, enterprise brand infrastructure, and performance studios. Today I build repeatable AI production pipelines and custom tools that keep quality high at speed.</p>
+        <p class="o-hero__lede" id="heroLede">15+&nbsp;years leading international design&nbsp;teams, enterprise brand infrastructure, and performance studios. Today I&nbsp;build repeatable AI production pipelines and custom tools that keep quality high at speed.</p>
         <script>
           /* Hero copy and title for ?focus= tracks. Inline and right after
              the lede, so the swap lands before the hero is first painted.
@@ -104,17 +104,17 @@
               ops: {
                 title: 'Ran Segal | Design Operations & AI Enablement',
                 h1: 'DesignOps and working AI tools.',
-                lede: '15+ years scaling multi-site creative teams, enterprise DAM platforms, and vendor operations. Now building practical AI workflows, internal tools, and agent architectures that remove production bottlenecks.'
+                lede: '15+\u00a0years scaling multi\u2011site creative\u00a0teams, enterprise DAM platforms, and vendor\u00a0operations. Now building practical AI workflows, internal\u00a0tools, and agent\u00a0architectures that remove production\u00a0bottlenecks.'
               },
               ai: {
                 title: 'Ran Segal | AI Creative Systems & Brand Design',
-                h1: 'AI does the volume. I direct it.',
-                lede: '15+ years of brand direction and high-volume performance creative, now focused on Figma Weave workflows, programmatic video and ad pipelines, 3D craft, and custom tools built with code.'
+                h1: 'AI does the\u00a0volume. I\u00a0direct\u00a0it.',
+                lede: '15+\u00a0years of brand direction and high\u2011volume performance creative, now focused on Figma Weave workflows, programmatic video and ad pipelines, 3D\u00a0craft, and custom tools built with code.'
               },
               design: {
                 title: 'Ran Segal | Brand & Marketing Design Lead',
                 h1: 'Brand identity and art direction.',
-                lede: '15+ years designing visual languages, website redesigns, global campaigns, and commercial productions, backed by modern AI workflows built for craft and speed.'
+                lede: '15+\u00a0years designing visual languages, website redesigns, global campaigns, and commercial productions, backed by modern AI workflows built for craft and speed.'
               }
             };
             var t = T[document.documentElement.getAttribute('data-focus')];
@@ -131,16 +131,18 @@
     <!-- ══ Groups ═════════════════════════════════════════════
          Four fixed groups. A ?focus= track only changes the order the
          groups come in; cards never move between groups, and the order
-         inside a group never changes. Every node of a group carries
-         data-group, and the script after G5 moves them in DOM order, so
-         reading order, tab order and visual order stay the same thing.
+         inside a group never changes. Each group is one .o-band.o-sec
+         wrapper carrying data-group, and the script after G5 moves the
+         wrappers in DOM order, so reading order, tab order and visual
+         order stay the same thing.
          The order written here is the default view. -->
 
     <!-- ── G1 · Payoneer systems: four across, the fifth behind the disclosure ── -->
+    <div class="o-band o-sec" data-group="g1">
     <section class="o-wrap o-head" id="work" data-group="g1">
       <span class="o-eyebrow">Brand systems</span>
       <h2 class="o-h2">Design leadership at Payoneer.</h2>
-      <p class="o-lede">5&nbsp;systems built between 2022 and 2025. Each one answers the same question: how a global brand stays consistent while hundreds of people ship in parallel.</p>
+      <p class="o-lede">5&nbsp;systems built between 2022 and 2025. <span class="nw">Each one answers</span> <span class="nw">the same question:</span> how a&nbsp;<span class="nw">global brand</span> <span class="nw">stays consistent</span> while hundreds of people ship <span class="nw">in parallel.</span></p>
     </section>
     <div class="o-wrap" data-group="g1">
       <div class="f-grid">
@@ -153,7 +155,7 @@
                  alt="The Payoneer homepage after the rebrand, the arc motif carrying the hero into the product story below" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/payoneer-website-g.html">Website redesign</a></h3>
-          <p class="f-card__d">I led the initiative to redesign payoneer.com after the rebrand, and set it up as a kit of sections each market could shape for itself.</p>
+          <p class="f-card__d">I&nbsp;led the initiative to redesign payoneer.com after the rebrand, and set it up as a&nbsp;kit of sections each market could shape for itself.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -199,7 +201,7 @@
                  alt="The Payoneer brand portal, its nav across brand, guidelines, libraries and templates over a wall of brand assets" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/brand-portal-g.html">Brand portal</a></h3>
-          <p class="f-card__d">The guidelines lived in PDFs on somebody's shared drive, so every office read them differently. I led the build that replaced them.</p>
+          <p class="f-card__d">The guidelines lived in PDFs on somebody's shared drive, so every office read them differently. I&nbsp;led the build that replaced them.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -222,7 +224,7 @@
                  alt="A grid from the Payoneer photography library: models cast to represent customers worldwide and across business types" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/customer-image-library-g.html">Image library</a></h3>
-          <p class="f-card__d">Stock imagery made us look like every competitor. I led one original shoot in South Africa, casting models who look like the people we serve.</p>
+          <p class="f-card__d">Stock imagery made us look like every competitor. I&nbsp;led one original shoot in South Africa, casting models <span class="nb">who look like</span> the people we serve.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -275,12 +277,14 @@
         </div>
       </div>
     </div>
+    </div>
 
     <!-- ── G2 · AI team tooling: four across ── -->
+    <div class="o-band o-sec" data-group="g2">
     <section class="o-wrap o-head" id="tools" data-group="g2">
       <span class="o-eyebrow">AI production systems</span>
-      <h2 class="o-h2">I build the rules AI work runs on.</h2>
-      <p class="o-lede">2 came from a games-studio brief, 3 I built on my own. Each one settles who signs off, what the brand allows, how an agent behaves or which model to use.</p>
+      <h2 class="o-h2">I&nbsp;build the rules AI work runs on.</h2>
+      <p class="o-lede"><span class="nw">2&nbsp;came from a&nbsp;<span class="nb">games-studio</span> brief,</span> <span class="nw">3&nbsp;I&nbsp;built on my own.</span> <span class="nw">Each one settles <span class="nb">who signs off,</span></span> <span class="nw">what the brand allows,</span> <span class="nw"><span class="nb">how an&nbsp;agent</span> behaves</span> <span class="nw">or which model to use.</span></p>
     </section>
     <div class="o-wrap" data-group="g2">
       <!-- Three case studies in thirds, then the two live apps as a 16:9 pair. -->
@@ -294,7 +298,7 @@
                  alt="The workflow map: nine stages in three phases, define, produce and ship, each with the person who signs it off" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/ai-workflow.html">AI production workflow</a></h3>
-          <p class="f-card__d">How I would run AI production for a studio: nine stages, and one named person who signs off each. Then I ran an event through it.</p>
+          <p class="f-card__d">How I&nbsp;would run AI production for a&nbsp;studio: nine stages, and one named person <span class="nb">who signs off each.</span> Then I&nbsp;ran an&nbsp;event through it.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -317,7 +321,7 @@
                  alt="The brief generator: a short request form above the creative brief it writes, art direction locks included" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/brief-generator.html">Brief generator</a></h3>
-          <p class="f-card__d">Leads write every asset brief from scratch. This one builds it from a two-minute request and the locked art direction, so the lead only has to approve it.</p>
+          <p class="f-card__d">Leads write every asset brief from scratch. This one builds it from a&nbsp;two&#8209;minute request and the locked art direction, so the lead only has to approve it.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -339,8 +343,8 @@
                  sizes="(max-width: 640px) calc(100vw - 80px), (max-width: 1080px) 44vw, 23vw"
                  alt="The ad generator canvas: one prompt panel feeding Ship4WD ads across Facebook, story and Instagram formats" width="640" height="600" loading="lazy" decoding="async">
           </div>
-          <h3 class="f-card__t"><a href="work/mint-g.html">On-brand ad generator</a></h3>
-          <p class="f-card__d">Mint takes a brand kit and a prompt and returns every size. I built it on my own, after watching Payoneer designers redraw the same ad a fourth time.</p>
+          <h3 class="f-card__t"><a href="work/mint-g.html"><span class="nb">On-brand</span> ad generator</a></h3>
+          <p class="f-card__d">Mint takes a&nbsp;brand kit and a&nbsp;prompt and returns every size. I&nbsp;built it on my own, after watching Payoneer designers redraw the same ad a&nbsp;fourth time.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -369,8 +373,8 @@
                  alt="Before and after in the image studio: a portrait on a plain wall, then the same portrait cut out onto a transparent background"
                  width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h3 class="f-card__t"><a href="https://rebg-ruddy.vercel.app/" target="_blank" rel="noopener">AI image studio<span class="sr"> (opens in a new tab)</span></a></h3>
-          <p class="f-card__d">I built my image studio so the model can change: Bria runs it today, the next one plugs in. It handles up to 20 images at a time.</p>
+          <h3 class="f-card__t"><a href="https://rebg-ruddy.vercel.app/" target="_blank" rel="noopener">AI image studio<span class="sr"> (opens in a&nbsp;new tab)</span></a></h3>
+          <p class="f-card__d">I&nbsp;built my image studio so the model can change: Bria runs it today, the next one plugs in. It handles up to 20&nbsp;images at a&nbsp;time.</p>
           <div class="f-card__acts">
             <span class="f-btn" aria-hidden="true">View live app <i>&nearr;</i></span>
           </div>
@@ -384,8 +388,8 @@
                  sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
                  alt="The Agent Blueprint file tree: CLAUDE.md as the entry point, then the numbered layers that start with Soul, Identity, Security and Memory, each with its own markdown file" width="640" height="600" loading="lazy" decoding="async">
           </div>
-          <h3 class="f-card__t"><a href="https://agent-blueprint-sandy.vercel.app/" target="_blank" rel="noopener">Agent Blueprint<span class="sr"> (opens in a new tab)</span></a></h3>
-          <p class="f-card__d">An autonomous agent needs a persona, guardrails and a memory that persists. I built a web app that lays all three out as six layers.</p>
+          <h3 class="f-card__t"><a href="https://agent-blueprint-sandy.vercel.app/" target="_blank" rel="noopener">Agent Blueprint<span class="sr"> (opens in a&nbsp;new tab)</span></a></h3>
+          <p class="f-card__d">An&nbsp;autonomous agent needs a&nbsp;persona, guardrails and a&nbsp;memory that persists. I&nbsp;built a&nbsp;web app that lays all three out as six layers.</p>
           <div class="f-card__acts">
             <span class="f-btn" aria-hidden="true">View live app <i>&nearr;</i></span>
           </div>
@@ -394,18 +398,19 @@
 
       </div>
     </div>
+    </div>
 
     <!-- ── G3 · AI creative craft: two equal cards, Bingo Bay then
          TradersMood (moved here from its own group). The wrapper is only
          there so the ?focus= script moves the group as one node. ── -->
-    <div class="o-band" data-group="g3">
+    <div class="o-band o-sec" data-group="g3">
     <section class="o-wrap o-head" id="bay">
       <!-- TradersMood had its own group, #brand. Old links to #brand land
            here now, the group it moved into. -->
       <span id="brand"></span>
       <span class="o-eyebrow">Creative direction with AI</span>
-      <h2 class="o-h2">Work I art-directed with AI.</h2>
-      <p class="o-lede">A summer event for a new 3D bingo game, and a brand for a trading podcast. Each page shows what I kept, what I dropped and why.</p>
+      <h2 class="o-h2">Work I&nbsp;<span class="nb">art-directed</span> with AI.</h2>
+      <p class="o-lede"><span class="nw">A&nbsp;summer event for a&nbsp;new <span class="nb">3D bingo game,</span></span> <span class="nw">and a&nbsp;brand for a&nbsp;trading podcast.</span> <span class="nw">Each page shows <span class="nb">what I&nbsp;kept,</span></span> <span class="nw">what I&nbsp;dropped and why.</span></p>
     </section>
     <div class="o-wrap">
       <div class="f-grid f-grid--two">
@@ -417,8 +422,8 @@
                  sizes="(max-width: 860px) calc(100vw - 40px), 46vw"
                  alt="Bingo Bay Summer Festival key art: Mango the toucan above the event banner, with the crab, turtle, starfish and dolphin on the beach" width="720" height="402" loading="lazy" decoding="async">
           </div>
-          <h3 class="f-card__t"><a href="work/bingo-bay.html">Art-directing an event with AI</a></h3>
-          <p class="f-card__d">A studio asked for a whole event made with AI. I locked the look before the first render, then kept all 55 generations and the reason each one lost.</p>
+          <h3 class="f-card__t"><a href="work/bingo-bay.html"><span class="nb">Art-directing</span> an&nbsp;event with AI</a></h3>
+          <p class="f-card__d">A&nbsp;studio asked for a&nbsp;whole event made with AI. I&nbsp;locked the look before the first render, then kept all 55&nbsp;generations and the reason each one lost.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -441,7 +446,7 @@
                  alt="3 AI-made TradersMood guests on the dark studio set, each under neon brackets in their mood colour: blue for calm, orange for tense, purple for heavy." width="800" height="450" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/tradersmood.html">What the chart doesn&rsquo;t show</a></h3>
-          <p class="f-card__d">A trading firm asked for a podcast brand. I built it on how the week felt: one guest, one of 4 moods, one colour. I made the guests and the set with AI.</p>
+          <p class="f-card__d">A&nbsp;trading firm asked for a&nbsp;podcast brand. I&nbsp;built it on how the week felt: one guest, one of 4&nbsp;moods, one colour. I&nbsp;made the guests and the set with AI.</p>
           <div class="f-card__acts">
             <span class="f-btn" aria-hidden="true">View project <i>&rarr;</i></span>
           </div>
@@ -458,10 +463,11 @@
     </div>
 
     <!-- ── G5 · Shipped code: three across ── -->
+    <div class="o-band o-sec" data-group="g5">
     <section class="o-wrap o-head" id="ai" data-group="g5">
       <span class="o-eyebrow">Side projects</span>
-      <h2 class="o-h2">Tools I built for myself, then shipped.</h2>
-      <p class="o-lede">3&nbsp;products I built on my own. Each started as a daily annoyance and ended as something other people use.</p>
+      <h2 class="o-h2">Tools I&nbsp;built for myself, then shipped.</h2>
+      <p class="o-lede"><span class="nw">3&nbsp;products I&nbsp;built on my own.</span> <span class="nw">Each started as a&nbsp;daily annoyance</span> <span class="nw">and ended as something other people use.</span></p>
     </section>
     <div class="o-wrap" data-group="g5">
       <div class="f-grid f-grid--bay">
@@ -474,7 +480,7 @@
                  alt="The Naymo launcher over a dark browser, Figma matched and highlighted above the other open tabs" width="640" height="598" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/naymo-g.html">Voice tab switching</a></h3>
-          <p class="f-card__d">I keep 40&nbsp;tabs open and never click the right one first time. Now I hit a&nbsp;hotkey, say any part of its name, and Chrome is already there.</p>
+          <p class="f-card__d">I&nbsp;keep 40&nbsp;tabs open and never click the right one first time. Now I&nbsp;hit a&nbsp;hotkey, say any part of its name, and Chrome is already there.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -496,8 +502,8 @@
                  sizes="(max-width: 860px) calc(100vw - 40px), 31vw"
                  alt="The Zoom for Kids panel in Hebrew, with reaction buttons, raise hand and a large mute toggle" width="640" height="600" loading="lazy" decoding="async">
           </div>
-          <h3 class="f-card__t"><a href="work/zoom-for-kids-g.html">Kid-friendly Zoom</a></h3>
-          <p class="f-card__d">My son could not find mute in his Zoom class. Zoom is drawn for adults, so I built an overlay with four buttons a seven year old can hit.</p>
+          <h3 class="f-card__t"><a href="work/zoom-for-kids-g.html"><span class="nb">Kid-friendly</span> Zoom</a></h3>
+          <p class="f-card__d">My son could not find mute in his Zoom class. Zoom is drawn for adults, so I&nbsp;built an&nbsp;overlay with four buttons a&nbsp;seven year old can hit.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -520,7 +526,7 @@
                  alt="Shhh dictating into Notes.app, the recording pill showing the phrase as it lands in the document" width="640" height="600" loading="lazy" decoding="async">
           </div>
           <h3 class="f-card__t"><a href="work/shhh-g.html">Voice typing for Mac</a></h3>
-          <p class="f-card__d">macOS makes you pick English or Hebrew. I write both in one sentence, so Shhh works out which is which as you talk and types it for you.</p>
+          <p class="f-card__d">macOS makes you pick English or Hebrew. I&nbsp;write both in one sentence, so Shhh works out which is which as you talk and types it for you.</p>
           <div class="f-card__acts">
             <!-- Decoration, not a second link: the card title already stretches
                  over the whole card, so an anchor here made every card
@@ -536,6 +542,7 @@
         </article>
 
       </div>
+    </div>
     </div>
 
     <script>
@@ -589,7 +596,7 @@
       <div class="o-close">
         <div class="o-close__say">
           <h2 class="o-foot__t">Let's talk</h2>
-          <p class="o-close__d">Available for Brand &amp; Marketing Design, DesignOps, AI Creative Systems, and Creative Leadership roles in the Tel&nbsp;Aviv area, full-time or consulting. If you have a team that needs running, or something you want built, write to me and I will reply.</p>
+          <p class="o-close__d">Available for Brand &amp; Marketing Design, DesignOps, AI Creative Systems, and Creative Leadership roles in the Tel&nbsp;Aviv area, <span class="nb">full-time</span> or consulting. If you have a&nbsp;team that needs running, or something you want built, write to me and I&nbsp;will reply.</p>
           <a class="o-close__cta" href="mailto:segalitoo@gmail.com">Email me <i>&rarr;</i></a>
           <dl class="o-contact">
             <div class="o-contact__row">

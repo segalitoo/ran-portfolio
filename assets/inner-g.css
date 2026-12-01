@@ -76,6 +76,10 @@
    file, the hand-written ones included. */
 :where(.pg) :where(h1, h2) { text-wrap: balance; }
 :where(.pg) :where(p, li, dd, figcaption) { text-wrap: pretty; }
+/* Page R1: the lede balances from 641px up, which evens its short last
+   line. Not on phones: there a lede runs 7 to 10 lines, past what balance
+   handles, and the fallback strands single words. */
+@media (min-width: 641px) { .pg-lede { text-wrap: balance; } }
 /* The last two words of an H1, held together only where they fit (glue()
    in tools/build-project-pages.py, and by hand on ai-workflow.html). At
    H1 size two words can be wider than the column: "production workflow"
