@@ -44,7 +44,7 @@
    to 75 character measure that stays comfortable to read. */
 .o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
 
-/* The hero: work frames drift right to left (assets/hero-drift.css and
+/* The hero: work frames drift left to right (assets/hero-drift.css and
    hero-drift.js). The sizing is here. Tune live in devtools on :root:
    --hd-hero-h is the hero's height from 1081px up. The drift speeds live
    in the depth table at the top of hero-drift.js (px per second). */

@@ -1,7 +1,7 @@
 /* TradersMood mood lines for the hero (Addendum 6). Same maths as The5ers/site-v3/line.js
    (Y per mood, k = .85), drawn as one stroked centre line with round caps, so the ends are round.
    Each line breathes with its mood through SMIL <animate> on d (keyframes precomputed here):
-   calm = the wave travels; tense = a quick jitter; heavy = the fall sinks deeper and recovers; clear =
+   calm = the wave travels left to right, with the drift; tense = a quick jitter; heavy = the fall sinks deeper and recovers; clear =
    the scribble settles and shifts while the climb lifts. Under reduced motion no <animate> is added. */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   var K = .85, SW = 40, STEP = 8;
   /* y(x) for a mood at keyframe parameter v (0..1 around the loop). */
   var Y = {
-    calm: function (x, v) { return K * (34 * Math.sin(2 * Math.PI * x / 560 + .4 + v * 2 * Math.PI) + noise(x, 1) * 2); },
+    calm: function (x, v) { return K * (34 * Math.sin(2 * Math.PI * x / 560 + .4 - v * 2 * Math.PI) + noise(x, 1) * 2); },
     tense: function (x, v) { var a = [1, .7, 1.28, .82][v], s = [0, 14, -10, 6][v]; return K * (40 * a * tri(x + 18 + s, 74) * (.85 + .15 * Math.sin(x / 90)) + noise(x + s, 2) * 2); },
     clear: function (x, v) { var W = 1080, a = W * .42, sc = 1 - .45 * v, up = 1 + .24 * v; if (x < a) { var q = 1 - x / a; return K * (Math.sin(x / 24 + v * 2.2) * 70 * q * sc + noise(x, 3) * 4); } return K * (-(x - a) / (W - a) * 190 * up + noise(x, 4) * 2.5); },
     heavy: function (x, v) { var W = 1080, a = W * .3, b = W * .55, d = 150 + 70 * v, s = 18 * v; if (x < a) return K * (-30 - s + noise(x, 5) * 3); if (x < b) { var t = (x - a) / (b - a); return K * (-30 - s + (t * t * (3 - 2 * t)) * (d + s) + noise(x, 6) * 3); } return K * (120 + 70 * v + (x - b) / (W - b) * (18 + 30 * v) + Math.sin(x / 22) * 4 + noise(x, 7) * 2); }

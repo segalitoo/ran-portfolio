@@ -1,10 +1,10 @@
-/* Home hero: a continuous flow of work frames, right to left, in depth.
+/* Home hero: a continuous flow of work frames, left to right, in depth.
    Each depth is split into horizontal bands. Every band spawns its next frame
-   just past the right edge when the previous frame in that band has moved a
+   just past the left edge when the previous frame in that band has moved a
    random gap clear, so frames keep coming at scattered heights and sizes and
    same-depth frames never overlap. Motion is WAAPI on transform (compositor),
    one rAF loop only decides when to spawn. Speeds, widths and gaps are the
-   depth tables below. Keep ORDER in sync with the group-order script in
+   depth tables below. The flow is computed mirrored (spawns at the right, moves left); flow.sx mirrors it onto the screen. Keep ORDER in sync with the group-order script in
    index.html and assets/focus-carry.js. */
 (function () {
   'use strict';
@@ -150,6 +150,9 @@
       live.push(f); if (self.onSpawn) self.onSpawn(f);
       return f;
     }
+    /* Direction: items drift left to right. The flow itself is laid out mirrored (it spawns at the right edge and
+       moves left, so every spacing rule is unchanged); sx is the on-screen left edge: a mirror of x across the field. */
+    this.sx = function (f, at) { return FW - self.x(f, at) - f.w; };
     this.x = function (f, at) { return f.x0 - f.speed * ((at === undefined ? t : at) - f.t0); };
     /* Fill the field at t = 0: every band laid out from a random start left of the fade to past the right edge. */
     this.warm = function () {
@@ -175,7 +178,7 @@
   }
   window.__hdFlow = Flow; window.__hdCfg = { DESK: DESK, PHONE: PHONE, SMALL: SMALL, ORDER: ORDER };
 
-  var field, io, raf, flow, last = 0, running = false, lastW = 0, timer;
+  var field, fieldW = 0, io, raf, flow, last = 0, running = false, lastW = 0, timer;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function sizeFor(w) { var px = w * (window.devicePixelRatio || 1); return px <= 200 ? 200 : px <= 320 ? 320 : px <= 480 ? 480 : 720; }
 
@@ -187,7 +190,7 @@
     if (field && field.parentNode) field.parentNode.removeChild(field);
     field = document.createElement('div'); field.className = 'hd-field'; field.setAttribute('aria-hidden', 'true');
     if (phone) lede.parentNode.insertBefore(field, lede.nextSibling); else hero.appendChild(field);
-    var rect = field.getBoundingClientRect(), FW = rect.width, H = rect.height; lastW = window.innerWidth;
+    var rect = field.getBoundingClientRect(), FW = rect.width, H = rect.height; lastW = window.innerWidth; fieldW = FW;
     if (!FW || !H) return;
     var order = ORDER[document.documentElement.getAttribute('data-focus')] || ORDER.def;
     flow = new Flow(phone ? TBL : DESK, FW, H, order, 7);
@@ -203,7 +206,7 @@
       im.style.width = f.w + 'px'; if (L || dd) im.style.height = f.h + 'px'; im.style.opacity = cfg[f.d].op;
       /* A character tilts on its ground; the ground stays level. */
       f.rot = ''; if (L && L.rot && L.ground) im.lastChild.style.rotate = L.rot + 'deg'; else if (L && L.rot) f.rot = ' rotate(' + L.rot + 'deg)';
-      var x = flow.x(f);
+      var x = flow.sx(f);
       im.style.transform = 'translate3d(' + x + 'px,' + f.y + 'px,0)' + f.rot;
       field.appendChild(im); f.el = im;
       /* Chrome starts a SMIL timeline only after the first geometry read; without this a mood line sits still for its whole first cycle (calm 9 s). */
@@ -219,9 +222,9 @@
     } else go();
   }
   function startAnim(f) {
-    var x = flow.x(f), dist = x + f.w;
-    if (dist <= 1) return;   /* already past the left edge: the flow removes it on the next step */
-    f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' + (f.rot || '') }, { transform: 'translate3d(' + (-f.w) + 'px,' + f.y + 'px,0)' + (f.rot || '') }],
+    var x = flow.sx(f), dist = fieldW - x;
+    if (dist <= 1) return;   /* already past the right edge: the flow removes it on the next step */
+    f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' + (f.rot || '') }, { transform: 'translate3d(' + fieldW + 'px,' + f.y + 'px,0)' + (f.rot || '') }],
       { duration: dist / f.speed * 1000, easing: 'linear', fill: 'forwards' });
   }
   function tick() {

@@ -1,4 +1,4 @@
-/* Home hero: work frames of different sizes drift right to left, in depth.
+/* Home hero: work frames of different sizes drift left to right, in depth.
    Built by assets/hero-drift.js. Hero height is --hd-hero-h in options.css;
    speeds, widths and gaps are the depth table in the script. */
 .o-hero { position: relative; overflow: hidden; }
