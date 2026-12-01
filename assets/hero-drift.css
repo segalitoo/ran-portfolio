@@ -26,8 +26,8 @@
             mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.095) 6%, rgba(0,0,0,.345) 12%, rgba(0,0,0,.655) 18%, rgba(0,0,0,.905) 24%, #000 30%, #000 96%, transparent 100%); }
   .hd-f { border-radius: 7px; }
 }
-/* Phones: a taller strip (240px; items sized as for 184px, the rest is air) with more air above (40px under the lede) and below (72px to the first eyebrow). */
-@media (max-width: 640px) { .hd-field { height: 240px; margin-top: 38px; margin-bottom: 33px; } }
+/* Phones (Addendum 8): a 300px strip, items about a third bigger than before; the same air above (38px under the lede) and below (33px, 72px to the first eyebrow). */
+@media (max-width: 640px) { .hd-field { height: 300px; margin-top: 38px; margin-bottom: 33px; } }
 
 /* Addendum 6: loose elements, no frame */
 .hd-l { aspect-ratio: auto; object-fit: contain; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
