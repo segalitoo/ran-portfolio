@@ -53,7 +53,7 @@
   };
   /* One loose element after every EVERY frames. The frame order repeats until every loose element
      has a place, so the share stays one in EVERY + 1 however long the loose list is. */
-  var EVERY = 2;
+  var EVERY = 1;   /* Addendum 7: frame, loose, frame, loose */
   function mix(groups, loose) {
     var fr = [], lo = [], gi;
     var fl = groups.map(function (g) { return (loose ? GROUPS : FULL)[g].slice(); }), ll = groups.map(function (g) { return loose ? LOOSE_BY[g].slice() : []; });
@@ -66,18 +66,23 @@
   }
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
-  /* Per depth: groups (indexes into the view order), widths, band count,
-     edge-to-edge gap range in px, speed in px/s, opacity. */
+  /* Addendum 7: three distinct layers. Per depth: groups (indexes into the view order), widths,
+     band kinds ('all' = frames and loose elements, alternating; 'doodle'), each band's lane (share of
+     the field height; default equal thirds), edge-to-edge gaps, speed in px/s. The front uses the top and
+     bottom thirds, the middle the centre third, so nothing in the front and middle ever crosses. The far
+     layer is doodles only and passes behind everything. */
   var DESK = [
-    { g: [0, 1], w: [172, 154, 140, 126], bands: 3, gap: [64, 220], speed: 20, op: 1 },
-    { g: [2], w: [140, 126, 112], bands: 2, gap: [240, 480], speed: 13, op: 0.5 },
-    { g: [3], w: [92, 80], bands: 2, gap: [340, 680], speed: 8, op: 0.85, blur: 1 }
+    { g: [0, 1], w: [172, 154, 140, 126], bands: ['all', 'all'], lanes: [[0, 1 / 3], [2 / 3, 1]], gap: [76, 180], speed: 30, op: 1 },
+    { g: [2, 3], w: [112, 100, 90], bands: ['all'], lanes: [[1 / 3, 2 / 3]], gap: [90, 210], speed: 19, op: 1 },
+    { doodle: 1, w: [46, 38, 30], bands: ['doodle', 'doodle', 'doodle'], gap: [110, 300], speed: 11, op: 1 }
   ];
   var PHONE = [
-    { g: [0, 1], w: [99, 90, 82], bands: 2, gap: [22, 84], speed: 12, op: 1 },
-    { g: [2, 3], w: [74, 66], bands: 2, gap: [60, 160], speed: 7, op: 0.5 }
+    { g: [0, 1, 2, 3], w: [99, 90, 82], bands: ['all', 'all'], gap: [20, 64], speed: 18, op: 1 },
+    { doodle: 1, w: [32, 26], bands: ['doodle', 'doodle'], gap: [70, 180], speed: 10, op: 1 }
   ];
-
+  /* Frames that read dark: never two near each other (mean luminance under 0.4, measured on the 200px files). */
+  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-guests': 1, 'g5-naymo': 1 };
+  var TINTS = ['ink', 'blue', 'orange', 'violet', 'gold', 'teal', 'ink', 'rose'];
   /* Seeded random, so the still state is the same every visit. */
   function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
@@ -88,34 +93,52 @@
     var GS = Math.min(1, FW / (H > 200 ? 860 : 390));
     this.live = live;
     var depths = cfg.map(function (D, d) {
-      var list = mix(D.g.map(function (i) { return order[i]; }), !D.blur && (H > 200 || d === 0));   /* phones: loose only in front */
+      var list = D.doodle ? window.__doodle.names.map(function (n) { return 'dd-' + n; })
+        : mix(D.g.map(function (i) { return order[i]; }), H > 200 || d === 0);
+      var lists = { all: list, loose: list.filter(function (n) { return LOOSE[n]; }), doodle: list };
       /* Desktop: keep 20px clear under the nav and 16px above the hero's bottom edge. */
-      var PT = H > 200 ? 20 : 0, PB = H > 200 ? 16 : 0, bh = (H - PT - PB) / D.bands, bands = [];
-      for (var b = 0; b < D.bands; b++) bands.push({ top: PT + b * bh, h: bh, right: 0, t: 0, gap: 0 });
-      return { D: D, d: d, list: list, q: 0, bands: bands };
+      var PT = H > 200 ? 20 : 0, PB = H > 200 ? 16 : 0, U = H - PT - PB, n = D.bands.length, bands = [];
+      D.bands.forEach(function (k, b) { var ln = D.lanes ? D.lanes[b] : [b / n, (b + 1) / n];
+        bands.push({ top: PT + ln[0] * U, h: (ln[1] - ln[0]) * U, kind: k, right: 0, t: 0, gap: 0, last: '' }); });
+      return { D: D, d: d, lists: lists, q: { all: 0, loose: 0, doodle: 0 }, bands: bands };
     });
     /* Next frame in page order with no copy anywhere in the field (all depths);
        else the first whose nearest copy is at least MIN_DUP px from the spawn point;
        else none: the band waits and tries again on the next check. */
-    var MIN_DUP = Math.max(FW * 0.5, 240);
-    function pick(dep, x, force) {
-      var n = dep.list.length, best = null, bestD = -1;
-      for (var k = 0; k < n; k++) {
-        var name = dep.list[(dep.q + k) % n], near = Infinity;
-        live.forEach(function (f) { if (f.name === name) near = Math.min(near, Math.abs(self.x(f) - x)); });
-        if (near === Infinity) { dep.q = (dep.q + k + 1) % n; return name; }
-        if (near > bestD) { bestD = near; best = k; }
+    var MIN_DUP = Math.max(FW * 0.5, 240), DARK_GAP = 120;
+    function isFrame(n) { return !LOOSE[n] && n.indexOf('dd-') !== 0; }
+    /* A dark frame waits while another dark frame of its depth is within DARK_GAP px of the spawn point. */
+    /* Depths move at different speeds, so a dark frame in another depth will meet this one sooner or later:
+       while one is in the field, the other depths wait. */
+    function darkNear(x, d) { return live.some(function (f) { if (!DARK[f.name]) return false; var fx = self.x(f);
+      return f.d !== d ? fx + f.w > 0 : fx < x + 172 + DARK_GAP && fx + f.w > x - DARK_GAP; }); }
+    /* In an 'all' band the type alternates: after a frame the band prefers a loose element, and back. */
+    function pick(dep, band, x, force) {
+      var list = dep.lists[band.kind], n = list.length, best = null, bestD = -1, want = band.kind === 'all' ? (band.last === 'frame' ? 'loose' : 'frame') : '';
+      for (var pass = 0; pass < 2; pass++) {
+        for (var k = 0; k < n; k++) {
+          var name = list[(dep.q[band.kind] + k) % n], near = Infinity;
+          if (pass === 0 && want && (want === 'frame') !== isFrame(name)) continue;
+          if (DARK[name] && darkNear(x, dep.d)) continue;
+          live.forEach(function (f) { if (f.name === name) near = Math.min(near, Math.abs(self.x(f) - x)); });
+          if (near === Infinity) { dep.q[band.kind] = (dep.q[band.kind] + k + 1) % n; return name; }
+          if (near > bestD) { bestD = near; best = k; }
+        }
+        if (bestD >= MIN_DUP || force) break;
       }
-      if (bestD < MIN_DUP && !force) return null;
-      var nm = dep.list[(dep.q + best) % n]; dep.q = (dep.q + best + 1) % n; return nm;
+      if (best === null || (bestD < MIN_DUP && !force)) return null;
+      var nm = list[(dep.q[band.kind] + best) % n]; dep.q[band.kind] = (dep.q[band.kind] + best + 1) % n; return nm;
     }
     function make(dep, band, x, force) {
-      var name = pick(dep, x, force); if (!name) return null;
-      var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5, L = LOOSE[name];
-      if (L) { if (L.bw) { w = w * L.bw; h = w / (L.mood ? window.__mood.ar(L.mood) : L.ar); } else { h = h * L.s; w = h * L.ar; } }
+      var name = pick(dep, band, x, force); if (!name) return null;
+      var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5, L = LOOSE[name], dd = name.indexOf('dd-') === 0;
+      if (dd) { h = w / window.__doodle.ar(name.slice(3)); }
+      else if (L) { if (L.bw) { w = w * L.bw; h = w / (L.mood ? window.__mood.ar(L.mood) : L.ar); } else { h = h * L.s; w = h * L.ar; } }
+      if (h > band.h) { w = w * band.h / h; h = band.h; }   /* never taller than its band */
       var y = band.top + r() * Math.max(0, band.h - h);
-      var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed };
-      band.right = x + w; band.t = t; band.gap = (D.gap[0] + r() * (D.gap[1] - D.gap[0])) * GS;
+      var f = { name: name, d: dep.d, x0: x, t0: t, w: w, h: h, y: y, speed: D.speed, tint: dd ? TINTS[Math.floor(r() * TINTS.length)] : '' };
+      var gp = band.kind === 'loose' && D.gapL ? D.gapL : D.gap;
+      band.right = x + w; band.t = t; band.gap = (gp[0] + r() * (gp[1] - gp[0])) * GS; band.last = isFrame(name) ? 'frame' : 'loose';
       live.push(f); if (self.onSpawn) self.onSpawn(f);
       return f;
     }
@@ -163,11 +186,13 @@
     var cfg = phone ? PHONE : DESK;
     flow.onSpawn = function (f) {
       var L = LOOSE[f.name], im;
-      if (L && L.mood) { im = window.__mood.el(L.mood, !reduce.matches); }
+      if (f.name.indexOf('dd-') === 0) { im = window.__doodle.el(f.name.slice(3), f.tint, !reduce.matches); }
+      else if (L && L.mood) { im = window.__mood.el(L.mood, !reduce.matches); }
       else if (L && L.ground) { im = document.createElement('div'); var g = document.createElement('i'), ci = new Image(); ci.alt = ''; ci.decoding = 'async'; ci.src = L.src; g.className = 'hd-g'; im.appendChild(g); im.appendChild(ci); }
       else { im = new Image(); im.alt = ''; im.decoding = 'async'; im.setAttribute('fetchpriority', 'low'); im.src = L ? L.src : DIR + f.name + '-' + (cfg[f.d].blur ? '200b' : sizeFor(f.w)) + '.webp'; }
-      im.setAttribute('class', L ? 'hd-f hd-l k-' + L.kind + (L.ground ? ' g-' + L.ground : '') + ' d' + f.d : 'hd-f d' + f.d); im.style.zIndex = 3 - f.d;   /* nearer always on top */
-      im.style.width = f.w + 'px'; if (L) im.style.height = f.h + 'px'; im.style.opacity = cfg[f.d].op;
+      var dd = f.name.indexOf('dd-') === 0;
+      im.setAttribute('class', dd ? im.getAttribute('class') + ' hd-f hd-l k-doodle d' + f.d : L ? 'hd-f hd-l k-' + L.kind + (L.ground ? ' g-' + L.ground : '') + ' d' + f.d : 'hd-f d' + f.d); im.style.zIndex = 3 - f.d;   /* nearer always on top */
+      im.style.width = f.w + 'px'; if (L || dd) im.style.height = f.h + 'px'; im.style.opacity = cfg[f.d].op;
       /* A character tilts on its ground; the ground stays level. */
       f.rot = ''; if (L && L.rot && L.ground) im.lastChild.style.rotate = L.rot + 'deg'; else if (L && L.rot) f.rot = ' rotate(' + L.rot + 'deg)';
       var x = flow.x(f);
@@ -198,10 +223,12 @@
   function go() {
     if (running || !flow) return; running = true;
     flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); if (f.el && f.el.unpauseAnimations) f.el.unpauseAnimations(); });
+    if (field) field.classList.remove('hd-paused');
     last = performance.now(); raf = setInterval(tick, 200);
   }
   function stop(keep) {
     if (raf) clearInterval(raf); raf = 0; running = false;
+    if (field) field.classList.toggle('hd-paused', !!keep);
     if (keep && flow) flow.live.forEach(function (f) { if (f.anim) f.anim.pause(); if (f.el && f.el.pauseAnimations) f.el.pauseAnimations(); });
     if (!keep && io) { io.disconnect(); io = null; }
   }
