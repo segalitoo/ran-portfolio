@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-drift.css?v=fd9e532a">
-  <link rel="stylesheet" href="assets/options.css?v=7849c9d9">
+  <link rel="stylesheet" href="assets/options.css?v=a2796365">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=89198896" defer></script>
@@ -127,6 +127,53 @@
             /* One line, as the markup's default. textContent, not innerHTML. */
             document.getElementById('heroTitle').textContent = t.h1;
             document.getElementById('heroLede').textContent = t.lede;
+          })();
+        </script>
+        <script>
+          /* The lede is as wide as the title's longest line (options.css,
+             --o-title-w). The title balances its lines, so that width is
+             not its box width and only a measurement finds it. Runs after
+             the copy swap above, again when the fonts load and whenever the
+             title resizes. */
+          (function () {
+            var h = document.querySelector('.o-hero__title'), lede = document.getElementById('heroLede'), box = h && h.parentNode;
+            if (!h || !lede) return;
+            /* Right edge of each rendered line of one text node, relative to x0. */
+            function lines(node, x0) {
+              var r = document.createRange(), q, i, out = [];
+              r.selectNodeContents(node); q = r.getClientRects();
+              for (i = 0; i < q.length; i++) if (q[i].width) out.push({ t: Math.round(q[i].top), w: q[i].right - x0, l: q[i].left - x0 });
+              return out;
+            }
+            function fit() {
+              var w = 0, x0 = h.getBoundingClientRect().left, tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), i, L;
+              while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) lines(tw.currentNode, x0).forEach(function (o) { w = Math.max(w, o.w); });
+              if (!w) return;
+              w = Math.ceil(w);
+              box.style.setProperty('--o-title-w', w + 'px');
+              /* text-wrap: pretty still leaves a lone word on the last line
+                 now and then, and long unbreakable runs (the non-breaking
+                 spaces in the copy) can leave the right edge ragged. Try
+                 widths from 24px under to 40px over the title's, and keep
+                 the one whose longest line lands closest to the title's
+                 edge (never more than 20px past it), with any last line
+                 under a third of that width ruled out. */
+              if (!lede.firstChild || getComputedStyle(lede).maxWidth === 'none') return;
+              var best = w, bestCost = 1e9, d, wid, last, n, cost;
+              for (d = -24; d <= 40; d += 2) {
+                box.style.setProperty('--o-title-w', (w + d) + 'px');
+                L = lines(lede.firstChild, x0); n = L.length;
+                wid = Math.max.apply(null, L.map(function (o) { return o.w; }));
+                last = L[n - 1].w - L[n - 1].l;
+                cost = Math.abs(w - wid) + (wid - w > 20 ? 100 : 0) + (n > 1 && last < 0.34 * wid ? 200 : 0) + Math.abs(d) * 0.1 + n * 0.5;
+                if (cost < bestCost) { bestCost = cost; best = w + d; }
+              }
+              box.style.setProperty('--o-title-w', best + 'px');
+            }
+            fit();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+            if (window.ResizeObserver) new ResizeObserver(fit).observe(h);
+            else window.addEventListener('resize', fit);
           })();
         </script>
       </div>

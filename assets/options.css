@@ -43,12 +43,16 @@
    at its smallest. Block, so it always sits on its own line above. */
 .o-hero__name { display: block; margin-bottom: 0.42em; font-size: max(1.25rem, 0.54em); line-height: 1.1; letter-spacing: -0.01em; color: var(--text-primary); }
 .o-hero__claim { display: block; }
-/* 62ch, not the 46ch it started at. At 46 the lede ran 522px under an
-   844px headline, 62 per cent of its width, which read as a narrow
-   column tucked under a wide one rather than as the same block of
-   text. 62ch is 83 per cent of the headline and still inside the 45
-   to 75 character measure that stays comfortable to read. */
-.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
+/* The lede is as wide as the title's widest line, so the two read as one
+   block. The title balances its lines, so its box (max-width 9.6em) is wider
+   than its longest line, and CSS cannot see that line. The inline script in
+   index.html measures it and sets --o-title-w on .o-hero__in. Without the
+   script the lede falls back to 60ch. text-wrap: pretty, not balance, so
+   lines fill toward that edge and the last line is never a lone word. From
+   641px up only: on a phone the lede already runs the full column and
+   narrowing it to the title would only add lines, so it keeps balance. */
+.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+@media (min-width: 641px) { .o-hero__lede { max-width: min(var(--o-title-w, 60ch), 72ch); } }
 
 /* The hero: work frames drift left to right (assets/hero-drift.css and
    hero-drift.js). The sizing is here. Tune live in devtools on :root:
@@ -58,7 +62,7 @@
 @media (min-width: 1081px) {
   .o-hero__in { min-height: var(--hd-hero-h); padding-block: 80px 24px; display: flex; flex-direction: column; justify-content: center; }
   .o-hero__title { font-size: clamp(2.2rem, 3.3vw, 3rem); max-width: 9.6em; text-wrap: balance; }   /* 48px at 1440, two lines */
-  .o-hero__lede { max-width: 34ch; font-size: 1.0625rem; margin-top: 24px; }                         /* 365px wide, was 681 */
+  .o-hero__lede { font-size: 1.0625rem; margin-top: 24px; }                                           /* width: the title's, see above */
 }
 
 /* ── Section heads ─────────────────────────────── */
@@ -464,7 +468,7 @@
   .e-grid { grid-template-columns: 1fr; gap: 30px; }
   .o-hero__in { padding-block: 84px 0; }
   .o-hero__title { font-size: 2.15rem; line-height: 1.08; }
-  .o-hero__lede { font-size: 1rem; line-height: 1.5; margin-top: 20px; }
+  .o-hero__lede { font-size: 1rem; line-height: 1.5; margin-top: 20px; text-wrap: balance; }
   .o-hero + .o-head, .o-hero + .o-band .o-head { padding-top: 32px; }
 }
 /* Under 360px the ops hero lede runs to 7 lines, past what balance handles. */
