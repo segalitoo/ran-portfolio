@@ -176,8 +176,9 @@ Real and verifiable:
   video, and the 19-screen presentation live at tradersmood.vercel.app. All
   TradersMood imagery (guests, studio set, video) was made with AI, and the
   page says so. The feed test (6th of 6, then 1st, a check with AI models, not
-  viewers) is no longer on the page. The home card shows the presentation site's
-  first screen (`images/card/tradersmood-landing-*`), not the guests. The B1
+  viewers) is no longer on the page. The home card shows the show's website mock-up
+  (`images/card/tradersmood-site-*`), not the guests. The L1 files
+  (`tradersmood-landing-*`) may be deleted if Ran agrees. The B1
   chart line (`images/card/tradersmood-chart-*`, built by
   `tools/tradersmood-chart.mjs`) stays as the hero drift frame. Images come from
   `tools/tradersmood-assets.py`. Copy is plain language for readers who never saw
