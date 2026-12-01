@@ -5,7 +5,7 @@
    heads, and the card grid. Everything typographic is inherited.
    ══════════════════════════════════════════════════════════ */
 
-:root { --o-max: 1400px; }
+:root { --o-max: 1400px; --f-colgap: clamp(24px, 2.6vw, 38px); }
 
 .o-wrap { width: 100%; max-width: var(--o-max); margin-inline: auto; padding-inline: var(--gut); }
 
@@ -150,7 +150,7 @@
    than it was when two borders did the work. */
 .f-grid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(30px, 3.4vw, 52px) clamp(24px, 2.6vw, 38px);
+  gap: clamp(30px, 3.4vw, 52px) var(--f-colgap);
   padding-top: 40px;
 }
 
@@ -512,3 +512,43 @@
   .o-close__cta, .o-close__cta i { transition: none; }
   .o-close__cta:active { transform: none; }
 }
+
+/* ── Gutter grid (Addendum 5) ─────────────────────────────
+   The card grid drawn on the page: one hairline in each gutter between
+   the four card columns and one just outside each content edge, from the
+   nav to the end of the page. x comes from the same tokens as .f-grid
+   (--o-max, --gut, --f-colgap, column count), so the lines cannot drift
+   from the cards. assets/grid-lines.js only cuts each line where it would
+   pass text or a card. Without the script there are no lines. */
+main { position: relative; isolation: isolate; }
+.gg { --gg-n: 4; --gg-off: calc(min(var(--f-colgap), var(--gut)) / 2);
+  position: absolute; z-index: -1; top: 56px; bottom: 0; left: 0; right: 0;
+  max-width: var(--o-max); margin-inline: auto; padding-inline: var(--gut);
+  pointer-events: none; }
+.gg__in { position: relative; height: 100%; }
+.gg__l { position: absolute; top: 0; bottom: 0; width: 1px;
+  left: calc(var(--k) * (100% + var(--f-colgap)) / var(--gg-n) - var(--f-colgap) / 2);
+  left: round(calc(var(--k) * (100% + var(--f-colgap)) / var(--gg-n) - var(--f-colgap) / 2), 1px); }
+.gg__l:first-child { left: calc(var(--gg-off) * -1); left: round(calc(var(--gg-off) * -1), 1px); }
+.gg__l:nth-child(5) { left: calc(100% + var(--gg-off)); left: round(calc(100% + var(--gg-off)), 1px); }
+.gg__l i { position: absolute; left: 0; width: 1px; background: var(--hair); }
+/* Same column count as .f-grid: 4, then 2 from 1080px, then 1 from 640px. */
+@media (max-width: 1080px) {
+  .gg { --gg-n: 2; }
+  .gg__l:nth-child(3) { left: calc(100% + var(--gg-off)); left: round(calc(100% + var(--gg-off)), 1px); }
+  .gg__l:nth-child(n+4) { display: none; }
+}
+@media (max-width: 640px) {
+  .gg { --gg-n: 1; }
+  .gg__l:nth-child(2) { left: calc(100% + var(--gg-off)); left: round(calc(100% + var(--gg-off)), 1px); }
+  .gg__l:nth-child(n+3) { display: none; }
+}
+/* The hero's two rules: under the nav and at its foot. Absolute, so the
+   hero keeps its height and the first-card peek does not move. */
+.o-hero::before, .o-hero::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--hair); pointer-events: none; }
+.o-hero::before { top: 56px; }
+.o-hero::after { bottom: 0; }
+/* Under 1081px the frame strip ends 5px above the hero's foot, so a rule
+   there would sit on the frames. The section head's own rule follows. */
+@media (max-width: 1080px) { .o-hero::after { display: none; } }
+@media print { .gg, .o-hero::before, .o-hero::after { display: none; } }
