@@ -64,6 +64,12 @@
     for (var r = 0; r < rounds; r++) fr.forEach(function (f, i) { out.push(f); if ((i + 1) % EVERY === 0 && li < lo.length) out.push(lo[li++]); });
     return out;
   }
+  /* The opening: what Ran wants on screen first, in this order. Each depth takes the ones its groups hold, in order,
+     the first of them one per band (website top lane, library bottom lane, where a depth has both). A loose opener
+     waits until the frames before it are placed. In the first fill at most one Bingo Bay frame, and never one of the
+     first five frames (Ran asked for not the first two; the opening has five). The flow is seeded, so the opening is the same on every visit. */
+  var OPEN = ['g1-website', 'g1-library', 'g3-guests', 'g2-studio', 'zoom-panel'];
+  var BINGO = { 'g3-keyart': 1, 'g3-lobby': 1 };
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
   /* Addendum 7: three distinct layers. Per depth: groups (indexes into the view order), widths,
@@ -95,7 +101,7 @@
 
   /* The flow, with no DOM: used for the page and for measuring coverage. */
   function Flow(cfg, FW, H, order, seed) {
-    var r = rng(seed || 7), t = 0, live = [], self = this;
+    var r = rng(seed || 7), t = 0, live = [], self = this, warming = false, used = {}, nFrames = 0, nBingo = 0;
     /* Gaps shrink on narrow fields so no full-height empty column opens (reference field 860 px desktop, 390 px phone). */
     var BIG = H > 200 && !cfg.small, GS = cfg.small ? 1 : Math.min(1, FW / (BIG ? 860 : 390));
     this.live = live;
@@ -106,7 +112,7 @@
       /* Desktop: keep 20px clear under the nav and 16px above the hero's bottom edge. */
       var PT = D.pad !== undefined ? D.pad : BIG ? 20 : 0, PB = D.pad !== undefined ? D.pad : BIG ? 16 : 0, U = H - PT - PB, n = D.bands.length, bands = [];
       D.bands.forEach(function (k, b) { var ln = D.lanes ? D.lanes[b] : [b / n, (b + 1) / n];
-        bands.push({ top: PT + ln[0] * U, h: (ln[1] - ln[0]) * U, kind: k, right: 0, t: 0, gap: 0, last: '' }); });
+        bands.push({ i: b, top: PT + ln[0] * U, h: (ln[1] - ln[0]) * U, kind: k, right: 0, t: 0, gap: 0, last: '' }); });
       return { D: D, d: d, lists: lists, q: { all: 0, loose: 0, doodle: 0 }, bands: bands };
     });
     /* Next frame in page order with no copy anywhere in the field (all depths);
@@ -119,14 +125,29 @@
        while one is in the field, the other depths wait. */
     function darkNear(x, d) { return live.some(function (f) { if (!DARK[f.name]) return false; var fx = self.x(f);
       return f.d !== d ? fx + f.w > 0 : fx < x + 172 + DARK_GAP && fx + f.w > x - DARK_GAP; }); }
+    function opener(dep, band, x, want) {
+      var avail = OPEN.filter(function (n) { return dep.lists.all.indexOf(n) >= 0; }), nb = dep.bands.length;
+      for (var k = 0; k < avail.length; k++) {
+        var n = avail[k], isF = isFrame(n);
+        if (used[n] || live.some(function (f) { return f.name === n; })) continue;
+        if (k < nb && band.i !== k) continue;
+        if (isF !== (want === 'frame')) continue;
+        if (!isF && avail.slice(0, k).some(function (m) { return !used[m] && !(DARK[m] && darkNear(x, dep.d)); })) continue;   /* a dark frame held back by the spacing rule does not hold the loose one back */
+        if (DARK[n] && darkNear(x, dep.d)) continue;
+        return n;
+      }
+      return null;
+    }
     /* In an 'all' band the type alternates: after a frame the band prefers a loose element, and back. */
     function pick(dep, band, x, force) {
       var list = dep.lists[band.kind], n = list.length, best = null, bestD = -1, want = band.kind === 'all' ? (band.last === 'frame' ? 'loose' : 'frame') : '';
+      if (band.kind === 'all') { var op = opener(dep, band, x, want); if (op) return op; }
       for (var pass = 0; pass < 2; pass++) {
         for (var k = 0; k < n; k++) {
           var name = list[(dep.q[band.kind] + k) % n], near = Infinity;
           if (pass === 0 && want && (want === 'frame') !== isFrame(name)) continue;
           if (DARK[name] && darkNear(x, dep.d)) continue;
+          if (warming && BINGO[name] && (nBingo >= 1 || nFrames < 5)) continue;
           live.forEach(function (f) { if (f.name === name) near = Math.min(near, Math.abs(self.x(f) - x)); });
           if (near === Infinity) { dep.q[band.kind] = (dep.q[band.kind] + k + 1) % n; return name; }
           if (near > bestD) { bestD = near; best = k; }
@@ -138,6 +159,8 @@
     }
     function make(dep, band, x, force) {
       var name = pick(dep, band, x, force); if (!name) return null;
+      if (OPEN.indexOf(name) >= 0) used[name] = 1;
+      if (warming && isFrame(name)) { nFrames++; if (BINGO[name]) nBingo++; }
       var D = dep.D, w = D.w[Math.floor(r() * D.w.length)], h = w / 1.5, L = LOOSE[name], dd = name.indexOf('dd-') === 0;
       if (dd) { h = w / window.__doodle.ar(name.slice(3)); }
       else if (L) { if (L.bw) { w = w * L.bw; h = w / (L.mood ? window.__mood.ar(L.mood) : L.ar); } else { h = h * L.s; w = h * L.ar; } }
@@ -156,12 +179,18 @@
     this.x = function (f, at) { return f.x0 - f.speed * ((at === undefined ? t : at) - f.t0); };
     /* Fill the field at t = 0: every band laid out from a random start left of the fade to past the right edge. */
     this.warm = function () {
+      warming = true;
       depths.forEach(function (dep) {
-        dep.bands.forEach(function (band) {
-          var x = -r() * dep.D.w[0] - 40;
-          while (x < FW) { make(dep, band, x, true); x = band.right + band.gap; }
-        });
+        /* Bands fill together, nearest the edge first, so the opening list runs in screen order across bands. */
+        var nx = dep.bands.map(function () { return -r() * dep.D.w[0] * 0.1; });
+        for (;;) {
+          var bi = -1;
+          nx.forEach(function (x, i) { if (x < FW && (bi < 0 || x < nx[bi])) bi = i; });
+          if (bi < 0) break;
+          var band = dep.bands[bi]; make(dep, band, nx[bi], true); nx[bi] = band.right + band.gap;
+        }
       });
+      warming = false;
     };
     /* Advance the clock; spawn wherever a band has room at the right edge. */
     this.step = function (dt) {
