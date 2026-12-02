@@ -178,9 +178,10 @@ Real and verifiable:
   page says so. The feed test (6th of 6, then 1st, a check with AI models, not
   viewers) is no longer on the page. The home card shows the show's website mock-up
   (`images/card/tradersmood-site-*`), not the guests. The L1 files
-  (`tradersmood-landing-*`) may be deleted if Ran agrees. The B1
-  chart line (`images/card/tradersmood-chart-*`, built by
-  `tools/tradersmood-chart.mjs`) stays as the hero drift frame. Images come from
+  (`tradersmood-landing-*`) and the old B1 card exports
+  (`tradersmood-chart-*` in `images/card/`) were deleted 2026-12-02. The B1
+  chart line stays as the hero drift frame (`images/hero-drift/g3-chart-*`,
+  built by `tools/tradersmood-chart.mjs`, which can re-export the card files). Images come from
   `tools/tradersmood-assets.py`. Copy is plain language for readers who never saw
   the process: no internal terms (ink, ground, swipe, renderer) on the page.
 - Link-preview images live in `images/og/` and are referenced only from `<meta>`
