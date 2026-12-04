@@ -89,6 +89,7 @@
     var i;
     if (lede && title) fitHero();
     for (i = 0; i < els.length; i++) fitBlock(els[i]);
+    document.documentElement.classList.add('lede-ready');
   }
 
   var queued = false, lastW = window.innerWidth;

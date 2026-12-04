@@ -54,6 +54,10 @@
    641px up only: on a phone the lede already runs the full column and
    narrowing it to the title would only add lines, so it keeps balance. */
 .o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
+/* Held invisible until lede-fit.js has laid it out (class lede-hold, set in
+   index.html only when motion is allowed); opacity never changes layout. */
+.lede-hold:not(.lede-ready) .o-hero__lede { opacity: 0; }
+.lede-hold.lede-ready .o-hero__lede { transition: opacity 150ms ease-out; }
 @media (min-width: 641px) { .o-hero__lede { max-width: min(var(--o-title-w, 60ch), 72ch); } }
 
 /* The hero: work frames drift left to right (assets/hero-drift.css and
