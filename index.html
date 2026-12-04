@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/site.css?v=c7a2b076">
   <link rel="stylesheet" href="assets/inner-v6.css?v=281f51e1">
   <link rel="stylesheet" href="assets/hero-drift.css?v=a84c7dc8">
-  <link rel="stylesheet" href="assets/options.css?v=166da3ba">
+  <link rel="stylesheet" href="assets/options.css?v=2cfd9f9e">
   <script src="assets/analytics.js?v=46ce6aca" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=89198896" defer></script>
@@ -41,6 +41,7 @@
   <script src="assets/options.js?v=2116905c" defer></script>
   <script src="assets/grid-lines.js?v=7753b239" defer></script>
   <script src="assets/focus-carry.js?v=f4090265" defer></script>
+  <script src="assets/lede-fit.js?v=5d39bb44" defer></script>
   <script>
     /* ?focus= tracks: ops, ai, design. Anything else, or nothing, is the
        default view, which is the markup as written. Nothing is stored:
@@ -150,23 +151,35 @@
               while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) lines(tw.currentNode, x0).forEach(function (o) { w = Math.max(w, o.w); });
               if (!w) return;
               /* The lede may run up to 40px past the title's longest line and
-                 up to 8px under it. Pretty wrapping still gives a lone word
-                 or a short middle line at some widths, so try each width in
-                 that range and keep the first that scores best: no line but
-                 the last under 70% of the longest, the last at least a third
-                 of it, the longest within 16px of the title's edge. */
-              var lede = document.getElementById('heroLede'), best = w + 24, bestCost = 1e9, d, L, n, mx, i, c;
+                 down to 120px under it. Balanced wrapping still gives a
+                 short middle line or a long last line at some widths, so
+                 try each width in that range and keep the first that
+                 scores best: no line but the last under 75% of the longest,
+                 the last no longer than the longest of the others and at
+                 least 40% of the longest, the longest near the title's
+                 edge. */
+              var lede = document.getElementById('heroLede'), best = w + 24, bestCost = 1e9, d, L, n, mx, i, c, o;
               if (!lede || !lede.firstChild) { box.style.setProperty('--o-title-w', best + 'px'); return; }
-              for (d = -8; d <= 40; d += 2) {
-                box.style.setProperty('--o-title-w', (w + d) + 'px');
-                L = lines(lede.firstChild, x0).map(function (o) { return o.w - o.l; }); n = L.length;
-                mx = Math.max.apply(null, L); c = 0;
-                for (i = 0; i < n - 1; i++) c += Math.max(0, 0.7 - L[i] / mx) * 100;
-                if (n > 1) c += Math.max(0, 0.34 - L[n - 1] / mx) * 200;
-                c += Math.max(0, w - 16 - mx);
-                c += d * 0.05;
-                if (c < bestCost) { bestCost = c; best = w + d; }
+              var bestMode = '', modes = ['balance', 'wrap'], m;
+              if (window.innerWidth <= 640) { lede.style.textWrap = ''; box.style.setProperty('--o-title-w', best + 'px'); return; }
+              for (m = 0; m < modes.length && bestCost > 0; m++) {
+                lede.style.textWrap = modes[m];
+                for (d = 40; d >= -120 && bestCost > 0; d -= 2) {
+                  box.style.setProperty('--o-title-w', (w + d) + 'px');
+                  L = lines(lede.firstChild, x0).map(function (o) { return o.w - o.l; }); n = L.length;
+                  mx = Math.max.apply(null, L); c = 0;
+                  for (i = 0; i < n - 1; i++) c += Math.max(0, 0.75 - L[i] / mx) * 1000;
+                  if (n > 1) {
+                    c += Math.max(0, 0.4 - L[n - 1] / mx) * 2000;
+                    o = Math.max.apply(null, L.slice(0, n - 1));
+                    if (L[n - 1] > o + 2) c += 100 + (L[n - 1] - o);
+                  }
+                  c += Math.max(0, w - 16 - mx) * 0.05;
+                  c += Math.max(0, 24 - d) * 0.05 + m * 0.5;
+                  if (c < bestCost) { bestCost = c; best = w + d; bestMode = modes[m]; }
+                }
               }
+              lede.style.textWrap = bestMode;
               box.style.setProperty('--o-title-w', best + 'px');
             }
             fit();
@@ -192,7 +205,7 @@
     <section class="o-wrap o-head" id="work" data-group="g1">
       <span class="o-eyebrow">Brand systems</span>
       <h2 class="o-h2">Systems I built at Payoneer.</h2>
-      <p class="o-lede">Built between 2022 and 2025, <span class="nw">each one answers</span> <span class="nw">the same question:</span> how a&nbsp;<span class="nw">global brand</span> <span class="nw">stays consistent</span> while hundreds of people ship <span class="nw">in parallel.</span></p>
+      <p class="o-lede">Built between 2022 and 2025, each one answers the same question: how a global brand stays consistent while hundreds of people ship in parallel.</p>
     </section>
     <div class="o-wrap" data-group="g1">
       <div class="f-grid">
@@ -334,7 +347,7 @@
     <section class="o-wrap o-head" id="tools" data-group="g2">
       <span class="o-eyebrow">AI production systems</span>
       <h2 class="o-h2">I&nbsp;build the rules AI work runs on.</h2>
-      <p class="o-lede"><span class="nw">2&nbsp;came from a&nbsp;<span class="nb">games-studio</span> brief,</span> <span class="nw">3&nbsp;I&nbsp;built on my own.</span> <span class="nw">Each one settles <span class="nb">who signs off,</span></span> <span class="nw">what the brand allows,</span> <span class="nw"><span class="nb">how an&nbsp;agent</span> behaves</span> <span class="nw">or which model to use.</span></p>
+      <p class="o-lede">2&nbsp;came from a games-studio brief, 3&nbsp;I built on my own. Each one settles who signs off, what the brand allows, how an agent behaves or which model to use.</p>
     </section>
     <div class="o-wrap" data-group="g2">
       <!-- Three case studies in thirds, then the two live apps as a 16:9 pair. -->
@@ -460,7 +473,7 @@
       <span id="brand"></span>
       <span class="o-eyebrow">Creative direction with AI</span>
       <h2 class="o-h2">Work I&nbsp;<span class="nb">art-directed</span> with AI.</h2>
-      <p class="o-lede"><span class="nw">A&nbsp;summer event for a&nbsp;new <span class="nb">3D bingo game,</span></span> <span class="nw">and a&nbsp;brand for a&nbsp;trading podcast.</span> <span class="nw">Each page shows <span class="nb">what I&nbsp;kept,</span></span> <span class="nw">what I&nbsp;dropped and why.</span></p>
+      <p class="o-lede">A summer event for a new 3D&nbsp;bingo game, and a brand for a trading podcast. Each page shows what I kept, what I dropped and why.</p>
     </section>
     <div class="o-wrap">
       <div class="f-grid f-grid--two">
@@ -523,7 +536,7 @@
     <section class="o-wrap o-head" id="ai" data-group="g5">
       <span class="o-eyebrow">Side projects</span>
       <h2 class="o-h2">Tools I&nbsp;built for myself, then shipped.</h2>
-      <p class="o-lede"><span class="nw">3&nbsp;products I&nbsp;built on my own.</span> <span class="nw">Each started as a&nbsp;daily annoyance</span> <span class="nw">and ended as something other people use.</span></p>
+      <p class="o-lede">3&nbsp;products I built on my own. Each started as a daily annoyance and ended as something other people use.</p>
     </section>
     <div class="o-wrap" data-group="g5">
       <div class="f-grid f-grid--bay">

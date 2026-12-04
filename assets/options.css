@@ -53,7 +53,7 @@
    except "15+ years" and "3D craft": they made lines zigzag. From
    641px up only: on a phone the lede already runs the full column and
    narrowing it to the title would only add lines, so it keeps balance. */
-.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+.o-hero__lede { margin-top: 28px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
 @media (min-width: 641px) { .o-hero__lede { max-width: min(var(--o-title-w, 60ch), 72ch); } }
 
 /* The hero: work frames drift left to right (assets/hero-drift.css and
@@ -109,11 +109,10 @@
 /* Page R1, line breaks. Short text (headings, card titles, ledes, card
    copy) balances; long paragraphs keep pretty. Ledes sit at one measure,
    54ch, at every width, so a lede is never wider than its heading.
-   Phrase spans in the ledes: .nw holds a clause together where the column
-   is 579px wide (641px up); .nb holds a short phrase or a hyphenated word
-   together at every width (all are under 150px). */
+   The ledes carry no phrase spans: balance evens the lines, and only a
+   number joins its word with a non-breaking space. .nb holds a short phrase or a hyphenated
+   word together at every width in card copy (all are under 150px). */
 .f-card__t, .o-foot__t { text-wrap: balance; }
-@media (min-width: 641px) { .nw { white-space: nowrap; } }
 .nb { white-space: nowrap; }
 
 /* ══ D · SCREENS ═══════════════════════════════════
@@ -531,7 +530,7 @@
 .o-close__say { min-width: 0; }
 .o-close__d {
   margin-top: 16px; max-width: 54ch; font-size: 1.0625rem;
-  line-height: 1.6; color: var(--text-secondary);
+  line-height: 1.6; color: var(--text-secondary); text-wrap: balance;
 }
 .o-close__cta {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
