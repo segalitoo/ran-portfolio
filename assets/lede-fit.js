@@ -1,27 +1,38 @@
-/* Even lines for the short text under a heading (every .o-lede and the
-   close paragraph). CSS balance gets close, but it can leave the last line
-   a little longer than the one above it, or a short middle line, and it
-   gives up past 6 lines. So each block tries balanced and plain wrapping
-   at a few max-widths, from its natural measure down to 70% of it, and keeps the widest one that reads
-   as an even block: no line but the last under 75% of the longest, the last
-   no longer than the longest of the others (give or take 2px) and at least 40% of the longest.
-   Runs again when fonts load and when the width changes. */
+/* Even lines for the short text under a heading: every .o-lede, the close
+   paragraph and the hero lede. CSS balance gets close, but it can leave the
+   last line longer than the one above it or a short first line, and it
+   gives up past 6 lines. So each block tries balanced, plain and pretty
+   wrapping at a few widths and keeps the widest layout that reads as an even
+   block: no line but the last under 75% of the longest, the last no longer
+   than the longest of the others (give or take 2px) and at least 40% of the
+   longest.
+
+   This file is the only owner of those inline widths and wrap modes,
+   including the hero lede. From 641px the hero lede is sized against the
+   title's longest line (CSS custom property --o-title-w on the hero box,
+   used by options.css); below that it is sized by max-width like the rest.
+   Every pass clears what the last pass set, then measures, so crossing 640
+   leaves nothing stale. One pass runs after the fonts load (several
+   triggers in the same frame are folded into one) and again on width change. */
 (function () {
-  var els = document.querySelectorAll('.o-lede, .o-close__d, .o-hero__lede');
-  if (!els.length) return;
-  function lines(el) {
-    var r = document.createRange(), q, i, t, out = [];
-    r.selectNodeContents(el); q = r.getClientRects();
+  var els = document.querySelectorAll('.o-lede, .o-close__d');
+  var lede = document.getElementById('heroLede');
+  var title = document.querySelector('.o-hero__title');
+  var box = title && title.parentNode;
+  var modes = ['balance', 'wrap', 'pretty'];
+
+  function lines(node, x0) {
+    var r = document.createRange(), q, i, t, out = [], l;
+    r.selectNodeContents(node); q = r.getClientRects();
     for (i = 0; i < q.length; i++) {
       if (q[i].width < 1) continue;
-      t = Math.round(q[i].top);
-      if (out.length && Math.abs(out[out.length - 1].t - t) < 6) {
-        out[out.length - 1].l = Math.min(out[out.length - 1].l, q[i].left);
-        out[out.length - 1].r = Math.max(out[out.length - 1].r, q[i].right);
-      } else out.push({ t: t, l: q[i].left, r: q[i].right });
+      t = Math.round(q[i].top); l = out[out.length - 1];
+      if (l && Math.abs(l.t - t) < 6) { l.l = Math.min(l.l, q[i].left); l.r = Math.max(l.r, q[i].right); }
+      else out.push({ t: t, l: q[i].left, r: q[i].right });
     }
-    return out.map(function (o) { return o.r - o.l; });
+    return out;
   }
+  function widths(node) { return lines(node).map(function (o) { return o.r - o.l; }); }
   function cost(L) {
     var n = L.length, mx = Math.max.apply(null, L), c = 0, i, o;
     if (n < 2) return 0;
@@ -31,32 +42,62 @@
     if (L[n - 1] > o + 2) c += 100 + (L[n - 1] - o);
     return c;
   }
-  function fit() {
-    var i, el, full, w, m, best, bc, c, modes = ['balance', 'wrap'];
-    for (i = 0; i < els.length; i++) {
-      el = els[i];
-      if (!el.getClientRects().length) continue;
-      /* The hero lede is fitted to the title's width by the script in index.html from 641px up. */
-      if (el.classList.contains('o-hero__lede') && window.innerWidth > 640) continue;
-      el.style.maxWidth = ''; el.style.textWrap = '';
-      full = el.getBoundingClientRect().width;
-      best = null; bc = cost(lines(el));
-      for (m = 0; m < modes.length && bc > 0; m++) {
-        el.style.textWrap = modes[m];
-        for (w = full; w >= full * 0.7 && bc > 0; w -= 1) {
-          el.style.maxWidth = w + 'px';
-          c = cost(lines(el)) + (full - w) * 0.0125 + m * 0.5;
-          if (c < bc) { bc = c; best = [modes[m], w + 'px']; }
-        }
+  /* Try every mode and every width from hi down to lo in steps of 2px.
+     apply(w) sets the width; tie(w) is a small preference between layouts
+     that score the same. Leaves the best one applied. */
+  function search(el, hi, lo, apply, tie, reset) {
+    var m, w, c, bm = null, bw = 0, bc = 1e9;
+    for (m = 0; m < modes.length && bc > 0; m++) {
+      el.style.textWrap = modes[m];
+      for (w = hi; w >= lo && bc > 0; w -= 2) {
+        apply(w);
+        c = cost(widths(el)) + tie(w) + m * 0.5;
+        if (c < bc) { bc = c; bm = modes[m]; bw = w; }
       }
-      el.style.textWrap = best ? best[0] : '';
-      el.style.maxWidth = best ? best[1] : '';
     }
+    el.style.textWrap = bm || '';
+    if (bm) apply(bw); else reset();
   }
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
-  window.addEventListener('load', fit);
-  var last = window.innerWidth;
-  window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  function fitBlock(el) {
+    var full;
+    el.style.maxWidth = ''; el.style.textWrap = '';
+    if (!el.getClientRects().length) return;
+    full = el.getBoundingClientRect().width;
+    if (cost(widths(el)) === 0) return;
+    search(el, full, full * 0.6,
+      function (w) { el.style.maxWidth = w + 'px'; },
+      function (w) { return (full - w) * 0.0125; },
+      function () { el.style.maxWidth = ''; });
+  }
+  function fitHero() {
+    var w = 0, tw, x0, d, base;
+    lede.style.maxWidth = ''; lede.style.textWrap = '';
+    box.style.removeProperty('--o-title-w');
+    if (window.innerWidth <= 640) { fitBlock(lede); return; }
+    x0 = title.getBoundingClientRect().left;
+    tw = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) if (tw.currentNode.nodeValue.trim())
+      lines(tw.currentNode).forEach(function (o) { w = Math.max(w, o.r - x0); });
+    if (!w) return;
+    /* Between 120px under the title's longest line and 40px past it. */
+    search(lede, w + 40, w - 120,
+      function (v) { box.style.setProperty('--o-title-w', v + 'px'); },
+      function (v) { return Math.max(0, 24 - (v - w)) * 0.05; },
+      function () { box.style.setProperty('--o-title-w', (w + 24) + 'px'); });
+  }
+  function fit() {
+    var i;
+    if (lede && title) fitHero();
+    for (i = 0; i < els.length; i++) fitBlock(els[i]);
+  }
+
+  var queued = false, lastW = window.innerWidth;
+  function soon() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; fit(); });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon); else window.addEventListener('load', soon);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', soon);
+  window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; soon(); } });
 })();
