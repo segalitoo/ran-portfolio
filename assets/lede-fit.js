@@ -82,10 +82,9 @@
     while (tw.nextNode()) if (tw.currentNode.nodeValue.trim())
       lines(tw.currentNode).forEach(function (o) { w = Math.max(w, o.r - x0); });
     if (!w) return;
-    /* From 120px under the title's longest line up to the whole hero column:
-       a wider lede may be the only way to fill the lines. The tie-break
+    /* From 120px under the title's longest line to 40px past it; the tie-break
        keeps it near the title's width when several layouts score the same. */
-    search(lede, Math.min(w + 400, lede.parentNode.getBoundingClientRect().width), w - 120,
+    search(lede, w + 40, w - 120,
       function (v) { box.style.setProperty('--o-title-w', v + 'px'); },
       function (v) { return Math.abs(v - w - 24) * 0.01; },
       function () { box.style.setProperty('--o-title-w', (w + 24) + 'px'); });
