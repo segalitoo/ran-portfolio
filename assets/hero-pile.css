@@ -1,0 +1,43 @@
+/* Home hero opening (Addendum 9): the pile, its hint and button, and Wake after the burst.
+   Built by assets/hero-pile.js on top of assets/hero-drift.js. Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The pointer reaches the field without touching the hero text. */
+  .o-hero__in { pointer-events: none; }
+  .o-hero__in > * { pointer-events: auto; }
+  .hd-field.hp-on { pointer-events: auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .hd-field.hp-on .hd-f { pointer-events: none; }
+  /* Hidden until the pile is laid out, so the drift never flashes first. Not on a return visit. */
+  html.hp-pile .hd-field { opacity: 0; }
+  html.hp-pile .hd-field.hp-ready, html .hd-field.hp-ready { opacity: 1; transition: opacity .45s ease-out; }
+}
+.hp-ink { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.hp-ink path { fill: none; stroke: color-mix(in srgb, var(--text-primary) 21.6%, var(--surface-0)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+
+/* The hint: words and arrow in the doodles' grey, at 58% ink so the words read (4.6:1 on white). */
+.hp-hint { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 30% 30%;
+  color: color-mix(in srgb, var(--text-primary) 58%, var(--surface-0)); }
+.hp-words { display: block; font: 400 27px/1 'Noteworthy', 'Bradley Hand', 'Segoe Print', 'Comic Neue', cursive; white-space: nowrap;
+  transform: rotate(-4deg); opacity: 0; }
+.hp-arrow { display: block; width: 100px; height: auto; margin: 2px 0 0 26px; overflow: visible; }
+.hp-arrow path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hp-hint.hp-in .hp-words { opacity: 1; transition: opacity .3s ease-out .25s; }
+.hp-hint.hp-in .hp-shaft { animation: hpDraw .45s cubic-bezier(.3,.6,.3,1) .4s forwards; }
+.hp-hint.hp-in .hp-head { animation: hpDraw .18s ease-out .87s forwards; }
+@keyframes hpDraw { to { stroke-dashoffset: 0; } }
+.hp-hint.hp-wiggle { animation: hpWiggle .7s ease-in-out; }
+@keyframes hpWiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 60% { rotate: 3deg; } }
+.hp-hint.hp-gone { opacity: 0; transition: opacity .2s; }
+
+/* The pile is a real button: focusable, a visible ring, Enter or Space scatters it. */
+.hp-btn { position: absolute; z-index: 3; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 28px; }
+.hp-btn:focus { outline: none; }
+.hp-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+@media (max-width: 1080px) {
+  .hp-words { font-size: 21px; }
+  .hp-arrow { width: 70px; margin-left: 18px; }
+  .hp-arrow path { stroke-width: 4.3; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-hint, .hp-btn { display: none !important; } }
+@media print { .hp-hint, .hp-btn, .hp-ink { display: none; } }

@@ -45,7 +45,20 @@
     'zoom-panel': { src: P + 'zoom-panel.webp', ar: 1422 / 1932, s: 1.05, kind: 'panel' }
   };
   /* The opening, in screen order from the right edge: website, library, the chart frame, the studio frame; the Zoom panel is the first loose element. */
-  var OPEN = ['g1-website', 'g1-library', 'g3-chart', 'g2-studio'], OPEN_L = 'zoom-panel';
+  /* Addendum 9: each ?focus= view opens with its own track. The opening is also the hero pile
+     (assets/hero-pile.js), so these are the first things a visitor of that view sees. The DARK
+     spacing rule still applies to openers (fits() holds a dark one until there is room). */
+  var OPEN_BY = {
+    def: ['g1-website', 'g1-library', 'g3-chart', 'g2-studio'],
+    design: ['g1-website', 'g3-keyart', 'g1-email', 'g3-chart'],
+    ops: ['g2-workflow', 'g1-portal', 'g2-brief', 'g1-email'],
+    ai: ['g3-keyart', 'g3-chart', 'g2-workflow', 'g2-mint']
+  };
+  var VIEW = ORDER[document.documentElement.getAttribute('data-focus')] ? document.documentElement.getAttribute('data-focus') : 'def';
+  /* The first loose element stays the Zoom panel in every view: loose elements move faster than
+     thumbnails, so a forced first one has usually left the field by the end of warm(); per-view
+     loose openers were tried and did not hold. Loose elements follow the view's group order. */
+  var OPEN = OPEN_BY[VIEW], OPEN_L = 'zoom-panel';
   var BINGO = { 'g3-keyart': 1, 'g3-lobby': 1 };
   /* Frames that read dark (mean luminance under 0.4): two never come within DARK px of each other, however their speeds differ. */
   var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-chart': 1, 'g5-naymo': 1 };
@@ -197,6 +210,10 @@
   window.__hdFlow = Flow; window.__hdCfg = { CFG: CFG, ORDER: ORDER, DARK: DARK };
 
   var field, fieldW = 0, io, raf, flow, last = 0, running = false, lastW = 0, timer;
+  /* Addendum 9: held = the flow clock is paused (no tick, no spawns, nothing leaves), set by
+     __hd.pause() while the hero pile is up. manual = a controller (hero-pile.js) draws the items
+     itself, so no WAAPI drift is started; it reads each item's drift position from __hd.sx(). */
+  var held = false, manual = null;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function sizeFor(w) { var px = w * (window.devicePixelRatio || 1); return px <= 200 ? 200 : px <= 320 ? 320 : px <= 480 ? 480 : 720; }
   function makeEl(f) {
@@ -212,6 +229,7 @@
     im.style.transform = 'translate3d(' + flow.sx(f) + 'px,' + f.y + 'px,0)' + f.rot;
     field.appendChild(im); f.el = im;
     if (L && L.mood) im.getBBox();   /* Chrome starts a SMIL timeline only after the first geometry read */
+    if (manual) { if (manual.onAdd) manual.onAdd(f); return; }
     if (!reduce.matches && running) startAnim(f);
   }
   function build() {
@@ -229,7 +247,8 @@
     flow.warm();
     flow.live.forEach(makeEl);
     flow.onSpawn = makeEl;
-    flow.onGone = function (f) { if (f.anim) f.anim.cancel(); if (f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el); };
+    flow.onGone = function (f) { if (manual && manual.onGone) manual.onGone(f); if (f.anim) f.anim.cancel(); if (f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el); };
+    if (window.__hd && window.__hd.onBuild) window.__hd.onBuild(field, flow.live.slice());
     if (reduce.matches) return;
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else stop(true); }); });
@@ -237,6 +256,7 @@
     } else go();
   }
   function startAnim(f) {
+    if (manual) return;
     var x = flow.sx(f), dist = fieldW - x;
     if (dist <= 1) return;
     f.anim = f.el.animate([{ transform: 'translate3d(' + x + 'px,' + f.y + 'px,0)' + (f.rot || '') }, { transform: 'translate3d(' + fieldW + 'px,' + f.y + 'px,0)' + (f.rot || '') }],
@@ -247,7 +267,7 @@
     flow.step(dt);
   }
   function go() {
-    if (running || !flow) return; running = true;
+    if (running || !flow || held) return; running = true;
     flow.live.forEach(function (f) { if (f.anim) f.anim.play(); else if (f.el) startAnim(f); if (f.el && f.el.unpauseAnimations) f.el.unpauseAnimations(); });
     if (field) field.classList.remove('hd-paused');
     last = performance.now(); raf = setInterval(tick, 100);
@@ -259,6 +279,21 @@
     if (!keep && io) { io.disconnect(); io = null; }
   }
   document.addEventListener('visibilitychange', function () { if (!flow || reduce.matches) return; if (document.hidden) stop(true); else if (field && field.getBoundingClientRect().bottom > 0) go(); });
+  /* Addendum 9 API. pause/resume hold the flow clock (resume restarts it from now, no jump).
+     takeOver(ctrl) stops every WAAPI drift for good and hands the items to ctrl: ctrl.onAdd(f) for
+     each live and new item, ctrl.onGone(f) before one is removed. now() is the flow time between
+     ticks, so sx(f, now()) is an item's exact drift x for any frame. Not used under reduced motion. */
+  window.__hd = window.__hd || {};
+  window.__hd.pause = function () { if (held) return; held = true; if (running) stop(true); };
+  window.__hd.resume = function () { if (!held) return; held = false; if (field && field.getBoundingClientRect().bottom > 0 && !document.hidden) go(); };
+  window.__hd.takeOver = function (ctrl) {
+    manual = ctrl;
+    if (flow) flow.live.forEach(function (f) { if (f.anim) { f.anim.cancel(); f.anim = null; } if (f.el && ctrl.onAdd) ctrl.onAdd(f); });
+  };
+  window.__hd.now = function () { return flow ? flow.time() + (running ? Math.min(0.5, (performance.now() - last) / 1000) : 0) : 0; };
+  window.__hd.sx = function (f, at) { return flow.sx(f, at); };
+  window.__hd.field = function () { return field; };
+  window.__hd.reduce = reduce.matches;
   function start() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(build, 0); }); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { if (window.innerWidth !== lastW) build(); }, 250); });

@@ -54,6 +54,9 @@ them can.
   and change the hero and the document title; anything else is the default
   view. Nothing is stored, and the track is carried on links only
   (`assets/focus-carry.js`).
+- The home hero opens as a pile of the view's opening work that the visitor
+  scatters into the drift (Addendum 9, `assets/hero-pile.js`); reduced motion
+  and return visits in the same session go straight to the drift.
 
 ## Capabilities and Constraints
 

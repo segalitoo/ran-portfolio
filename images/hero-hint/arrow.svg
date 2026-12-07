@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" width="120" height="84" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Hero pile hint arrow (Addendum 9). Stand-in until Ran draws his own; see BUILD-SPEC-HERO6-ADD9-PILE.md.
+       Shaft from under the words to the heap; open V head at the tip (108,58), pointing right and a little down. -->
+  <path class="a-shaft" pathLength="1" d="M14.0 6.0 L13.4 8.8 L13.0 11.6 L12.7 14.3 L12.7 17.0 L12.9 19.7 L13.3 22.2 L13.9 24.8 L14.7 27.2 L15.6 29.7 L16.7 32.0 L18.0 34.3 L19.5 36.5 L21.2 38.6 L23.1 40.7 L25.2 42.5 L27.5 44.3 L30.0 45.9 L32.7 47.4 L35.5 48.8 L38.5 50.2 L41.6 51.4 L44.8 52.7 L48.2 53.9 L51.8 55.1 L55.5 56.1 L59.4 57.1 L63.5 58.0 L67.8 58.7 L72.2 59.2 L76.9 59.5 L81.7 59.6 L86.6 59.6 L91.7 59.4 L97.0 59.1 L102.4 58.6 L108.0 58.0"/>
+  <path class="a-head" pathLength="1" d="M90.6 49.1 Q99.0 54.3 108.3 58.2 Q101.5 63.1 95.9 69.2"/>
+</svg>
