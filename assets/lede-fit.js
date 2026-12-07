@@ -48,13 +48,13 @@
   /* Try every mode and every width from hi down to lo in steps of 2px.
      apply(w) sets the width; tie(w) is a small preference between layouts
      that score the same. Leaves the best one applied. */
-  function search(el, hi, lo, apply, tie, reset) {
+  function search(el, hi, lo, apply, tie, reset, pen) {
     var m, w, c, bm = null, bw = 0, bc = 1e9;
     for (m = 0; m < modes.length && bc > 0; m++) {
       el.style.textWrap = modes[m];
       for (w = hi; w >= lo && bc > 0; w -= 2) {
         apply(w);
-        c = cost(widths(el)) + tie(w) + m * 0.5;
+        c = cost(widths(el)) + tie(w) + m * 0.5 + (pen ? pen() : 0);
         if (c < bc) { bc = c; bm = modes[m]; bw = w; }
       }
     }
@@ -82,8 +82,25 @@
     while (tw.nextNode()) if (tw.currentNode.nodeValue.trim())
       lines(tw.currentNode).forEach(function (o) { w = Math.max(w, o.r - x0); });
     if (!w) return;
-    /* From 60px under the title's longest line to 50px past it; the tie-break
-       keeps it near the title's width when several layouts score the same. */
+    /* From 1024px the title wraps to two lines and the lede must reach it:
+       the rendered right edge of the widest lede line is a hard band, from
+       20px under the title's longest line to 50px past it (a layout outside
+       the band costs more than any hole). The max-width itself may run up to
+       120px past the title, because balanced text ends short of its box.
+       Below 1024 the width is only limited to 60px under to 50px past. */
+    if (window.innerWidth >= 1024) {
+      search(lede, w + 120, w - 40,
+        function (v) { box.style.setProperty('--o-title-w', v + 'px'); },
+        function () { return 0; },
+        function () { box.style.setProperty('--o-title-w', (w + 24) + 'px'); },
+        function () {
+          var e = Math.max.apply(null, lines(lede).map(function (o) { return o.r - x0; }));
+          if (e < w - 20) return 5000 + (w - 20 - e) * 10;
+          if (e > w + 50) return 5000 + (e - w - 50) * 10;
+          return Math.abs(e - w - 15) * 0.01;
+        });
+      return;
+    }
     search(lede, w + 50, w - 60,
       function (v) { box.style.setProperty('--o-title-w', v + 'px'); },
       function (v) { return Math.abs(v - w - 24) * 0.01; },
