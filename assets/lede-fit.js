@@ -3,7 +3,7 @@
    last line longer than the one above it or a short first line, and it
    gives up past 6 lines. So each block tries balanced, plain and pretty
    wrapping at a few widths and keeps the widest layout that reads as an even
-   block: no line but the last under 75% of the longest, the last no longer
+   block: no line but the last under 88% of the longest, the last no longer
    than the longest of the others (give or take 2px) and at least 40% of the
    longest.
 
@@ -34,10 +34,13 @@
   }
   function widths(node) { return lines(node).map(function (o) { return o.r - o.l; }); }
   function cost(L) {
-    var n = L.length, mx = Math.max.apply(null, L), c = 0, i, o;
+    var n = L.length, mx = Math.max.apply(null, L), c = 0, i, o, h, w = 0;
     if (n < 2) return 0;
-    for (i = 0; i < n - 1; i++) c += Math.max(0, 0.75 - L[i] / mx) * 1000;
-    c += Math.max(0, 0.4 - L[n - 1] / mx) * 2000;
+    /* No visible hole at the right edge: every line but the last at 88% or
+       more of the longest. Short of that, the worst hole counts most. */
+    for (i = 0; i < n - 1; i++) { h = Math.max(0, 0.88 - L[i] / mx); c += h * 500; if (h > w) w = h; }
+    c += w * 2000;
+    c += Math.max(0, 0.4 - L[n - 1] / mx) * 8000;
     o = Math.max.apply(null, L.slice(0, n - 1));
     if (L[n - 1] > o + 2) c += 100 + (L[n - 1] - o);
     return c;
@@ -79,10 +82,12 @@
     while (tw.nextNode()) if (tw.currentNode.nodeValue.trim())
       lines(tw.currentNode).forEach(function (o) { w = Math.max(w, o.r - x0); });
     if (!w) return;
-    /* Between 120px under the title's longest line and 40px past it. */
-    search(lede, w + 40, w - 120,
+    /* From 120px under the title's longest line up to the whole hero column:
+       a wider lede may be the only way to fill the lines. The tie-break
+       keeps it near the title's width when several layouts score the same. */
+    search(lede, Math.min(w + 400, lede.parentNode.getBoundingClientRect().width), w - 120,
       function (v) { box.style.setProperty('--o-title-w', v + 'px'); },
-      function (v) { return Math.max(0, 24 - (v - w)) * 0.05; },
+      function (v) { return Math.abs(v - w - 24) * 0.01; },
       function () { box.style.setProperty('--o-title-w', (w + 24) + 'px'); });
   }
   function fit() {
