@@ -34,16 +34,18 @@
   <link rel="stylesheet" href="assets/hero-drift.css?v=a84c7dc8">
   <link rel="stylesheet" href="assets/hero-pile.css?v=376907d9">
   <link rel="stylesheet" href="assets/options.css?v=4f028713">
-  <script src="assets/analytics.js?v=46ce6aca" defer></script>
+  <link rel="stylesheet" href="assets/motion.css?v=68314ee1">
+  <script src="assets/analytics.js?v=ea382d12" defer></script>
   <script src="assets/site.js?v=597cd68a" defer></script>
   <script src="assets/hero-mood.js?v=89198896" defer></script>
   <script src="assets/hero-doodle.js?v=f931dda4" defer></script>
-  <script src="assets/hero-drift.js?v=fd2b4124" defer></script>
+  <script src="assets/hero-drift.js?v=c74da13e" defer></script>
   <script src="assets/hero-pile.js?v=e9cc6e51" defer></script>
   <script src="assets/options.js?v=2116905c" defer></script>
-  <script src="assets/grid-lines.js?v=7753b239" defer></script>
-  <script src="assets/focus-carry.js?v=f4090265" defer></script>
+  <script src="assets/grid-lines.js?v=e386d3c9" defer></script>
+  <script src="assets/focus-carry.js?v=e3ea7b62" defer></script>
   <script src="assets/lede-fit.js?v=9c4a3781" defer></script>
+  <script src="assets/motion.js?v=4dda3d6b" defer></script>
   <script>
     /* ?focus= tracks: ops, ai, design. Anything else, or nothing, is the
        default view, which is the markup as written. Nothing is stored:
@@ -71,6 +73,7 @@
         <a class="nav__a" href="#work" data-group="g1">Brand systems</a>
         <a class="nav__a" href="#tools" data-group="g2">AI systems</a>
         <a class="nav__a" href="#bay" data-group="g3">AI creative</a>
+        <a class="nav__a" href="#motion" data-group="g4">Motion</a>
         <a class="nav__a" href="#ai" data-group="g5">Side projects</a>
         <a class="nav__a" href="#contact">Contact</a>
       </div>
@@ -88,6 +91,7 @@
     <a class="nav__a" href="#work" data-group="g1">Brand systems</a>
     <a class="nav__a" href="#tools" data-group="g2">AI systems</a>
     <a class="nav__a" href="#bay" data-group="g3">AI creative</a>
+    <a class="nav__a" href="#motion" data-group="g4">Motion</a>
     <a class="nav__a" href="#ai" data-group="g5">Side projects</a>
     <a class="nav__a" href="#contact">Contact</a>
   </div>
@@ -147,7 +151,7 @@
     </section>
 
     <!-- ══ Groups ═════════════════════════════════════════════
-         Four fixed groups. A ?focus= track only changes the order the
+         Five fixed groups. A ?focus= track only changes the order the
          groups come in; cards never move between groups, and the order
          inside a group never changes. Each group is one .o-band.o-sec
          wrapper carrying data-group, and the script after G5 moves the
@@ -486,6 +490,57 @@
     </div>
     </div>
 
+    <!-- ── G4 · Motion: one stage over three columns, the index in the
+         fourth. One piece plays at a time; sound only on a press. ── -->
+    <div class="o-band o-sec" data-group="g4">
+    <section class="o-wrap o-head" id="motion" data-group="g4">
+      <span class="o-eyebrow">Motion</span>
+      <h2 class="o-h2">Brand work that moves.</h2>
+      <p class="o-lede">Five campaign loops I animated from my Payoneer designs in 2026, and four short phone videos made for brands and tests. Each label says what the piece was for.</p>
+    </section>
+    <div class="o-wrap" data-group="g4">
+      <div class="mo" id="moGroup">
+        <div class="mo-main">
+          <div class="mo-stage" id="moStage">
+            <div class="mo-fit" id="moFit" style="--r:1.9124">
+              <video id="moVideo" muted playsinline preload="none" tabindex="-1" aria-label="The webinar banner builds in on a loop: the logo and headline settle first, then the portrait of a woman with a laptop, while the colour band behind her shifts from orange to pink."></video>
+              <img class="mo-still" id="moStill" src="assets/media/motion/payoneer-linkedin-poster.webp" alt="" width="1200" height="628" loading="lazy" decoding="async">
+              <button class="mo-play" id="moPlay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            </div>
+            <i class="mo-bar" id="moBar" aria-hidden="true"></i>
+          </div>
+          <div class="mo-now" id="moNow" aria-live="off">
+            <h3 class="mo-t" id="moT">LinkedIn webinar banner</h3>
+            <p class="mo-m" id="moM">Loop, 1200 × 627</p>
+            <button class="mo-toggle" id="moToggle" type="button" aria-controls="moVideo">Play</button>
+            <p class="mo-l" id="moL">Made for LinkedIn, from my Payoneer campaign design, 2026. Payoneer did not run it.</p>
+          </div>
+        </div>
+        <div class="mo-idx">
+          <div class="mo-part">
+            <h3 class="mo-g">Payoneer campaign loops</h3>
+            <ul class="mo-list">
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="loop" data-src="assets/media/motion/payoneer-linkedin.mp4" data-poster="assets/media/motion/payoneer-linkedin-poster.webp" data-pw="1200" data-ph="628" data-r="1.9124" data-t="LinkedIn webinar banner" data-m="Loop, 1200 × 627" data-l="Made for LinkedIn, from my Payoneer campaign design, 2026. Payoneer did not run it." data-alt="The webinar banner builds in on a loop: the logo and headline settle first, then the portrait of a woman with a laptop, while the colour band behind her shifts from orange to pink."><span class="mo-th"><img src="assets/media/motion/payoneer-linkedin-thumb.webp" alt="" width="104" height="54" loading="lazy" decoding="async"></span><span class="mo-tx"><b>LinkedIn webinar banner</b><span>Loop, 0:11</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="loop" data-src="assets/media/motion/payoneer-rollup.mp4" data-poster="assets/media/motion/payoneer-rollup-poster.webp" data-pw="572" data-ph="1200" data-r="0.4759" data-t="Event roll-up" data-m="Loop, 411 × 863" data-l="Made for an event roll-up, from my Payoneer campaign design, 2026. Payoneer did not run it." data-alt="The tall roll-up builds in on a loop: the headline Break through borders lands first, then flag tiles and the Payoneer ring rise over a dotted map."><span class="mo-th"><img src="assets/media/motion/payoneer-rollup-thumb.webp" alt="" width="38" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Event roll-up</b><span>Loop, 0:10</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="loop" data-src="assets/media/motion/payoneer-email-header.mp4" data-poster="assets/media/motion/payoneer-email-header-poster.webp" data-pw="1200" data-ph="600" data-r="2.0000" data-t="Email header" data-m="Loop, 727 × 364" data-l="Made for email, from my Payoneer campaign design, 2026. Payoneer did not run it." data-alt="The email header builds in on a loop: a woman holding her phone, a blue circle behind her, then her account screen with balances and two payment notes, one received and one paid."><span class="mo-th"><img src="assets/media/motion/payoneer-email-header-thumb.webp" alt="" width="104" height="52" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Email header</b><span>Loop, 0:10</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="loop" data-src="assets/media/motion/payoneer-portrait.mp4" data-poster="assets/media/motion/payoneer-portrait-poster.webp" data-pw="1174" data-ph="1200" data-r="0.9796" data-t="Portrait in a circle" data-m="Loop, 380 × 390" data-l="Made from my Payoneer campaign design, 2026. Payoneer did not run it." data-alt="A portrait of a woman with her phone fades in inside a circle, with a soft violet glow at its edge, on a loop."><span class="mo-th"><img src="assets/media/motion/payoneer-portrait-thumb.webp" alt="" width="78" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Portrait in a circle</b><span>Loop, 0:10</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="loop" data-src="assets/media/motion/payoneer-satellites.mp4" data-poster="assets/media/motion/payoneer-satellites-poster.webp" data-pw="1200" data-ph="1042" data-r="1.1511" data-t="Portrait with satellites" data-m="Loop, 694 × 598" data-l="Made from my Payoneer campaign design, 2026. Payoneer did not run it." data-alt="A woman with her phone sits in a blue-to-violet circle while small dots and icons drift around it, on a loop."><span class="mo-th"><img src="assets/media/motion/payoneer-satellites-thumb.webp" alt="" width="92" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Portrait with satellites</b><span>Loop, 0:10</span></span></button></li>
+            </ul>
+          </div>
+          <div class="mo-part">
+            <h3 class="mo-g">Short phone videos</h3>
+            <ul class="mo-list">
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="sound" data-src="assets/media/motion/ryze-adhd-quiz.mp4" data-poster="assets/media/motion/ryze-adhd-quiz-poster.webp" data-pw="720" data-ph="1280" data-r="0.5625" data-t="ADHD quiz ad" data-m="0:29, with sound" data-l="Made for a job application test for Ryze Beyond. Never run." data-alt="A man at a desk talks to the camera about looking for ADHD care: browser pages full of waitlists, 40 open tabs, then a five-question quiz on a phone that finds him a match. Captions follow his voice." data-play="Play ADHD quiz ad, 29 seconds, with sound"><span class="mo-th"><img src="assets/media/motion/ryze-adhd-quiz-thumb.webp" alt="" width="45" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>ADHD quiz ad</b><span>0:29, sound</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="sound" data-src="assets/media/motion/byoma-class-ep1.mp4" data-poster="assets/media/motion/byoma-class-ep1-poster.webp" data-pw="720" data-ph="1280" data-r="0.5625" data-t="Byology class, episode 1" data-m="0:17, with sound" data-l="Spec work for Byoma. Not affiliated, never run." data-alt="A woman in a bright bathroom holds a pink Byoma bottle and explains what is in the moisturiser, with captions on screen. It ends on a pink card with the gel cream and its price." data-play="Play Byology class episode 1, 17 seconds, with sound"><span class="mo-th"><img src="assets/media/motion/byoma-class-ep1-thumb.webp" alt="" width="45" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Byology class, episode 1</b><span>0:17, sound</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="sound" data-src="assets/media/motion/lucy-yak-mend.mp4" data-poster="assets/media/motion/lucy-yak-mend-poster.webp" data-pw="720" data-ph="1280" data-r="0.5625" data-t="Mend" data-m="0:11, with sound" data-l="Spec work for Lucy &amp; Yak. Not affiliated, never run." data-alt="Hands sew a patterned patch onto mustard corduroy dungarees, then a woman wears them in a field. Pink panels carry the line Love it to bits? We’ll mend the bits." data-play="Play Mend, 11 seconds, with sound"><span class="mo-th"><img src="assets/media/motion/lucy-yak-mend-thumb.webp" alt="" width="45" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>Mend</b><span>0:11, sound</span></span></button></li>
+              <li><button class="mo-i" type="button" aria-pressed="false" data-kind="sound" data-src="assets/media/tradersmood/short.mp4" data-poster="assets/media/tradersmood/short-poster.webp" data-pw="720" data-ph="1280" data-r="0.5625" data-t="TradersMood short" data-m="0:12, with sound" data-l="Made for the podcast brand of a trading firm, TradersMood." data-alt="A guest at a podcast microphone tells how he traded every headline for two years until it finally clicked. Captions follow him, and it ends on a yellow card for the full episode." data-play="Play TradersMood short, 12 seconds, with sound"><span class="mo-th"><img src="assets/media/motion/tradersmood-short-thumb.webp" alt="" width="45" height="80" loading="lazy" decoding="async"></span><span class="mo-tx"><b>TradersMood short</b><span>0:12, sound</span></span></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
     <!-- ── G5 · Shipped code: three across ── -->
     <div class="o-band o-sec" data-group="g5">
     <section class="o-wrap o-head" id="ai" data-group="g5">
@@ -582,9 +637,9 @@
           /* Keep in sync with the ORDER map in focus-carry.js (same folder as site.js)
              and with ORDER in the hero drift script (hero-drift, same folder). */
           var ORDER = {
-            ops: ['g1', 'g2', 'g5', 'g3'],
-            ai: ['g3', 'g2', 'g5', 'g1'],
-            design: ['g1', 'g3', 'g2', 'g5']
+            ops: ['g1', 'g2', 'g5', 'g3', 'g4'],
+            ai: ['g3', 'g4', 'g2', 'g5', 'g1'],
+            design: ['g1', 'g4', 'g3', 'g2', 'g5']
           };
           var order = ORDER[root.getAttribute('data-focus')];
           var me = document.currentScript;

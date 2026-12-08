@@ -23,9 +23,9 @@
      sync with ORDER in the group-order script in index.html and
      assets/hero-drift.js. */
   var ORDER = {
-    ops: ['g1', 'g2', 'g5', 'g3'],
-    ai: ['g3', 'g2', 'g5', 'g1'],
-    design: ['g1', 'g3', 'g2', 'g5']
+    ops: ['g1', 'g2', 'g5', 'g3', 'g4'],
+    ai: ['g3', 'g4', 'g2', 'g5', 'g1'],
+    design: ['g1', 'g4', 'g3', 'g2', 'g5']
   };
   try {
     Array.prototype.forEach.call(document.querySelectorAll('.nav__links, .nav__sheet'), function (box) {

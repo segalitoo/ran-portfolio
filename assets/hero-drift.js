@@ -10,17 +10,19 @@
    Keep ORDER in sync with the group-order script in index.html and assets/focus-carry.js. */
 (function () {
   'use strict';
-  var ORDER = { def: ['g1', 'g2', 'g3', 'g5'], ops: ['g1', 'g2', 'g5', 'g3'], ai: ['g3', 'g2', 'g5', 'g1'], design: ['g1', 'g3', 'g2', 'g5'] };
+  var ORDER = { def: ['g1', 'g2', 'g3', 'g4', 'g5'], ops: ['g1', 'g2', 'g5', 'g3', 'g4'], ai: ['g3', 'g4', 'g2', 'g5', 'g1'], design: ['g1', 'g4', 'g3', 'g2', 'g5'] };
   var GROUPS = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
     g3: ['g3-keyart', 'g3-chart', 'g3-lobby'],
+    g4: [],
     g5: ['g5-naymo', 'g5-shhh']
   };
   var LOOSE_BY = {
     g1: ['ic-user', 'pp-a', 'ic-idmag', 'pp-big', 'ic-upgrade', 'chip-dark', 'ic-faceid', 'pp-b', 'pp-c'],
     g2: [],
     g3: ['tm-calm', 'bb-mango', 'tm-tense', 'bb-shelly', 'tm-heavy', 'bb-coral', 'tm-clear'],
+    g4: [],
     g5: ['zoom-panel']
   };
   var P = 'images/hero-loose/';

@@ -9,7 +9,7 @@
   var PAD_Y = 16, PAD_X = 8, MIN = 40;
   /* Text is measured tight (its glyph boxes); cards and buttons by box. */
   var TEXT = 'h1, h2, h3, p, dt, dd, .o-eyebrow, .o-end > *';
-  var BLOCK = '.f-grid > *, .f-more__btn, .o-close__cta';
+  var BLOCK = '.f-grid > *, .f-more__btn, .o-close__cta, .mo-stage, .mo-i, .mo-toggle';
   var layer = document.createElement('div');
   layer.className = 'gg'; layer.setAttribute('aria-hidden', 'true');
   var inner = document.createElement('div'); inner.className = 'gg__in'; layer.appendChild(inner);

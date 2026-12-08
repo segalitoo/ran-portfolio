@@ -294,7 +294,7 @@ P = [
 # The site nav: one link per home-page group, then Contact. The same six
 # labels as the home page. focus-carry.js puts them in a track's order.
 NAV = [("work", "g1", "Brand systems"), ("tools", "g2", "AI systems"),
-       ("bay", "g3", "AI creative"), ("ai", "g5", "Side projects"),
+       ("bay", "g3", "AI creative"), ("motion", "g4", "Motion"), ("ai", "g5", "Side projects"),
        ("contact", None, "Contact")]
 
 def nav_links(ind):

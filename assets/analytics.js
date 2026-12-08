@@ -139,7 +139,9 @@
       ['.o-contact__v a',   'contact_click'],
       ['.f-more__btn',      'more_projects'],
       ['.pg-gal__i img',    'gallery_open'],
-      ['.f-frame img',      'project_open']
+      ['.f-frame img',      'project_open'],
+      ['.mo-i',             'motion_pick'],
+      ['.mo-play',          'motion_play']
     ];
 
     document.addEventListener('click', function (e) {
