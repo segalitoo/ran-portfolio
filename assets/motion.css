@@ -36,6 +36,8 @@
   transition: transform 200ms var(--e-out);
 }
 .mo-play svg { width: 24px; height: 24px; margin-left: 3px; }
+.mo-play .mo-ic-replay, .mo-play.is-replay .mo-ic-play { display: none; }
+.mo-play.is-replay .mo-ic-replay { display: block; margin-left: 0; }
 .mo-play:active { transform: scale(0.96); }
 .mo-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .mo-play:hover { transform: scale(1.06); } }

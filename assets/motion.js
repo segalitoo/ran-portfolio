@@ -5,7 +5,8 @@
    each plays once, then the next, the blue line showing how far through.
    Picking a loop plays it on repeat. Picking a phone video stops the relay
    and shows its first frame with one play button; sound only starts on
-   that press. Out of view, everything pauses. Pause stops the relay for
+   that press. When it ends it stays on its last frame with a replay button.
+   Out of view, everything pauses. Pause stops the relay for
    good until Play. Reduced motion: nothing starts by itself; a pick or a
    press still plays, once.
 
@@ -88,7 +89,7 @@
     if (!(autoplay && loop)) stage.classList.remove('is-playing');
     stage.classList.toggle('is-sound', !loop);
     if (bar) bar.style.transform = 'scaleX(0)';
-    if (play) { play.hidden = loop; play.setAttribute('aria-label', loop ? '' : d(b, 'play')); }
+    if (play) { play.hidden = loop; play.classList.remove('is-replay'); play.setAttribute('aria-label', loop ? '' : d(b, 'play')); }
     if (tog) tog.hidden = !loop;
     if (T) T.textContent = d(b, 't');
     if (M) M.textContent = d(b, 'm');
@@ -114,9 +115,17 @@
       load(loops[(loops.indexOf(cur) + 1) % loops.length], true);
       return;
     }
-    stage.classList.remove('is-playing');
     v.controls = false; v.removeAttribute('controls');
-    if (play && !isLoop(cur)) play.hidden = false;
+    if (!isLoop(cur)) {
+      /* A phone video stays on its last frame (the still stays hidden, the
+         time is not reset) with a replay button over it. */
+      if (play) {
+        play.classList.add('is-replay');
+        play.setAttribute('aria-label', 'Replay ' + d(cur, 't'));
+        play.hidden = false;
+        play.focus({ preventScroll: true });
+      }
+    } else stage.classList.remove('is-playing');
     if (bar) bar.style.transform = 'scaleX(0)';
     setTog();
   });
@@ -147,6 +156,7 @@
 
   if (play) play.addEventListener('click', function () {
     Array.prototype.forEach.call(document.querySelectorAll('video, audio'), function (m) { if (m !== v) m.pause(); });
+    if (play.classList.contains('is-replay')) { play.classList.remove('is-replay'); play.setAttribute('aria-label', d(cur, 'play')); v.currentTime = 0; }
     v.muted = false; v.controls = true; play.hidden = true;
     start();
     v.focus({ preventScroll: true });
