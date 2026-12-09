@@ -21,6 +21,24 @@
   main.insertBefore(layer, main.firstChild);
   var raf = 0;
 
+  /* BUILD-SPEC-SCROLL-FEEL part B: a reveal moves an element with the
+     translate property until it is in. Measure where it will rest, not
+     where it waits: subtract the current translate of the element and of
+     its ancestors up to its reveal unit (.rv). Exact mid-transition too,
+     since computed style reports the live value. */
+  function ty(n) {
+    var t = getComputedStyle(n).translate;
+    if (!t || t === 'none') return 0;
+    var p = t.split(' ');
+    return p.length > 1 ? parseFloat(p[1]) || 0 : 0;
+  }
+  function rest(el) {
+    var u = el.closest('.rv');
+    if (!u) return 0;
+    var dy = 0;
+    for (var n = el; n && n !== u.parentElement; n = n.parentElement) dy += ty(n);
+    return dy;
+  }
   function boxes() {
     var out = [], rg = document.createRange();
     main.querySelectorAll(TEXT).forEach(function (el) {
@@ -34,10 +52,11 @@
         if (!b.width || !b.height) continue;
         L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom);
       }
-      if (R > L) out.push({ left: L, top: T, right: R, bottom: B });
+      if (R > L) { var d = rest(el); out.push({ left: L, top: T - d, right: R, bottom: B - d }); }
     });
     main.querySelectorAll(BLOCK).forEach(function (el) {
-      var b = el.getBoundingClientRect(); if (b.width && b.height) out.push(b);
+      var b = el.getBoundingClientRect(), d = rest(el);
+      if (b.width && b.height) out.push({ left: b.left, top: b.top - d, right: b.right, bottom: b.bottom - d });
     });
     return out;
   }

@@ -71,87 +71,99 @@
       else im.addEventListener('load', done, { once: true });
     });
 
-    /* ══ REVEAL ══
-       IntersectionObserver on its own loses anything an instant jump skips
-       past (anchor click, restored scroll, keyboard paging), leaving it
-       invisible for good. The sweep is the safety net. */
+    /* ══ REVEAL ══ (BUILD-SPEC-SCROLL-FEEL.md, part B)
+       Section heads, the rules and the work frames ease in once, as they
+       first enter. Nothing is hidden until this has run (html.rv-on), so
+       without this file, without IntersectionObserver or under reduced
+       motion every element simply shows. Whatever is on screen when the
+       page arms (the first screen, a restored scroll, a #hash landing) is
+       shown at once, never animated. */
     var sweep = function () { };
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var UNITS = [
+      ['.o-head, .o-close__say, .pg-scope', 'rv-head'],
+      ['main > .o-sec + .o-sec', 'rv-rule'],
+      ['.f-grid > .f-card, .pg-gal__i', 'rv-card'],
+      ['.pg-next', 'rv-block']
+    ];
 
-    if (reduced) {
-      Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (n) {
-        n.classList.add('is-in');
+    if (!reduced && 'IntersectionObserver' in window) {
+      var pending = new Set();
+      UNITS.forEach(function (u) {
+        Array.prototype.forEach.call(document.querySelectorAll(u[0]), function (n) {
+          /* A closed panel reports no box, so an observer would never see it. */
+          if (n.closest('[hidden], .f-more__panel')) return;
+          n.classList.add('rv', u[1]);
+          pending.add(n);
+        });
       });
-    } else {
-      var pending = new Set(document.querySelectorAll('.rv'));
-      var seen = new WeakMap();
 
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) show(en.target, true); });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
-      function show(n, stagger) {
-        if (!pending.has(n)) return;
+      var vh = function () { return window.innerHeight; };
+      var now = function (n) {
+        /* Shown with no animation: on screen at arm time, or already
+           scrolled past (an anchor jump or a fast drag skipped it). */
         pending.delete(n);
-        io.unobserve(n);
-        if (stagger) {
-          var p = n.parentElement;
-          var i = seen.get(p) || 0;
-          seen.set(p, i + 1);
-          n.style.transitionDelay = Math.min(i, 5) * 65 + 'ms';
-          /* The delay is inline and applies to every transitioned
-             property, so left in place it would also delay this card's
-             hover and press for the life of the page. */
-          n.addEventListener('transitionend', function clear() {
-            n.style.transitionDelay = '';
-            n.removeEventListener('transitionend', clear);
-          });
-        }
-        n.classList.add('is-in');
-      }
+        if (io) io.unobserve(n);
+        n.classList.add('rv-now', 'is-in');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.remove('rv-now'); }); });
+      };
+      var reveal = function (list) {
+        /* One batch = what entered together. Cards in a batch step 90 ms
+           apart in reading order, at most 3 steps (270 ms). */
+        list.sort(function (a, b) {
+          var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+          return (ra.top - rb.top) || (ra.left - rb.left);
+        });
+        var k = 0;
+        list.forEach(function (n) {
+          if (!pending.has(n)) return;
+          pending.delete(n);
+          if (io) io.unobserve(n);
+          if (n.classList.contains('rv-card')) {
+            n.style.setProperty('--rv-delay', Math.min(k++, 3) * 90 + 'ms');
+            setTimeout(function () { n.style.removeProperty('--rv-delay'); }, 1600);
+          }
+          n.classList.add('is-in');
+        });
+      };
+      var firstScreen = function () {
+        Array.from(pending).forEach(function (n) {
+          var r = n.getBoundingClientRect();
+          if (r.top < vh() && r.bottom > 0) now(n);
+        });
+      };
 
+      var io = null;
+      firstScreen();                                  /* before arming: no paint in between */
+      document.documentElement.classList.add('rv-on');
+
+      /* Starts when the top of an element crosses 88% of the window height. */
+      io = new IntersectionObserver(function (entries) {
+        reveal(entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; }));
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
       pending.forEach(function (n) { io.observe(n); });
 
+      /* Safety net for what the observer can miss. Above the window: shown
+         at once, so scrolling back up never plays a reveal backwards. */
       var raf = null;
       sweep = function () {
         if (!pending.size || raf) return;
         raf = requestAnimationFrame(function () {
           raf = null;
-          /* Array.from, not Array.prototype.slice.call: a Set has no
-             length, so slice returned an empty array and this sweep never
-             revealed anything. Only the observer ever did. */
-          var fold = window.innerHeight * 0.94;
-          Array.from(pending).forEach(function (n) {
-            /* Staggered here too. The sweep exists to catch what the
-               observer missed, but on load it fires first and claims
-               everything above the fold, so passing false meant the
-               first screen never staggered at all. */
-            if (n.getBoundingClientRect().top < fold) show(n, true);
-          });
-        });
-      };
-
-      window.addEventListener('resize', sweep);
-
-      /* The first screen. A card that only peeks over the bottom edge on
-         load can sit under both lines above: the observer's -8% margin and
-         the sweep's 94%. With nothing else to catch it, the one card meant
-         to show above the fold stayed at opacity 0 until the reader
-         scrolled. Here anything on screen at all counts, checked now, on
-         load and once the fonts are in (they move the layout). Cards
-         further down still wait for the observer and the sweep. */
-      var firstScreen = function () {
-        requestAnimationFrame(function () {
-          var fold = window.innerHeight;
+          var line = vh() * 0.88, late = [];
           Array.from(pending).forEach(function (n) {
             var r = n.getBoundingClientRect();
-            if (r.top < fold && r.bottom > 0) show(n, true);
+            if (r.bottom <= 0) now(n);
+            else if (r.top < line) late.push(n);
           });
+          if (late.length) reveal(late);
         });
       };
-      firstScreen();
+      window.addEventListener('resize', sweep);
+      /* A restored scroll or a #hash lands after this ran: whatever is on
+         screen at load is part of the first screen too. */
       window.addEventListener('load', firstScreen, { once: true });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(firstScreen);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) firstScreen(); });
     }
 
     /* ══ NAV ══

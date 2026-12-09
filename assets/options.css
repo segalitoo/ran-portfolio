@@ -304,8 +304,8 @@
    `transition` means the later sheet wins outright, so the card was
    losing its fade entirely. The card reveals on opacity alone and
    leaves transform to interaction. */
-.f-card.rv { transform: none; }
-.f-card.rv.is-in { transform: none; }
+/* (The .f-card.rv transform overrides went with BUILD-SPEC-SCROLL-FEEL:
+   reveals now use the translate property, so they no longer collide.) */
 
 /* Pressing settles the frame back toward the page. On touch, where no
    hover ever fires, this is the only feedback the card gives. */
@@ -385,7 +385,11 @@
    each section after the first, the same hairline as under the nav and at
    the hero foot. The gutter rails cross it. The first group keeps the
    .o-hero + .o-band .o-head spacing above. */
-.o-sec + .o-sec { margin-top: 72px; border-top: 1px solid var(--hair); }
+/* The rule between groups is drawn by ::before so it can be ruled in
+   (BUILD-SPEC-SCROLL-FEEL part B). The border stays, transparent, so the
+   layout keeps its 1px; the line sits exactly where the border was. */
+.o-sec + .o-sec { margin-top: 72px; border-top: 1px solid transparent; position: relative; }
+.o-sec + .o-sec::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--hair); pointer-events: none; }
 .o-sec + .o-sec .o-head { padding-top: 88px; }
 @media (max-width: 1080px) {
   .o-sec + .o-sec { margin-top: 56px; }

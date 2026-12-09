@@ -384,8 +384,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .foot { padding: 24px 0 36px; font-size: 0.78rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
 /* ── Reveal ────────────────────────────────────── */
-.rv { opacity: 0; transform: translateY(20px); transition: opacity 0.48s var(--ez), transform 0.48s var(--ez); }
-.rv.is-in { opacity: 1; transform: none; }
+/* BUILD-SPEC-SCROLL-FEEL.md, part B. Hidden only under html.rv-on, which
+   site.js sets after it has shown the first screen, so no JS, no
+   IntersectionObserver or reduced motion means nothing is ever hidden.
+   Movement uses the translate and scale properties, never transform, so
+   a reveal never fights a hover lift that uses transform. */
+:root { --rv-ez: cubic-bezier(0.16, 1, 0.3, 1); }
+/* Section heads: each child rises 14px and fades in, 70ms apart. */
+.rv-on .rv-head > * { transition: opacity 800ms var(--rv-ez), translate 800ms var(--rv-ez); }
+.rv-on .rv-head > :nth-child(2) { transition-delay: 70ms; }
+.rv-on .rv-head > :nth-child(3) { transition-delay: 140ms; }
+.rv-on .rv-head > :nth-child(n+4) { transition-delay: 210ms; }
+.rv-on .rv-head:not(.is-in) > * { opacity: 0; translate: 0 14px; }
+/* The head's rule draws from the left, starting with the heading. */
+.rv-on .rv-head::after { transform-origin: 0 50%; transition: scale 1100ms var(--rv-ez) 120ms; }
+.rv-on .rv-head:not(.is-in)::after { scale: 0 1; }
+/* The rule between groups draws the same way, on its own trigger. */
+.rv-on .rv-rule::before { transform-origin: 0 50%; transition: scale 1100ms var(--rv-ez); }
+.rv-on .rv-rule:not(.is-in)::before { scale: 0 1; }
+/* Work frames: the card rises 24px and fades in; its image settles from
+   103% inside the frame's own clip. --rv-delay is the batch step. */
+.rv-on .rv-card { transition: opacity 900ms var(--rv-ez) var(--rv-delay, 0ms), translate 900ms var(--rv-ez) var(--rv-delay, 0ms); }
+.rv-on .rv-card:not(.is-in) { opacity: 0; translate: 0 24px; }
+.rv-on .rv-card:not(.is-in) img { scale: 1.03; }
+.rv-on .rv-card img { transition: transform 480ms var(--e-out, ease-out), scale 1300ms var(--rv-ez) var(--rv-delay, 0ms); }
+/* A plain block: fade and 14px. */
+.rv-on .rv-block { transition: opacity 800ms var(--rv-ez), translate 800ms var(--rv-ez); }
+.rv-on .rv-block:not(.is-in) { opacity: 0; translate: 0 14px; }
+/* Shown at once (first screen, scrolled past). */
+.rv-now, .rv-now > *, .rv-now::before, .rv-now::after, .rv-now img { transition: none !important; }
+
+/* Smooth scroll (part A). The library sets html.lenis only on a fine
+   pointer with motion allowed; it moves the page itself, so the native
+   smooth behaviour must be off or the two stack. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
 
 /* ── Lightbox ──────────────────────────────────── */
 .lb {
@@ -473,7 +509,8 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
    and colour stay, and each component tunes its own. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rv { opacity: 1; transform: none; transition: none; }
+  .rv, .rv > *, .rv img { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+  .rv::before, .rv::after { scale: none !important; }
   .card:hover .card__shot img, .card:hover { transform: none; }
   .btn i, .back i, .card__go i { transition: none; }
   .lb__in { transform: none; }
