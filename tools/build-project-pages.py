@@ -472,6 +472,8 @@ def page(p):
   <link rel="stylesheet" href="../assets/live.css?v={ver('assets/live.css')}">
   <link rel="stylesheet" href="../assets/inner-g.css?v={ver('assets/inner-g.css')}">
   <script src="../assets/analytics.js?v={ver('assets/analytics.js')}" defer></script>
+  <script src="../assets/vendor/lenis.min.js?v={ver('assets/vendor/lenis.min.js')}" defer></script>
+  <script src="../assets/scroll.js?v={ver('assets/scroll.js')}" defer></script>
   <script src="../assets/site.js?v={ver('assets/site.js')}" defer></script>
   <script src="../assets/live.js?v={ver('assets/live.js')}" defer></script>
   <script src="../assets/focus-carry.js?v={ver('assets/focus-carry.js')}" defer></script>

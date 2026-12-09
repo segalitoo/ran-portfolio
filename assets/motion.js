@@ -148,7 +148,9 @@
       if (window.innerWidth <= 1080) {
         var r = stage.getBoundingClientRect();
         if (r.top < 64 || r.bottom > window.innerHeight) {
-          stage.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+          /* With the desktop glide on, the glide does it (part A). */
+          if (window.__lenis) window.__lenis.scrollTo(stage, { offset: -(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0), duration: 0.8 });
+          else stage.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
         }
       }
     });
