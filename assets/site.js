@@ -163,6 +163,19 @@
       /* A restored scroll or a #hash lands after this ran: whatever is on
          screen at load is part of the first screen too. */
       window.addEventListener('load', firstScreen, { once: true });
+      /* Scroll restoration can land after load. A scroll that arrives in
+         the first seconds with no wheel, touch, key or pointer input is
+         that restoration (or a layout settling): show what it brought on
+         screen, without animating. */
+      var human = false, t0 = Date.now();
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) {
+        window.addEventListener(t, function () { human = true; }, { passive: true, once: true });
+      });
+      window.addEventListener('scroll', function restored() {
+        if (human || Date.now() - t0 > 4000) { window.removeEventListener('scroll', restored); return; }
+        firstScreen();
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(firstScreen);
       window.addEventListener('pageshow', function (e) { if (e.persisted) firstScreen(); });
     }
 

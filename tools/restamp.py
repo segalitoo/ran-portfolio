@@ -17,7 +17,7 @@ PAGES = ["index.html"] + sorted(glob.glob(os.path.join(ROOT, "work", "*.html")))
 # cover and the markup carried no stamp, so every returning visitor would
 # have kept the old thumbnail from cache.
 REF = re.compile(
-    r'((?:\.\./)?(?:assets|brand-system)/[A-Za-z0-9_.-]+\.(?:css|js)'
+    r'((?:\.\./)?(?:assets|brand-system)/(?:vendor/)?[A-Za-z0-9_.-]+\.(?:css|js)'
     r'|(?:\.\./)?images/[A-Za-z0-9_./-]+\.(?:webp|png|jpg|jpeg|svg))'
     r'(\?v=[0-9a-f]+)?')
 

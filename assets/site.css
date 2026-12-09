@@ -504,8 +504,8 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 
 /* Print: whatever has not been revealed yet still prints. */
 @media print {
-  .rv, .rv > *, .rv img { opacity: 1 !important; translate: none !important; scale: none !important; }
-  .rv::before, .rv::after { scale: none !important; }
+  .rv, .rv > *, .rv img { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; animation: none !important; }
+  .rv::before, .rv::after { scale: none !important; transition: none !important; animation: none !important; }
 }
 
 /* Reduced motion means less movement, not a dead page. Killing every
