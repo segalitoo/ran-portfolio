@@ -49,13 +49,24 @@
     e.preventDefault();
     var y = t === 0 ? 0 : t.getBoundingClientRect().top + window.scrollY - pad(t);
     var d = Math.abs(y - window.scrollY);
-    lenis.scrollTo(t === 0 ? 0 : t, {
-      offset: t === 0 ? 0 : -pad(t),
+    /* A number, not the element: measured with the real library, passing
+       the element plus an offset landed one scroll-padding too low. */
+    lenis.scrollTo(y, {
       duration: Math.min(1.2, 0.6 + d / 6000),
       easing: inOut
     });
     if (id.length > 1 && location.hash !== id) history.pushState(null, '', id);
   });
+
+  /* A key that scrolls the page natively (Space, PageUp/Down, Home, End,
+     arrows) pressed while a wheel glide is still settling would be pulled
+     back by the glide. Settle the glide where the page is, then let the
+     browser do the key's own scroll. */
+  var KEYS = { ' ': 1, PageDown: 1, PageUp: 1, Home: 1, End: 1, ArrowDown: 1, ArrowUp: 1 };
+  document.addEventListener('keydown', function (e) {
+    if (!KEYS[e.key] || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (lenis.isScrolling === 'smooth' && !document.body.classList.contains('is-locked')) { lenis.stop(); lenis.start(); }
+  }, true);
 
   /* Lightboxes lock the page with body.is-locked. */
   if (window.MutationObserver) {

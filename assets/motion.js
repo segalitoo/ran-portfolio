@@ -149,7 +149,7 @@
         var r = stage.getBoundingClientRect();
         if (r.top < 64 || r.bottom > window.innerHeight) {
           /* With the desktop glide on, the glide does it (part A). */
-          if (window.__lenis) window.__lenis.scrollTo(stage, { offset: -(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0), duration: 0.8 });
+          if (window.__lenis) window.__lenis.scrollTo(Math.max(0, stage.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)), { duration: 0.8 });
           else stage.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
         }
       }

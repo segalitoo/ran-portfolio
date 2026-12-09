@@ -502,6 +502,12 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   .pn__i:last-child { text-align: left; }
 }
 
+/* Print: whatever has not been revealed yet still prints. */
+@media print {
+  .rv, .rv > *, .rv img { opacity: 1 !important; translate: none !important; scale: none !important; }
+  .rv::before, .rv::after { scale: none !important; }
+}
+
 /* Reduced motion means less movement, not a dead page. Killing every
    duration with !important also killed the opacity and colour fades
    that help a reader follow a change, and it overrode the per-component
