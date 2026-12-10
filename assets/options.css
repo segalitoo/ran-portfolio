@@ -400,7 +400,7 @@
   .o-sec + .o-sec .o-head { padding-top: 56px; }
 }
 
-/* ── G2: three case studies, then the three live apps in thirds ── */
+/* ── G2: three case studies, then the two live apps as a pair ── */
 @media (min-width: 861px) {
   .f-grid.f-grid--g2 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .f-grid .is-third { grid-column: span 2; }
@@ -409,14 +409,14 @@
 @media (max-width: 860px) {
   .f-grid.f-grid--g2 { grid-template-columns: minmax(0, 1fr); }
 }
-/* The live apps keep wide frames at every width: the before | after
-   pair would lose both portraits in a square. */
-.f-grid--g2 .f-card--ext .f-frame { aspect-ratio: 16 / 9; }
-.f-grid--g2 .f-card--ext .f-frame img { object-position: 50% 0; }
+/* The two live apps keep wide frames at every width: the before | after
+   pair would lose both birds in a square. */
+.f-grid .is-half .f-frame { aspect-ratio: 16 / 9; }
+.f-grid .is-half .f-frame img { object-position: 50% 0; }
 /* Agent Blueprint: the 640x600 source shows a 360px-tall band in 16:9.
    Starting it 32px down (32 / 240 of the spare height) ends the frame in
    the gap between the Memory and Agents rows, not through Memory. */
-.f-grid--g2 .f-card--ext .f-frame img.f-crop-ab { object-position: 50% 13.333%; }
+.f-grid .is-half .f-frame img.f-crop-ab { object-position: 50% 13.333%; }
 
 /* ── The creative section: three across ────────────
    Read left to right as one argument: the workflow, the event that ran
@@ -434,6 +434,17 @@
 @media (max-width: 860px) {
   .f-grid.f-grid--bay { grid-template-columns: minmax(0, 1fr); }
 }
+/* G5: four products. Inhouse leads as a feature row; the three tools follow in thirds (unchanged). */
+@media (min-width: 861px) {
+  .f-grid--bay .f-card--feature { grid-column: 1 / -1; display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto auto;
+    column-gap: var(--f-colgap); }
+  .f-grid--bay .f-card--feature .f-frame { grid-column: 1 / span 2; grid-row: 1 / -1; }
+  .f-grid--bay .f-card--feature > .f-card__t { grid-column: 3; grid-row: 2; }
+  .f-grid--bay .f-card--feature > .f-card__d { grid-column: 3; grid-row: 3; }
+  .f-grid--bay .f-card--feature > .f-card__acts { grid-column: 3; grid-row: 4; }
+}
+.f-grid--bay .f-card--feature .f-frame { aspect-ratio: 16 / 9; }
 /* A group of two: two equal cards, same card as every other group.
    Both images are wide, so the frames are 16:9 at every width. */
 .f-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }

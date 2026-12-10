@@ -44,8 +44,16 @@
     'ic-upgrade': { src: P + 'ic-upgrade.svg', ar: 1, s: 0.7, kind: 'icon' },
     'ic-faceid': { src: P + 'ic-faceid.svg', ar: 1, s: 0.6, kind: 'icon' },
     'chip-dark': { src: P + 'chip-dark.svg', ar: 1, s: 1.0, kind: 'chip' },
-    'zoom-panel': { src: P + 'zoom-panel.webp', ar: 1422 / 1932, s: 1.05, kind: 'panel' }
+    'zoom-panel': { src: P + 'zoom-panel.webp', ar: 1422 / 1932, s: 1.05, kind: 'panel' },
+    'ih-nadia': { src: P + 'ih-nadia.webp', ar: 231 / 240, s: 0.95, kind: 'person' }
   };
+  /* Inhouse goes where its card is: INHOUSE_IN is 'g5' (Side projects) today; 'g2' also works. Its frames and Nadia move
+     together. Each frame goes in at its index in the group's list (inserted in this order). The card picture leads, so it
+     is seen about as soon as the other mid-queue frames; the others are spread so two Inhouse frames rarely meet.
+     All are real Inhouse work: the card picture, the landing's "Your seat" team, and a Sumday ad (the brand made in it). */
+  var INHOUSE_IN = 'g5', INHOUSE_AT = [['inhouse', 0], ['inhouse-seat', 2], ['inhouse-sumday-tax', 4]];
+  INHOUSE_AT.forEach(function (a) { GROUPS[INHOUSE_IN].splice(a[1], 0, a[0]); });
+  LOOSE_BY[INHOUSE_IN].unshift('ih-nadia');
   /* The opening, in screen order from the right edge: website, library, the chart frame, the studio frame; the Zoom panel is the first loose element. */
   /* Addendum 9: each ?focus= view opens with its own track. The opening is also the hero pile
      (assets/hero-pile.js), so these are the first things a visitor of that view sees. The DARK
@@ -63,7 +71,7 @@
   var OPEN = OPEN_BY[VIEW], OPEN_L = 'zoom-panel';
   var BINGO = { 'g3-keyart': 1, 'g3-lobby': 1 };
   /* Frames that read dark (mean luminance under 0.4): two never come within DARK px of each other, however their speeds differ. */
-  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-chart': 1, 'g5-naymo': 1 };
+  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-chart': 1, 'g5-naymo': 1, 'inhouse': 1 };
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
   /* Per layout. Speeds in px/s, [min, max] per kind; every item draws its own. n = items of the kind on screen, on average.
