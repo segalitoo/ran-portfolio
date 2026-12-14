@@ -14,7 +14,7 @@
   var GROUPS = {
     g1: ['g1-website', 'g1-email', 'g1-portal', 'g1-library'],
     g2: ['g2-workflow', 'g2-brief', 'g2-mint', 'g2-studio', 'g2-blueprint'],
-    g3: ['g3-keyart', 'g3-chart', 'g3-lobby'],
+    g3: ['g3-keyart', 'g3-lobby'],
     g4: [],
     g5: ['g5-naymo', 'g5-shhh']
   };
@@ -54,15 +54,15 @@
   var INHOUSE_IN = 'g5', INHOUSE_AT = [['inhouse', 0], ['inhouse-seat', 2], ['inhouse-sumday-tax', 4]];
   INHOUSE_AT.forEach(function (a) { GROUPS[INHOUSE_IN].splice(a[1], 0, a[0]); });
   LOOSE_BY[INHOUSE_IN].unshift('ih-nadia');
-  /* The opening, in screen order from the right edge: website, library, the chart frame, the studio frame; the Zoom panel is the first loose element. */
+  /* The opening, in screen order from the right edge: website, library, the Bingo Bay key art, the studio frame; the Zoom panel is the first loose element. */
   /* Addendum 9: each ?focus= view opens with its own track. The opening is also the hero pile
      (assets/hero-pile.js), so these are the first things a visitor of that view sees. The DARK
      spacing rule still applies to openers (fits() holds a dark one until there is room). */
   var OPEN_BY = {
-    def: ['g1-website', 'g1-library', 'g3-chart', 'g2-studio'],
-    design: ['g1-website', 'g3-keyart', 'g1-email', 'g3-chart'],
+    def: ['g1-website', 'g1-library', 'g3-keyart', 'g2-studio'],
+    design: ['g1-website', 'g3-keyart', 'g1-email', 'g3-lobby'],
     ops: ['g2-workflow', 'g1-portal', 'g2-brief', 'g1-email'],
-    ai: ['g3-keyart', 'g3-chart', 'g2-workflow', 'g2-mint']
+    ai: ['g3-keyart', 'g3-lobby', 'g2-workflow', 'g2-mint']
   };
   var VIEW = ORDER[document.documentElement.getAttribute('data-focus')] ? document.documentElement.getAttribute('data-focus') : 'def';
   /* The first loose element stays the Zoom panel in every view: loose elements move faster than
@@ -71,7 +71,7 @@
   var OPEN = OPEN_BY[VIEW], OPEN_L = 'zoom-panel';
   var BINGO = { 'g3-keyart': 1, 'g3-lobby': 1 };
   /* Frames that read dark (mean luminance under 0.4): two never come within DARK px of each other, however their speeds differ. */
-  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g3-chart': 1, 'g5-naymo': 1, 'inhouse': 1 };
+  var DARK = { 'g1-library': 1, 'g2-mint': 1, 'g5-naymo': 1, 'inhouse': 1 };
   var DIR = 'images/hero-drift/';
   var BREAK = 1080;
   /* Per layout. Speeds in px/s, [min, max] per kind; every item draws its own. n = items of the kind on screen, on average.
