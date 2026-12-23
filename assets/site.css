@@ -34,10 +34,16 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* clip, not hidden. The window already takes its overflow from html, so
+     hidden here made body a second scroll container, one that never
+     scrolls, and the sticky chapter rail held on to that instead of the
+     window. The first line is for browsers without clip (Safari before 16). */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
-body.is-locked { overflow: hidden; }
+/* clip here too: hidden let go of the rail while a lightbox was open. */
+body.is-locked { overflow: clip; }
 
 img, video { display: block; max-width: 100%; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
