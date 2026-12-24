@@ -42,8 +42,10 @@ body {
   overflow-x: clip;
 }
 
-/* clip here too: hidden let go of the rail while a lightbox was open. */
-body.is-locked { overflow: clip; }
+/* The page lock behind a lightbox. On html, because that is where the window
+   takes its overflow from: on body it held nothing wherever Lenis does not
+   run (touch, reduced motion). site.js adds the part iPhones need. */
+html:has(body.is-locked) { overflow: hidden; }
 
 img, video { display: block; max-width: 100%; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }

@@ -339,6 +339,14 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLb();
       });
+
+      /* An iPhone can scroll a page whose overflow is hidden, so one finger
+         on the open picture is held here. Two fingers still zoom, and a
+         zoomed picture can still be moved around. */
+      lb.addEventListener('touchmove', function (e) {
+        var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+        if (e.touches.length === 1 && !zoomed && e.cancelable) e.preventDefault();
+      }, { passive: false });
     }
 
     function closeLb() {
